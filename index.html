@@ -235,6 +235,15 @@ input[type=search]{flex:1}
 .ims tr.today td{font-weight:700;color:var(--brand)}
 .ims .g{color:var(--muted);font-size:12.5px}
 .imswrap{max-height:62vh;overflow:auto;margin-top:8px;border-radius:12px}
+@media (max-width:560px){
+  .ims{font-size:12.5px}
+  .ims th,.ims td{padding:7px 3px}
+  .ims th{font-size:11.5px}
+  .ims td:first-child{width:2.2em;font-size:12px}
+  .ims td:nth-child(2){font-size:12px;line-height:1.5}
+  .ims .g{font-size:11px}
+  .ims bdi{letter-spacing:0}
+}
 
 /* donate */
 .donate{border-color:var(--gold)}
@@ -485,7 +494,15 @@ footer a{color:inherit}
   var ORDER=['أذكار الصباح','أذكار المساء','أذكار النوم','الأذكار بعد السلام من الصلاة'];
   ADHKAR.sort(function(a,b){var ia=ORDER.indexOf(a.t),ib=ORDER.indexOf(b.t);return (ia<0?9:ia)-(ib<0?9:ib)});
   var RADIO='https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
-  var HLS_JS='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+  var HLS_JS=['https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js','https://unpkg.com/hls.js@1.5.17/dist/hls.min.js'];
+  function loadHls(i){
+    if(window.Hls)return Promise.resolve();
+    if(i>=HLS_JS.length)return Promise.reject(new Error('hls'));
+    return loadScript(HLS_JS[i]).then(function(){if(!window.Hls)throw new Error('hls')})
+      .catch(function(){return loadHls(i+1)});
+  }
+  /* كروم بيقول "maybe" لملفات m3u8 وهو مش بيشغّلها؛ فالمعيار هو MediaSource: موجود = hls.js، مش موجود (سفاري/آيفون) = تشغيل أصلي */
+  function nativeHls(){return audio.canPlayType('application/vnd.apple.mpegurl')!=='' && !(window.MediaSource||window.ManagedMediaSource)}
   var TEXT_API='https://api.alquran.cloud/v1/';
   var AUDIO='https://cdn.islamic.network/quran/audio-surah/128/';
   var MADINAH='https://www.youtube.com/embed/27cln-IxOGo?autoplay=1&rel=0';
@@ -546,12 +563,11 @@ footer a{color:inherit}
   function playRadio(){
     if(mode==='radio'&&!audio.paused){audio.pause();return}
     detach();mode='radio';showBar('إذاعة القرآن الكريم');
-    if(audio.canPlayType('application/vnd.apple.mpegurl')){
+    if(nativeHls()){
       if(audio.src!==RADIO)audio.src=RADIO;
       audio.play().catch(fail);
     } else {
-      (window.Hls?Promise.resolve():loadScript(HLS_JS)).then(function(){
-        if(!window.Hls){fail();return}
+      loadHls(0).then(function(){
         hls=new window.Hls({enableWorker:true});
         hls.on(window.Hls.Events.ERROR,function(_,d){if(d&&d.fatal)fail()});
         hls.loadSource(RADIO);hls.attachMedia(audio);
