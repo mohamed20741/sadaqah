@@ -238,7 +238,7 @@ footer a{color:inherit}
     <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#0f6b4f"/><path d="M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z" fill="#ffffff" opacity="0.96"/><circle cx="45.5" cy="21" r="3" fill="#d8b878"/></svg></div>
     <div class="brand">
       <h1>صدقة</h1>
-      <p class="tagline">صدقة جارية عن ابني وعن أموات المسلمين</p>
+      <p class="tagline">القرآن الكريم والأذكار ومواقيت الصلاة</p>
     </div>
   </header>
   <p class="dedication">صدقة جارية عن <b>يوسف محمد السيد عبد العظيم</b> وعن أموات المسلمين</p>
@@ -811,36 +811,46 @@ footer a{color:inherit}
       var cached = localStorage.getItem(cacheKey);
       if (cached) { paintImsakiya(JSON.parse(cached)); imsLoaded = true; imsBusy = false; return; }
     } catch (e) {}
-    $('imsTable').innerHTML = '<tr><td style="padding:18px;color:var(--muted)">جارٍ حساب الإمساكية…</td></tr>';
-    // Ramadan start for the coming Ramadan
-    var now = new Date(), y = 1448;
-    var hj = window.__hijri;
-    if (hj) {
-      y = hj.year;
-      if (hj.month.number > 9) y = y + 1;
+    var msg = $('imsTable');
+    msg.innerHTML = '<tr><td style="padding:18px;color:var(--muted)">جارٍ حساب الإمساكية…</td></tr>';
+    var y = 1448;
+    if (window.__hijri) {
+      y = window.__hijri.year;
+      if (window.__hijri.month.number > 9) y = y + 1;
     }
-    fetch(HG + '01-09-' + y).then(function(r){ return r.json(); }).then(function(j){
-      var p = j.data.gregorian.date.split('-');
-      var start = new Date(+p[2], +p[1] - 1, +p[0]);
-      var days = [], idx = 0;
-      function chunk(){
-        var batch = [];
-        for (var k = 0; k < 6 && idx < 30; k++, idx++) {
-          (function(kk){ batch.push(timingsFor(new Date(start.getTime() + kk * 86400000))); })(idx);
+    var tries = 0;
+    function getStart(){
+      tries++;
+      return fetch(HG + '01-09-' + y).then(function(r){ return r.json(); }).then(function(j){
+        var p = j.data.gregorian.date.split('-');
+        return new Date(+p[2], +p[1] - 1, +p[0]);
+      }).catch(function(e){
+        if (tries < 3) { return new Promise(function(res){ setTimeout(res, 700); }).then(getStart); }
+        throw e;
+      });
+    }
+    getStart().then(function(start){
+      var days = [], i = 0;
+      function step(){
+        if (i >= 30) return Promise.resolve(days);
+        var k = i++;
+        var dt = new Date(start.getTime() + k * 86400000);
+        msg.innerHTML = '<tr><td style="padding:18px;color:var(--muted)">جارٍ حساب الإمساكية… ' + arNum(Math.min(k + 1, 30)) + ' / ' + arNum(30) + '</td></tr>';
+        function once(){
+          return timingsFor(dt).then(function(row){
+            if (+row.hijri.month.number === 9) days.push(row);
+          }).catch(function(){ return null; });
         }
-        if (!batch.length) return Promise.resolve(days);
-        return Promise.all(batch).then(function(rows){
-          rows.forEach(function(row){ if (+row.hijri.month.number === 9) days.push(row); });
-          return chunk();
-        });
+        return once().then(function(){ return new Promise(function(res){ setTimeout(res, 90); }); }).then(step);
       }
-      return chunk();
+      return step();
     }).then(function(days){
+      if (!days || days.length < 25) throw new Error('partial');
       try { localStorage.setItem(cacheKey, JSON.stringify(days)); } catch (e) {}
       paintImsakiya(days);
       imsLoaded = true; imsBusy = false;
     }).catch(function(){
-      $('imsTable').innerHTML = '<tr><td style="padding:18px;color:var(--muted)">تعذّر تحميل الإمساكية، جرّب مرة أخرى.</td></tr>';
+      $('imsTable').innerHTML = '<tr><td style="padding:18px;color:var(--muted)">تعذّر تحميل الإمساكية الآن. اضغط على تبويب «رمضان» تاني للمحاولة من جديد.</td></tr>';
       imsBusy = false;
     });
   }
