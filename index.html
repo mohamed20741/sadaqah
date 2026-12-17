@@ -534,7 +534,7 @@ footer a{color:inherit}
           if(x.nodeType===1){if(x.nodeName!=='SCRIPT'&&x.nodeName!=='STYLE')arabize(x)}
           else if(x.nodeType===3&&x.parentNode)arabize(x.parentNode);
         }}
-    }).observe(document.body,{childList:true,subtree:true})}catch(e){}
+    }).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
   }
   function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=function(){rej(new Error('load'))};document.head.appendChild(s)})}
   function detach(){if(hls){try{hls.destroy()}catch(e){};hls=null}}
@@ -1175,8 +1175,8 @@ footer a{color:inherit}
   openSurah(1,false);
   showTab('r');
   setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(function(){s.parentNode&&s.parentNode.removeChild(s)},450)}},2550);
-})();
   arabizeNow();
+})();
 </script>
 </body>
 </html>
