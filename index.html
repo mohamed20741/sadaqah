@@ -6,108 +6,242 @@
 <title>صدقة | القرآن والأذكار ومواقيت الصلاة</title>
 <meta name="description" content="صدقة جارية: إذاعة القرآن الكريم، بث قناة المدينة المنورة، قراءة المصحف والاستماع، الأذكار، ومواقيت الصلاة والصيام — بدون تسجيل دخول.">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f6b4f'/%3E%3Cpath d='M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z' fill='%23ffffff'/%3E%3Ccircle cx='45.5' cy='21' r='3' fill='%23d8b878'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f7f5ef;--card:#fff;--ink:#14231d;--muted:#5f6f68;--line:#e3ded1;--brand:#0f6b4f;--brand-ink:#fff;--accent:#b4884a;--qsize:26px}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1512;--card:#161f1b;--ink:#eaf1ed;--muted:#9aa8a2;--line:#26332d;--brand:#2f9c76;--brand-ink:#06120d;--accent:#d0a566}}
+:root{
+  --bg:#f6f4ee; --bg2:#efece2; --card:#ffffff; --ink:#152520; --muted:#5d6d66; --line:#e4dfd2;
+  --brand:#0f6b4f; --brand2:#0a4f3a; --brand-ink:#ffffff; --gold:#b4884a; --qsize:26px;
+  --r:18px; --sh:0 1px 2px rgba(21,37,32,.04), 0 8px 24px rgba(21,37,32,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1210; --bg2:#121a17; --card:#161f1b; --ink:#e9f0ec; --muted:#95a49d; --line:#25332d;
+    --brand:#2f9c76; --brand2:#1f7a5b; --brand-ink:#05130e; --gold:#d0a566;
+    --sh:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35); }
+}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
-.wrap{max-width:660px;margin:0 auto;padding:14px 13px 0}
-header{text-align:center;padding:6px 0 2px}
-h1{font-size:clamp(25px,6.5vw,34px);margin:0;color:var(--brand)}
-.tagline{margin:3px 0 0;font-size:14px;color:var(--muted)}
-nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;position:sticky;top:0;background:var(--bg);z-index:5}
-nav button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
-nav button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-h2{font-size:15px;margin:16px 0 8px;color:var(--muted);font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
-.card+.card{margin-top:10px}
-.station{display:flex;align-items:center;gap:12px}
-.icon{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink);font-size:17px;border:0;cursor:pointer;transition:transform .15s}
-.icon:hover{transform:scale(1.06)}
-.icon:focus-visible,.mic:focus-visible,.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.meta{min-width:0;flex:1}
-.name{font-size:16px;font-weight:700;margin:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -200px, var(--bg2), var(--bg) 60%) no-repeat, var(--bg);
+  color:var(--ink); -webkit-text-size-adjust:100%;
+  font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;
+  line-height:1.75; font-size:16px;
+}
+a{color:var(--brand)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 0}
+@media (min-width:820px){ .wrap{padding:26px 24px 0} }
+
+/* header */
+header{display:flex;align-items:center;gap:14px;justify-content:center;text-align:center;padding:6px 0 2px;flex-wrap:wrap}
+.logo{width:54px;height:54px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(15,107,79,.18))}
+.logo svg{width:100%;height:100%;display:block}
+.brand h1{font-size:clamp(26px,6.4vw,34px);margin:0;letter-spacing:.3px;color:var(--brand);line-height:1.2;font-weight:800}
+.brand .tagline{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.dedication{margin:10px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
+.dedication b{color:var(--brand);font-weight:700}
+
+/* nav */
+nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0 8px;position:sticky;top:0;z-index:20;
+  background:linear-gradient(to bottom,var(--bg) 65%,transparent);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s,transform .18s}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);box-shadow:0 4px 14px rgba(15,107,79,.22)}
+
+/* cards & type */
+h2{font-size:14px;margin:18px 0 10px;color:var(--muted);font-weight:700;letter-spacing:.2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.card+.card{margin-top:12px}
+.grid{display:grid;gap:12px}
+@media (min-width:680px){ .grid.two{grid-template-columns:1fr 1fr} }
+.name{font-size:16.5px;font-weight:700;margin:0}
 .sub{margin:0;font-size:12.5px;color:var(--muted)}
-.searchrow{display:flex;gap:8px;align-items:center}
-.mic{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--brand);color:var(--brand-ink);font-size:22px;transition:transform .15s,background .2s}
-.mic:hover{transform:scale(1.05)}
+.small{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.small a{color:inherit}
+
+/* stations */
+.station{display:flex;align-items:center;gap:14px}
+.icon{flex:0 0 auto;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--brand),var(--brand2));color:var(--brand-ink);font-size:17px;border:0;cursor:pointer;
+  box-shadow:0 6px 16px rgba(15,107,79,.25);transition:transform .18s ease, box-shadow .18s}
+.icon:hover{transform:translateY(-1px) scale(1.03)}
+.icon:focus-visible,.mic:focus-visible,.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
+  outline:3px solid var(--gold);outline-offset:2px}
+.meta{min-width:0;flex:1}
+
+/* search */
+.searchrow{display:flex;gap:10px;align-items:center}
+.mic{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(160deg,var(--brand),var(--brand2));color:var(--brand-ink);font-size:22px;
+  box-shadow:0 6px 18px rgba(15,107,79,.28);transition:transform .18s,background .2s}
+.mic:hover{transform:translateY(-1px) scale(1.03)}
 .mic.on{background:#c0392b;animation:pulse 1.2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}50%{box-shadow:0 0 0 12px rgba(192,57,43,0)}}
-input[type=search],select{font:inherit;font-size:15px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}50%{box-shadow:0 0 0 12px rgba(192,57,43,0)}}
+input[type=search],select{font:inherit;font-size:15px;color:inherit;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:11px 13px;min-width:0;transition:border-color .18s,background .18s}
+input[type=search]:focus,select:focus{border-color:var(--brand);background:var(--card)}
 input[type=search]{flex:1}
-.results{list-style:none;margin:10px 0 0;padding:0;max-height:220px;overflow:auto}
-.results li{padding:9px 10px;border-radius:10px;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.results{list-style:none;margin:10px 0 0;padding:0;max-height:230px;overflow:auto}
+.results li{padding:10px 11px;border-radius:10px;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;gap:8px}
 .results li:hover{background:var(--bg)}
 .results small{color:var(--muted)}
+
+/* quran */
 .qcontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .qcontrols select{flex:1 1 120px}
 .sz{display:flex;gap:6px}
-.sz button{font:inherit;font-weight:700;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
-.qtext{margin-top:12px;font-size:var(--qsize);line-height:2.15;max-height:58vh;overflow:auto;font-family:"Noto Naskh Arabic","Traditional Arabic","Scheherazade New",serif;text-align:justify}
+.sz button{font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+.qtext{margin-top:14px;font-size:var(--qsize);line-height:2.15;max-height:58vh;overflow:auto;
+  font-family:"Noto Naskh Arabic","Traditional Arabic","Scheherazade New",serif;text-align:justify}
 .qtext p{margin:0 0 10px}
 .qtext .muted{font-size:15px;color:var(--muted);font-family:inherit}
-.num{display:inline-block;font-size:.6em;color:var(--brand);border:1px solid var(--accent);border-radius:50%;min-width:1.9em;height:1.9em;line-height:1.9em;text-align:center;margin:0 3px;vertical-align:middle}
-.surahhead{text-align:center;font-size:.82em;color:var(--brand);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 0;margin:12px 0}
+.num{display:inline-block;font-size:.6em;color:var(--brand);border:1px solid var(--gold);border-radius:50%;
+  min-width:1.9em;height:1.9em;line-height:1.9em;text-align:center;margin:0 3px;vertical-align:middle}
+.surahhead{text-align:center;font-size:.82em;color:var(--brand);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:6px 0;margin:12px 0}
+
+/* buttons */
 .row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.row select{flex:1 1 130px}
-.btn{display:inline-block;text-decoration:none;padding:10px 15px;border-radius:12px;font:inherit;font-size:15px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:filter .15s}
-.btn:hover{filter:brightness(1.06)}
-.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.row select{flex:1 1 140px}
+.btn{display:inline-block;text-decoration:none;padding:11px 17px;border-radius:12px;font:inherit;font-size:15px;
+  font-weight:700;border:1px solid transparent;cursor:pointer;transition:filter .16s,transform .16s}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(160deg,var(--brand),var(--brand2));color:var(--brand-ink);box-shadow:0 6px 16px rgba(15,107,79,.22)}
 .btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
-.donate{border-color:var(--accent)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.small{font-size:12.5px;color:var(--muted);margin:9px 0 0}
-footer{margin:24px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
-footer a{color:inherit}
-.frame{margin-top:12px;position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.bar{position:sticky;bottom:0;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 0 0;padding:9px 11px;display:flex;align-items:center;gap:9px;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
-.bar .icon{width:38px;height:38px;font-size:15px}
-.bar .title{flex:1;min-width:0;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar input[type=range]{width:74px;accent-color:var(--brand)}
-.bar .x{background:transparent;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:4px}
-.hidden{display:none!important}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
-.chips button{font:inherit;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
+
+/* reciters */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.chips button{font:inherit;font-size:14px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);cursor:pointer;transition:background .16s,color .16s,border-color .16s}
+.chips button:hover{color:var(--ink)}
 .chips button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.dhikr{border-top:1px solid var(--line);padding:12px 0 4px}
+.slist{max-height:56vh;overflow:auto;margin-top:10px}
+.slist button{display:flex;width:100%;justify-content:space-between;gap:10px;font:inherit;font-size:15px;
+  padding:10px 6px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-align:right}
+.slist button:first-child{border-top:0}
+.slist button:hover{background:var(--bg);border-radius:8px}
+.slist .no{color:var(--muted);font-size:13px;min-width:2.4em}
+
+/* adhkar */
+.dhikr{border-top:1px solid var(--line);padding:14px 0 6px}
 .dhikr:first-child{border-top:0;padding-top:2px}
 .dhikr p{margin:0 0 8px;font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:19px;line-height:2}
 .dhikr .src{font-size:12px;color:var(--muted);font-family:inherit}
-.cnt{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.cnt button{font:inherit;font-size:13.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--brand);background:transparent;color:var(--brand);cursor:pointer}
+.cnt{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.cnt button{font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--brand);
+  background:transparent;color:var(--brand);cursor:pointer;transition:background .16s,color .16s}
 .cnt button.done{background:var(--brand);color:var(--brand-ink)}
 .cnt .left{font-size:12.5px;color:var(--muted)}
-.times{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.t{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+
+/* prayer */
+.times{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+@media (min-width:560px){ .times{grid-template-columns:1fr 1fr 1fr} }
+.t{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;
+  justify-content:space-between;align-items:center;font-size:15px;transition:border-color .2s,box-shadow .2s}
 .t b{font-weight:700}
-.t.next{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset}
-.t span{color:var(--muted);font-size:13px}
-.slist{max-height:58vh;overflow:auto;margin-top:8px}
-.slist button{display:flex;width:100%;justify-content:space-between;gap:8px;font:inherit;font-size:15px;padding:9px 6px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-align:right}
-.slist button:first-child{border-top:0}
-.slist button:hover{background:var(--bg)}
-.slist .no{color:var(--muted);font-size:13px;min-width:2.4em}
+.t.next{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset;background:var(--card)}
+.t span{color:var(--muted);font-size:13.5px}
+
+/* fasts */
 .fasts{margin-top:12px}
-.fasts .f{border-top:1px solid var(--line);padding:12px 0 4px}
+.fasts .f{border-top:1px solid var(--line);padding:14px 0 6px}
 .fasts .f:first-child{border-top:0;padding-top:2px}
-.fasts .f .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:16px;font-weight:700}
+.fasts .f .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:16px;font-weight:700;
+  background:transparent;border:0;padding:0;box-shadow:none}
 .fasts .f .r{font-size:12.5px;color:var(--brand);font-weight:700}
-.fasts .f p{margin:4px 0 0;font-size:14px}
-.fasts .f .ev{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:17px;line-height:1.9}
+.fasts .f p{margin:5px 0 0;font-size:14px}
+.fasts .f .ev{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:17px;line-height:1.95}
 .fasts .f .src{font-size:12px;color:var(--muted)}
 .fasts .f .when{font-size:13px;color:var(--brand)}
-.fasts .f .when b{color:var(--ink)}
+
+/* imsakiya */
+.dua{border-top:1px solid var(--line);padding:12px 0 4px}
+.dua:first-child{border-top:0;padding-top:0}
+.dua .t{font-size:15px;font-weight:700;margin:0 0 6px}
+.dua .x{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:18px;line-height:2;margin:0}
+.dua .s{font-size:12px;color:var(--muted);margin:6px 0 0}
+.ims{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+.ims th,.ims td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:center}
+.ims th{color:var(--muted);font-weight:600;font-size:13px;position:sticky;top:0;background:var(--card)}
+.ims td:first-child,.ims th:first-child{text-align:right}
+.ims tr.today{background:rgba(15,107,79,.07)}
+.ims tr.today td{font-weight:700;color:var(--brand)}
+.ims .g{color:var(--muted);font-size:12.5px}
+.imswrap{max-height:62vh;overflow:auto;margin-top:8px;border-radius:12px}
+
+/* donate */
+.donate{border-color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+
+/* player bar */
+.bar{position:sticky;bottom:0;margin-top:18px;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(10px);border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;
+  padding:11px 13px;display:flex;align-items:center;gap:11px;box-shadow:0 -8px 24px rgba(21,37,32,.09)}
+.bar .icon{width:42px;height:42px;font-size:15px}
+.bar .title{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar input[type=range]{width:80px;accent-color:var(--brand)}
+.bar .x{background:transparent;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:6px;border-radius:8px}
+.bar .x:hover{background:var(--bg)}
+.eq{display:none;align-items:flex-end;gap:2.5px;height:16px;margin-inline-end:2px}
+.eq i{display:block;width:3px;height:5px;border-radius:2px;background:var(--brand);opacity:.85}
+.bar.playing .eq{display:flex}
+.bar.playing .eq i{animation:eq 1s ease-in-out infinite}
+.bar.playing .eq i:nth-child(2){animation-delay:.18s}
+.bar.playing .eq i:nth-child(3){animation-delay:.36s}
+.bar.playing .eq i:nth-child(4){animation-delay:.54s}
+@keyframes eq{0%,100%{height:4px}50%{height:15px}}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  .bar.playing .eq i{height:9px}
+}
+
+/* frame */
+.frame{margin-top:12px;position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* tabs transition */
+.tabsec{animation:tabin .24s ease both}
+@keyframes tabin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .tabsec{animation:none} }
+
+/* footer */
+footer{margin:28px 0 0;text-align:center;font-size:12.5px;color:var(--muted);padding-bottom:18px}
+footer .fname{font-size:13.5px;color:var(--brand);font-weight:700;margin:0 0 6px}
+footer a{color:inherit}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;text-align:center;
+  background:linear-gradient(170deg,#0b3a2b,#08261d);color:#f3efe4;padding:28px;
+  transition:opacity .4s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .in{max-width:520px}
+#splash .lg{width:64px;height:64px;margin:0 auto 18px;opacity:.95}
+#splash .d1{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:clamp(19px,4.6vw,24px);line-height:2;margin:0 0 14px;color:#f7f3e8}
+#splash .d2{font-size:clamp(14px,3.6vw,16px);margin:0;color:#d9d0b8}
+#splash .nm{font-size:clamp(16px,4vw,19px);font-weight:700;margin:14px 0 0;color:#e9dcb6;letter-spacing:.3px}
+#splash .ln{width:46px;height:1px;background:rgba(233,220,182,.45);margin:16px auto 0}
+.hidden{display:none !important}
 </style>
 </head>
 <body>
+<div id="splash"><div class="in">
+<div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#0f6b4f"/><path d="M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z" fill="#ffffff" opacity="0.96"/><circle cx="45.5" cy="21" r="3" fill="#d8b878"/></svg></div>
+<p class="d1">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ</p>
+<p class="d2">اللهم اجعله ذخرًا لوالديه</p>
+<div class="ln"></div>
+<p class="nm">يوسف محمد السيد عبد العظيم</p>
+</div></div>
 <div class="wrap">
 
   <header>
-    <h1>صدقة</h1>
-    <p class="tagline">صدقة جارية عن ابني وعن أموات المسلمين</p>
+    <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#0f6b4f"/><path d="M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z" fill="#ffffff" opacity="0.96"/><circle cx="45.5" cy="21" r="3" fill="#d8b878"/></svg></div>
+    <div class="brand">
+      <h1>صدقة</h1>
+      <p class="tagline">صدقة جارية عن ابني وعن أموات المسلمين</p>
+    </div>
   </header>
+  <p class="dedication">صدقة جارية عن <b>يوسف محمد السيد عبد العظيم</b> وعن أموات المسلمين</p>
 
   <section class="card" style="margin-top:12px">
     <div class="searchrow">
@@ -119,17 +253,18 @@ footer a{color:inherit}
   </section>
 
   <nav id="tabs">
-    <button data-tab="b" class="on">البث</button>
+    <button data-tab="b">البث</button>
     <button data-tab="q">المصحف</button>
-    <button data-tab="r">القرّاء</button>
+    <button data-tab="r" class="on">القرّاء</button>
     <button data-tab="a">أذكار</button>
     <button data-tab="p">الصلاة</button>
+    <button data-tab="m">رمضان</button>
     <button data-tab="d">تبرع</button>
   </nav>
 
   <main>
     <!-- البث -->
-    <section id="tab-b">
+    <section id="tab-b" class="hidden tabsec">
       <h2>البث المباشر</h2>
       <div class="card">
         <div class="station">
@@ -154,7 +289,7 @@ footer a{color:inherit}
     </section>
 
     <!-- المصحف -->
-    <section id="tab-q" class="hidden">
+    <section id="tab-q" class="hidden tabsec">
       <h2>المصحف</h2>
       <div class="card">
         <div class="qcontrols">
@@ -178,7 +313,7 @@ footer a{color:inherit}
     </section>
 
     <!-- القراء -->
-    <section id="tab-r" class="hidden">
+    <section id="tab-r" class="tabsec">
       <h2>القرّاء</h2>
       <div class="card">
         <input id="recSearch" type="search" placeholder="ابحث عن قارئ…" aria-label="ابحث عن قارئ" style="width:100%">
@@ -192,7 +327,7 @@ footer a{color:inherit}
     </section>
 
     <!-- أذكار -->
-    <section id="tab-a" class="hidden">
+    <section id="tab-a" class="hidden tabsec">
       <h2>الأذكار</h2>
       <div class="chips" id="adhkarChips"></div>
       <div class="card" id="adhkarBody"></div>
@@ -200,7 +335,7 @@ footer a{color:inherit}
     </section>
 
     <!-- الصلاة -->
-    <section id="tab-p" class="hidden">
+    <section id="tab-p" class="hidden tabsec">
       <h2>مواقيت الصلاة والصيام</h2>
       <div class="card">
         <div class="row" style="margin-top:0">
@@ -219,8 +354,23 @@ footer a{color:inherit}
       </div>
     </section>
 
+    <!-- رمضان -->
+    <section id="tab-m" class="hidden tabsec">
+      <h2>إمساكية رمضان ١٤٤٨</h2>
+      <div class="card">
+        <p class="name" id="imsTitle">رمضان ١٤٤٨</p>
+        <p class="small" id="imsNote">الإمساك والإفطار محسوبان لموقعك من نفس مصدر المواقيت. التقويم محسوب فلكيًا، وقد يختلف يومًا عن رؤية الهلال المحلية.</p>
+        <div class="imswrap"><table class="ims" id="imsTable"></table></div>
+        <p class="small" id="imsSource"></p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <p class="name">أدعية رمضان</p>
+        <div id="ramadanDuas"></div>
+      </div>
+    </section>
+
     <!-- تبرع -->
-    <section id="tab-d" class="hidden">
+    <section id="tab-d" class="hidden tabsec">
       <h2>تبرع</h2>
       <div class="card donate">
         <p class="name">مستشفى أبو الريش للأطفال — قسم القلب</p>
@@ -236,12 +386,14 @@ footer a{color:inherit}
 
   <div class="bar hidden" id="bar">
     <button class="icon" id="pp" aria-label="تشغيل أو إيقاف">▶</button>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="title" id="nowtitle">—</span>
     <input id="vol" type="range" min="0" max="100" value="80" aria-label="مستوى الصوت">
     <button class="x" id="stop" aria-label="إغلاق المشغل">✕</button>
   </div>
 
   <footer>
+    <p class="fname">يوسف محمد السيد عبد العظيم</p>
     <p>اللهم اجعله صدقة جارية عن ابني وعن أموات المسلمين.</p>
     <p>البث: إذاعة القرآن الكريم (الهيئة الوطنية للإعلام) وقناة السنة النبوية (هيئة الإذاعة والتلفزيون السعودية). النص والتلاوات من <a href="https://alquran.cloud" target="_blank" rel="noopener">Islamic Network</a>. المواقيت من <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan</a>.</p>
   </footer>
@@ -273,17 +425,18 @@ footer a{color:inherit}
   function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.async=true;s.onload=res;s.onerror=function(){rej(new Error('load'))};document.head.appendChild(s)})}
   function detach(){if(hls){try{hls.destroy()}catch(e){};hls=null}}
   function showBar(t){nowtitle.textContent=t;bar.classList.remove('hidden')}
-  function setPlaying(on){pp.textContent=on?'❚❚':'▶'}
+  function setPlaying(on){pp.textContent=on?'❚❚':'▶';bar.classList.toggle('playing',!!on)}
   function fail(){setPlaying(false);nowtitle.textContent='تعذّر التشغيل — جرّب مرة أخرى'}
 
   /* tabs */
   var tabs=$('tabs').querySelectorAll('button');
   function showTab(id){
-    ['b','q','r','a','p','d'].forEach(function(k){$('tab-'+k).classList.toggle('hidden',k!==id)});
+    ['b','q','r','a','p','m','d'].forEach(function(k){$('tab-'+k).classList.toggle('hidden',k!==id)});
     tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===id)});
     if(id==='p'){initPrayer()}
     if(id==='a'){renderAdhkar()}
     if(id==='r'){renderReciters()}
+    if(id==='m'){loadImsakiya()}
     window.scrollTo({top:0,behavior:'smooth'});
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
@@ -453,7 +606,8 @@ footer a{color:inherit}
       $('times').innerHTML=html;
       var h=j.data.date.hijri;
       $('hijri').textContent='التاريخ الهجري: '+h.day+' '+h.month.ar+' '+h.year+' هـ — '+LOC.name;
-      renderFasts({day:+h.day,month:{number:+h.month.number},year:+h.year});
+      window.__hijri={day:+h.day,month:{number:+h.month.number},year:+h.year};
+      renderFasts(window.__hijri);
       $('ptSource').textContent='المواقيت: AlAdhan API — طريقة '+(LOC.m===5?'الهيئة المصرية العامة للمساحة':LOC.m===4?'أم القرى':'دبي')+(nextName?' — القادمة: '+nextName+(tomorrow?' (غدًا)':''):'')+'.';
       try{localStorage.setItem('sadaqah_city',JSON.stringify(LOC))}catch(e){}
     }).catch(function(){
@@ -613,6 +767,102 @@ footer a{color:inherit}
     }).catch(function(){ box.innerHTML = '<p class="small">تعذّر حساب المواعيد القادمة.</p>'; });
   }
 
+
+  /* إمساكية رمضان */
+  var imsLoaded = false, imsBusy = false;
+  var DUAS = [
+    { t: 'دعاء رؤية الهلال',
+      x: 'اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، وَالتَّوْفِيقِ لِمَا تُحِبُّ وَتَرْضَى، رَبُّنَا وَرَبُّكَ اللهُ',
+      s: 'رواه الترمذي — وفتوى دار الإفتاء المصرية «ما يقال عند رؤية الهلال»',
+      u: 'https://www.dar-alifta.org/ar/fatwa/details/24541' },
+    { t: 'دعاء الصائم عند الإفطار',
+      x: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللهُ',
+      s: 'رواه أبو داود',
+      u: 'https://sunnah.com/abudawud:2357' },
+    { t: 'دعاء ليلة القدر',
+      x: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',
+      s: 'رواه الترمذي — وفتوى دار الإفتاء المصرية «كيفية الفوز بليلة القدر والدعاء المأثور فيها»',
+      u: 'https://www.dar-alifta.org/ar/fatwa/details/11079' }
+  ];
+  function renderDuas(){
+    var box = $('ramadanDuas');
+    if (box.children.length) return;
+    box.innerHTML = DUAS.map(function(d){
+      return '<div class="dua"><p class="t">' + d.t + '</p><p class="x">' + d.x + '</p>' +
+        '<p class="s">' + d.s + ' — <a href="' + d.u + '" target="_blank" rel="noopener">المصدر</a></p></div>';
+    }).join('');
+  }
+  function dayKey(dt){ return dt.getFullYear() + '-' + (dt.getMonth() + 1) + '-' + dt.getDate(); }
+  function timingsFor(dt){
+    var s = ('0' + dt.getDate()).slice(-2) + '-' + ('0' + (dt.getMonth() + 1)).slice(-2) + '-' + dt.getFullYear();
+    return fetch(PT + s + '?latitude=' + LOC.la + '&longitude=' + LOC.lo + '&method=' + LOC.m)
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        return { g: new Date(dt), imsak: j.data.timings.Imsak, iftar: j.data.timings.Maghrib,
+                 hijri: j.data.date.hijri };
+      });
+  }
+  function loadImsakiya(){
+    renderDuas();
+    if (imsLoaded || imsBusy) return;
+    imsBusy = true;
+    var cacheKey = 'sadaqah_ims_' + LOC.la.toFixed(2) + '_' + LOC.lo.toFixed(2) + '_' + new Date().toDateString();
+    try {
+      var cached = localStorage.getItem(cacheKey);
+      if (cached) { paintImsakiya(JSON.parse(cached)); imsLoaded = true; imsBusy = false; return; }
+    } catch (e) {}
+    $('imsTable').innerHTML = '<tr><td style="padding:18px;color:var(--muted)">جارٍ حساب الإمساكية…</td></tr>';
+    // Ramadan start for the coming Ramadan
+    var now = new Date(), y = 1448;
+    var hj = window.__hijri;
+    if (hj) {
+      y = hj.year;
+      if (hj.month.number > 9) y = y + 1;
+    }
+    fetch(HG + '01-09-' + y).then(function(r){ return r.json(); }).then(function(j){
+      var p = j.data.gregorian.date.split('-');
+      var start = new Date(+p[2], +p[1] - 1, +p[0]);
+      var days = [], idx = 0;
+      function chunk(){
+        var batch = [];
+        for (var k = 0; k < 6 && idx < 30; k++, idx++) {
+          (function(kk){ batch.push(timingsFor(new Date(start.getTime() + kk * 86400000))); })(idx);
+        }
+        if (!batch.length) return Promise.resolve(days);
+        return Promise.all(batch).then(function(rows){
+          rows.forEach(function(row){ if (+row.hijri.month.number === 9) days.push(row); });
+          return chunk();
+        });
+      }
+      return chunk();
+    }).then(function(days){
+      try { localStorage.setItem(cacheKey, JSON.stringify(days)); } catch (e) {}
+      paintImsakiya(days);
+      imsLoaded = true; imsBusy = false;
+    }).catch(function(){
+      $('imsTable').innerHTML = '<tr><td style="padding:18px;color:var(--muted)">تعذّر تحميل الإمساكية، جرّب مرة أخرى.</td></tr>';
+      imsBusy = false;
+    });
+  }
+  function paintImsakiya(days){
+    if (!days || !days.length) { $('imsTable').innerHTML = '<tr><td style="padding:18px;color:var(--muted)">لا توجد بيانات.</td></tr>'; return; }
+    var first = new Date(days[0].g), last = new Date(days[days.length - 1].g);
+    $('imsTitle').textContent = 'رمضان ١٤٤٨ — من ' + fmtDate(first) + ' إلى ' + fmtDate(last) + ' (' + arNum(days.length) + ' يومًا)';
+    var todayKey = dayKey(new Date());
+    var rows = '<tr><th>رمضان</th><th>اليوم</th><th>الإمساك</th><th>الإفطار</th></tr>';
+    days.forEach(function(d, i){
+      var dt = new Date(d.g);
+      var isToday = dayKey(dt) === todayKey;
+      rows += '<tr' + (isToday ? ' class="today"' : '') + '>' +
+        '<td>' + arNum(i + 1) + '</td>' +
+        '<td>' + fmtDate(dt) + '<div class="g">' + ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][dt.getDay()] + '</div></td>' +
+        '<td>' + to12(d.imsak) + '</td>' +
+        '<td>' + to12(d.iftar) + '</td></tr>';
+    });
+    $('imsTable').innerHTML = rows;
+    $('imsSource').textContent = 'المصدر: AlAdhan API — طريقة الهيئة المصرية العامة للمساحة. أول أيام رمضان ١٤٤٨ حسب هذا الحساب: ' + fmtDate(first) + '.';
+  }
+
   /* voice + search */
   function norm(s){
     return (s||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
@@ -714,6 +964,8 @@ footer a{color:inherit}
   renderChips();
   renderReciters();
   openSurah(1,false);
+  showTab('r');
+  setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(function(){s.parentNode&&s.parentNode.removeChild(s)},450)}},2550);
 })();
 </script>
 </body>
