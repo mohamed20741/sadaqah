@@ -3,20 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* theme bootstrap — runs before first paint */
+(function(){try{
+  var t=localStorage.getItem('sadaqah_theme');
+  if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'green'; }
+  document.documentElement.setAttribute('data-theme', t);
+}catch(e){}})();</script>
 <title>صدقة | القرآن والأذكار ومواقيت الصلاة</title>
 <meta name="description" content="صدقة جارية: إذاعة القرآن الكريم، بث قناة المدينة المنورة، قراءة المصحف والاستماع، الأذكار، ومواقيت الصلاة والصيام — بدون تسجيل دخول.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f6b4f'/%3E%3Cpath d='M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z' fill='%23ffffff'/%3E%3Ccircle cx='45.5' cy='21' r='3' fill='%23d8b878'/%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#f6f4ee; --bg2:#efece2; --card:#ffffff; --ink:#152520; --muted:#5d6d66; --line:#e4dfd2;
-  --brand:#0f6b4f; --brand2:#0a4f3a; --brand-ink:#ffffff; --gold:#b4884a; --qsize:26px;
-  --r:18px; --sh:0 1px 2px rgba(21,37,32,.04), 0 8px 24px rgba(21,37,32,.05);
+:root, [data-theme="green"]{
+  --bg:#f6f4ee; --bg2:#efece2; --card:#ffffff; --ink:#152520; --muted:#586861; --line:#e4dfd2;
+  --brand:#0f6b4f; --brand2:#0a4f3a; --brand-ink:#ffffff; --gold:#a97c3f; --qsize:26px;
+  --r:18px; --sh:0 1px 2px rgba(21,37,32,.04), 0 8px 24px rgba(21,37,32,.05); color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0d1210; --bg2:#121a17; --card:#161f1b; --ink:#e9f0ec; --muted:#95a49d; --line:#25332d;
-    --brand:#2f9c76; --brand2:#1f7a5b; --brand-ink:#05130e; --gold:#d0a566;
-    --sh:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35); }
+[data-theme="blue"]{
+  --bg:#f3f6f9; --bg2:#e8eef4; --card:#ffffff; --ink:#10222c; --muted:#526673; --line:#dbe4eb;
+  --brand:#0f5a86; --brand2:#0a4364; --brand-ink:#ffffff; --gold:#a8813c; --qsize:26px;
+  --r:18px; --sh:0 1px 2px rgba(16,34,44,.05), 0 8px 24px rgba(16,34,44,.06); color-scheme:light;
+}
+[data-theme="sand"]{
+  --bg:#faf5ec; --bg2:#f2e9d9; --card:#fffdf7; --ink:#2a2116; --muted:#6b5b46; --line:#e8dcc6;
+  --brand:#8a5420; --brand2:#6a3f16; --brand-ink:#fffdf7; --gold:#a97c3f; --qsize:26px;
+  --r:18px; --sh:0 1px 2px rgba(42,33,22,.05), 0 8px 24px rgba(42,33,22,.06); color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0d1210; --bg2:#121a17; --card:#161f1b; --ink:#e9f0ec; --muted:#9aa8a1; --line:#25332d;
+  --brand:#38a97f; --brand2:#1f7a5b; --brand-ink:#04120c; --gold:#d0a566; --qsize:26px;
+  --r:18px; --sh:0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.4); color-scheme:dark;
+}
+[data-theme="night"]{
+  --bg:#0a1017; --bg2:#0f1824; --card:#121c29; --ink:#e7eef7; --muted:#9db0c4; --line:#1f2d3f;
+  --brand:#4ea3d8; --brand2:#2c7cab; --brand-ink:#04121b; --gold:#d7b273; --qsize:26px;
+  --r:18px; --sh:0 1px 2px rgba(0,0,0,.5), 0 10px 28px rgba(0,0,0,.45); color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -29,6 +50,19 @@ body{
 a{color:var(--brand)}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 0}
 @media (min-width:820px){ .wrap{padding:26px 24px 0} }
+
+
+/* theme switcher */
+.themes{display:flex;gap:9px;justify-content:center;align-items:center;margin:12px 0 2px}
+.themes button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;
+  transition:transform .16s,border-color .16s,box-shadow .16s}
+.themes button:hover{transform:scale(1.08)}
+.themes button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.themes .sw-green{background:linear-gradient(140deg,#0f6b4f,#0a4f3a)}
+.themes .sw-blue{background:linear-gradient(140deg,#0f5a86,#0a4364)}
+.themes .sw-sand{background:linear-gradient(140deg,#8a5420,#6a3f16)}
+.themes .sw-dark{background:linear-gradient(140deg,#1f3a30,#0d1210)}
+.themes .sw-night{background:linear-gradient(140deg,#2c7cab,#0a1017)}
 
 /* header */
 header{display:flex;align-items:center;gap:14px;justify-content:center;text-align:center;padding:6px 0 2px;flex-wrap:wrap}
@@ -43,6 +77,7 @@ header{display:flex;align-items:center;gap:14px;justify-content:center;text-alig
 nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0 8px;position:sticky;top:0;z-index:20;
   background:linear-gradient(to bottom,var(--bg) 65%,transparent);scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
+nav{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
 nav button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;
   border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;
   transition:background .18s,color .18s,border-color .18s,transform .18s}
@@ -55,6 +90,7 @@ h2{font-size:14px;margin:18px 0 10px;color:var(--muted);font-weight:700;letter-s
 .card+.card{margin-top:12px}
 .grid{display:grid;gap:12px}
 @media (min-width:680px){ .grid.two{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ #recList{display:grid;grid-template-columns:1fr 1fr;gap:8px} #recList button{width:100%;font-size:13px;padding:9px 8px;line-height:1.5} }
 .name{font-size:16.5px;font-weight:700;margin:0}
 .sub{margin:0;font-size:12.5px;color:var(--muted)}
 .small{font-size:12.5px;color:var(--muted);margin:10px 0 0}
@@ -69,6 +105,7 @@ h2{font-size:14px;margin:18px 0 10px;color:var(--muted);font-weight:700;letter-s
 .icon:focus-visible,.mic:focus-visible,.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{
   outline:3px solid var(--gold);outline-offset:2px}
 .meta{min-width:0;flex:1}
+.live{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:2px 10px;opacity:.9}
 
 /* search */
 .searchrow{display:flex;gap:10px;align-items:center}
@@ -122,6 +159,16 @@ input[type=search]{flex:1}
 .slist button:first-child{border-top:0}
 .slist button:hover{background:var(--bg);border-radius:8px}
 .slist .no{color:var(--muted);font-size:13px;min-width:2.4em}
+
+
+/* quick surahs */
+.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.quick button{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;
+  border:1px dashed var(--gold);background:transparent;color:var(--ink);cursor:pointer}
+.quick button:hover{background:var(--bg)}
+.quick button.fav{border-style:solid;border-color:var(--brand);color:var(--brand)}
+.slist button .st{color:var(--gold);font-size:15px;min-width:1.4em;text-align:center}
+.slist button .st.on{color:var(--gold)}
 
 /* adhkar */
 .dhikr{border-top:1px solid var(--line);padding:14px 0 6px}
@@ -226,7 +273,7 @@ footer a{color:inherit}
 </head>
 <body>
 <div id="splash"><div class="in">
-<div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#0f6b4f"/><path d="M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z" fill="#ffffff" opacity="0.96"/><circle cx="45.5" cy="21" r="3" fill="#d8b878"/></svg></div>
+<div class="lg"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="var(--brand)"/><path d="M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z" fill="#ffffff" opacity="0.96"/><circle cx="45.5" cy="21" r="3" fill="var(--gold)"/></svg></div>
 <p class="d1">اللهم اغفر له وارحمه، وعافه واعف عنه، وأكرم نزله، ووسع مدخله</p>
 <p class="d2">اللهم اجعله ذخرًا لوالديه</p>
 <div class="ln"></div>
@@ -235,7 +282,7 @@ footer a{color:inherit}
 <div class="wrap">
 
   <header>
-    <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#0f6b4f"/><path d="M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z" fill="#ffffff" opacity="0.96"/><circle cx="45.5" cy="21" r="3" fill="#d8b878"/></svg></div>
+    <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="var(--brand)"/><path d="M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z" fill="#ffffff" opacity="0.96"/><circle cx="45.5" cy="21" r="3" fill="var(--gold)"/></svg></div>
     <div class="brand">
       <h1>صدقة</h1>
       <p class="tagline">القرآن الكريم والأذكار ومواقيت الصلاة</p>
@@ -243,6 +290,7 @@ footer a{color:inherit}
   </header>
   <p class="dedication">صدقة جارية عن <b>يوسف محمد السيد عبد العظيم</b> وعن أموات المسلمين</p>
 
+  <div class="themes" id="themes" role="group" aria-label="ألوان الموقع"></div>
   <section class="card" style="margin-top:12px">
     <div class="searchrow">
       <button class="mic" id="mic" aria-label="ابحث بالصوت">🎙</button>
@@ -273,6 +321,7 @@ footer a{color:inherit}
             <p class="name">إذاعة القرآن الكريم</p>
             <p class="sub">بث مباشر من القاهرة</p>
           </div>
+          <span class="live">مباشر</span>
         </div>
       </div>
       <div class="card">
@@ -282,6 +331,7 @@ footer a{color:inherit}
             <p class="name">قناة المدينة المنورة</p>
             <p class="sub">بث مباشر من المسجد النبوي</p>
           </div>
+          <span class="live">مباشر</span>
         </div>
         <div class="frame hidden" id="mframe"></div>
         <p class="small">البث من القناة الرسمية على يوتيوب (قناة السنة النبوية)، وقد يظهر إعلان من يوتيوب. لو البث مش شغال: <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">افتحه على يوتيوب</a>.</p>
@@ -317,6 +367,7 @@ footer a{color:inherit}
       <h2>القرّاء</h2>
       <div class="card">
         <input id="recSearch" type="search" placeholder="ابحث عن قارئ…" aria-label="ابحث عن قارئ" style="width:100%">
+        <div class="quick" id="quickRow"></div>
         <div class="chips" id="recList" style="margin-top:10px"></div>
         <p class="small">اختر قارئًا لعرض السور الـ١١٤ كاملة، والاستماع بث مباشر بدون تحميل.</p>
       </div>
@@ -395,6 +446,7 @@ footer a{color:inherit}
   <footer>
     <p class="fname">يوسف محمد السيد عبد العظيم</p>
     <p>اللهم اجعله صدقة جارية عن ابني وعن أموات المسلمين.</p>
+    <p>الموقع للاستماع والقراءة فقط: بدون تسجيل دخول، وبدون أي تحميل، وبدون إعلانات. ما يُحفظ على جهازك (اللون، حجم الخط، المدينة، المفضلة، عدّاد الأذكار) لا يُرسل لأي مكان.</p>
     <p>البث: إذاعة القرآن الكريم (الهيئة الوطنية للإعلام) وقناة السنة النبوية (هيئة الإذاعة والتلفزيون السعودية). النص والتلاوات من <a href="https://alquran.cloud" target="_blank" rel="noopener">Islamic Network</a>. المواقيت من <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan</a>.</p>
   </footer>
 </div>
@@ -433,6 +485,7 @@ footer a{color:inherit}
   function showTab(id){
     ['b','q','r','a','p','m','d'].forEach(function(k){$('tab-'+k).classList.toggle('hidden',k!==id)});
     tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===id)});
+    try{var act=$('tabs').querySelector('button.on');if(act&&act.scrollIntoView)act.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
     if(id==='p'){initPrayer()}
     if(id==='a'){renderAdhkar()}
     if(id==='r'){renderReciters()}
@@ -509,7 +562,8 @@ footer a{color:inherit}
   }
   function openSurah(n,play){selSurah.value=String(n);load('surah',n);if(play)playSurah(n)}
 
-  /* adhkar */
+  
+/* adhkar */
   var curCat=0;
   function renderChips(){
     var c=$('adhkarChips');c.innerHTML='';
@@ -652,17 +706,96 @@ footer a{color:inherit}
       l.appendChild(b);
     });
   }
+  var favOnly = false;
+  function getFav(){ try { return JSON.parse(localStorage.getItem('sadaqah_fav') || '[]'); } catch (e) { return []; } }
+  function setFav(a){ try { localStorage.setItem('sadaqah_fav', JSON.stringify(a)); } catch (e) {} }
+  function toggleFav(n){
+    var a = getFav(), i = a.indexOf(n);
+    if (i >= 0) a.splice(i, 1); else a.push(n);
+    setFav(a); paintSurahs(); paintFavChip();
+  }
+  function paintFavChip(){
+    var c = $('favChip'); if (!c) return;
+    var n = getFav().length;
+    c.textContent = '★ المفضلة' + (n ? ' (' + arNum(n) + ')' : '');
+    c.classList.toggle('fav', favOnly);
+  }
+  function paintSurahs(){
+    if (!curRec) return;
+    var box = $('recSurahs'); box.innerHTML = '';
+    var fav = getFav();
+    var list = [];
+    for (var i = 0; i < SURAH.length; i++) {
+      if (!favOnly || fav.indexOf(i + 1) >= 0) list.push(i);
+    }
+    if (!list.length) {
+      box.innerHTML = '<p class="small" style="padding:14px">مفيش سور في المفضلة لسه. اضغط النجمة ★ جنب أي سورة.</p>';
+      return;
+    }
+    list.forEach(function(i){
+      var b = document.createElement('button');
+      var on = fav.indexOf(i + 1) >= 0;
+      b.innerHTML = '<span>' + SURAH[i] + '</span>' +
+        '<span class="no">' + arNum(i + 1) + '</span>' +
+        '<span class="st' + (on ? ' on' : '') + '" role="button" tabindex="0" aria-label="إضافة للمفضلة">' + (on ? '★' : '☆') + '</span>';
+      b.addEventListener('click', function(ev){
+        if (ev.target && ev.target.classList && ev.target.classList.contains('st')) { toggleFav(i + 1); return; }
+        playReciter(curRec, i + 1);
+      });
+      box.appendChild(b);
+    });
+  }
   function selectReciter(r, btn){
     curRec = r;
     Array.prototype.forEach.call($('recList').children, function(b){ b.classList.remove('on'); });
     if (btn) btn.classList.add('on');
     $('recName').textContent = r.n + ' — ' + r.s + ' — رواية ' + (r.q === 'Hafs' ? 'حفص عن عاصم' : r.q);
     $('recSurahCard').classList.remove('hidden');
-    var box = $('recSurahs'); box.innerHTML = '';
-    SURAH.forEach(function(n, i){
+    paintSurahs();
+  }
+  var QUICK = [['الكهف', 18], ['يس', 36], ['الرحمن', 55], ['الملك', 67], ['البقرة', 2], ['الفاتحة', 1]];
+  function renderQuick(){
+    var box = $('quickRow');
+    if (box.children.length) return;
+    QUICK.forEach(function(q){
       var b = document.createElement('button');
-      b.innerHTML = '<span>' + n + '</span><span class="no">' + arNum(i + 1) + '</span>';
-      b.addEventListener('click', function(){ playReciter(r, i + 1); });
+      b.textContent = 'سورة ' + q[0];
+      b.addEventListener('click', function(){
+        if (!curRec) {
+          selectReciter(RECITERS[0], $('recList').children[0]);
+        }
+        playReciter(curRec, q[1]);
+      });
+      box.appendChild(b);
+    });
+    var f = document.createElement('button');
+    f.id = 'favChip';
+    f.textContent = '★ المفضلة';
+    f.addEventListener('click', function(){ favOnly = !favOnly; paintFavChip(); paintSurahs(); });
+    box.appendChild(f);
+    paintFavChip();
+  }
+  /* theme switcher */
+  var THEMES = [['green', 'أخضر'], ['blue', 'أزرق'], ['sand', 'رملي'], ['dark', 'داكن'], ['night', 'ليلي']];
+  function setTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('sadaqah_theme', t); } catch (e) {}
+    var box = $('themes');
+    Array.prototype.forEach.call(box.children, function(b, i){
+      b.setAttribute('aria-pressed', THEMES[i][0] === t ? 'true' : 'false');
+    });
+  }
+  function renderThemes(){
+    var box = $('themes');
+    if (box.children.length) return;
+    var cur = document.documentElement.getAttribute('data-theme') || 'green';
+    THEMES.forEach(function(t){
+      var b = document.createElement('button');
+      b.className = 'sw-' + t[0];
+      b.title = 'لون ' + t[1];
+      b.setAttribute('aria-label', 'لون ' + t[1]);
+      b.setAttribute('aria-pressed', t[0] === cur ? 'true' : 'false');
+      b.addEventListener('click', function(){ setTheme(t[0]); });
       box.appendChild(b);
     });
   }
@@ -972,6 +1105,8 @@ footer a{color:inherit}
   });
 
   renderChips();
+  renderThemes();
+  renderQuick();
   renderReciters();
   openSurah(1,false);
   showTab('r');
