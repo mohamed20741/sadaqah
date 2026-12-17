@@ -236,13 +236,17 @@ input[type=search]{flex:1}
 .ims .g{color:var(--muted);font-size:12.5px}
 .imswrap{max-height:62vh;overflow:auto;margin-top:8px;border-radius:12px}
 @media (max-width:560px){
-  .ims{font-size:12.5px}
-  .ims th,.ims td{padding:7px 3px}
+  .ims{font-size:13px;table-layout:fixed}
+  .ims th,.ims td{padding:8px 4px;overflow:visible}
   .ims th{font-size:11.5px}
-  .ims td:first-child{width:2.2em;font-size:12px}
-  .ims td:nth-child(2){font-size:12px;line-height:1.5}
+  .ims td:first-child,.ims th:first-child{width:14%;font-size:13px}
+  .ims td:nth-child(2),.ims th:nth-child(2){width:31%;font-size:12.5px;line-height:1.55}
+  .ims td:nth-child(3),.ims th:nth-child(3),
+  .ims td:nth-child(4),.ims th:nth-child(4){width:27.5%}
+  .ims td:nth-child(3),.ims td:nth-child(4){font-size:15px;font-weight:700;white-space:nowrap;letter-spacing:.4px}
+  .ims td:nth-child(3) bdi,.ims td:nth-child(4) bdi{white-space:nowrap;font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+  .ims .yr{display:none}
   .ims .g{font-size:11px}
-  .ims bdi{letter-spacing:0}
 }
 
 /* donate */
@@ -742,7 +746,8 @@ footer a{color:inherit}
     if(!hm)return '';
     var p=hm.split(':'),h=+p[0],m=p[1];
     var suf=h<12?'ص':'م';var hh=h%12;if(hh===0)hh=12;
-    return '<bdi dir="ltr">'+arNum(hh)+':'+arNum(m)+'</bdi> '+suf;
+    var hs=(hh<10?'0':'')+hh;
+    return '<bdi dir="ltr">'+arNum(hs)+':'+arNum(m)+'</bdi> '+suf;
   }
   $('geoBtn').addEventListener('click',function(){
     $('locNote').textContent='بنطلب إذن الموقع من المتصفح…';
@@ -1062,7 +1067,7 @@ footer a{color:inherit}
       var isToday = dayKey(dt) === todayKey;
       rows += '<tr' + (isToday ? ' class="today"' : '') + '>' +
         '<td>' + arNum(i + 1) + '</td>' +
-        '<td>' + fmtDate(dt) + '<div class="g">' + ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][dt.getDay()] + '</div></td>' +
+        '<td>' + arNum(dt.getDate()) + ' ' + MONTHS[dt.getMonth()] + '<span class="yr"> ' + arNum(dt.getFullYear()) + '</span>' + '<div class="g">' + ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][dt.getDay()] + '</div></td>' +
         '<td>' + to12(d.imsak) + '</td>' +
         '<td>' + to12(d.iftar) + '</td></tr>';
     });
