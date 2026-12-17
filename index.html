@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صدقة | القرآن الكريم: قراءة واستماع وبث مباشر</title>
+<meta name="description" content="صدقة جارية: إذاعة القرآن الكريم، بث قناة المدينة المنورة، قراءة المصحف والاستماع للسور، مع دعوة للتبرع لمستشفى أبو الريش للأطفال - قسم القلب.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{
+  --bg:#f7f5ef; --card:#ffffff; --ink:#14231d; --muted:#5f6f68; --line:#e3ded1;
+  --brand:#0f6b4f; --brand-ink:#ffffff; --accent:#b4884a; --qsize:26px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1512; --card:#161f1b; --ink:#eaf1ed; --muted:#9aa8a2; --line:#26332d;
+         --brand:#2f9c76; --brand-ink:#06120d; --accent:#d0a566; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;
+  line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 0}
+header{text-align:center;padding:8px 0 4px}
+h1{font-size:clamp(26px,7vw,38px);margin:0;color:var(--brand)}
+.tagline{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+h2{font-size:15px;margin:22px 0 8px;color:var(--muted);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px}
+.station{display:flex;align-items:center;gap:12px}
+.icon{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:var(--brand);color:var(--brand-ink);font-size:17px;border:0;cursor:pointer;
+  transition:transform .15s ease}
+.icon:hover{transform:scale(1.06)}
+.icon:focus-visible,.mic:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meta{min-width:0;flex:1}
+.name{font-size:16.5px;font-weight:700;margin:0}
+.sub{margin:0;font-size:12.5px;color:var(--muted)}
+.status{margin:1px 0 0;font-size:12.5px;color:var(--brand);min-height:19px}
+.searchrow{display:flex;gap:8px;align-items:center}
+.mic{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:var(--brand-ink);font-size:22px;transition:transform .15s ease,background .2s}
+.mic:hover{transform:scale(1.05)}
+.mic.on{background:#c0392b;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.55)}50%{box-shadow:0 0 0 12px rgba(192,57,43,0)}}
+input[type=search],select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;min-width:0}
+input[type=search]{flex:1}
+.results{list-style:none;margin:10px 0 0;padding:0;max-height:220px;overflow:auto}
+.results li{padding:9px 10px;border-radius:10px;cursor:pointer;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.results li:hover,.results li:focus{background:var(--bg)}
+.results small{color:var(--muted)}
+.qcontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qcontrols select{flex:1 1 130px}
+.sz{display:flex;gap:6px}
+.sz button{font:inherit;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+.qtext{margin-top:12px;font-size:var(--qsize);line-height:2.15;max-height:62vh;overflow:auto;
+  font-family:"Noto Naskh Arabic","Traditional Arabic","Scheherazade New",serif;text-align:justify}
+.qtext p{margin:0 0 10px}
+.qtext .muted{font-size:15px;color:var(--muted);font-family:inherit}
+.verses{text-align:justify}
+.ayah{display:inline}
+.num{display:inline-block;font-size:.62em;color:var(--brand);border:1px solid var(--accent);
+  border-radius:50%;min-width:1.9em;height:1.9em;line-height:1.9em;text-align:center;margin:0 3px;vertical-align:middle}
+.surahhead{text-align:center;font-size:.85em;color:var(--brand);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:6px 0;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.row select{flex:1 1 140px}
+.btn{display:inline-block;text-decoration:none;padding:11px 16px;border-radius:12px;font:inherit;
+  font-size:15px;font-weight:700;border:1px solid transparent;cursor:pointer;transition:filter .15s ease}
+.btn:hover{filter:brightness(1.06)}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+.donate{border-color:var(--accent)}
+.donate p{margin:6px 0 12px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.small{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+footer{margin:26px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+footer a{color:inherit}
+.frame{margin-top:12px;position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bar{position:sticky;bottom:0;margin-top:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px 14px 0 0;padding:10px 12px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.bar .icon{width:38px;height:38px;font-size:15px}
+.bar .title{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar input[type=range]{width:80px;accent-color:var(--brand)}
+.bar .x{background:transparent;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:4px}
+.hidden{display:none !important}
+@media (max-width:420px){ .bar input[type=range]{width:56px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>صدقة</h1>
+    <p class="tagline">صدقة جارية عن ابني وعن أموات المسلمين</p>
+  </header>
+
+  <section class="card" style="margin-top:14px">
+    <div class="searchrow">
+      <button class="mic" id="mic" aria-label="ابحث بالصوت">🎙</button>
+      <input id="q" type="search" placeholder="قل أو اكتب: سورة الكهف، إذاعة القرآن…" aria-label="ابحث عن سورة أو محطة">
+    </div>
+    <p class="small" id="hint">اضغط الميكروفون وقُل اسم سورة أو محطة، أو اكتب الاسم هنا.</p>
+    <ul class="results hidden" id="results"></ul>
+  </section>
+
+  <h2>البث المباشر</h2>
+
+  <section class="card">
+    <div class="station">
+      <button class="icon" data-station="radio" aria-label="تشغيل إذاعة القرآن الكريم">▶</button>
+      <div class="meta">
+        <p class="name">إذاعة القرآن الكريم</p>
+        <p class="sub">بث مباشر من القاهرة</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:10px">
+    <div class="station">
+      <button class="icon" data-station="madinah" aria-label="تشغيل بث قناة المدينة المنورة">▶</button>
+      <div class="meta">
+        <p class="name">قناة المدينة المنورة</p>
+        <p class="sub">بث مباشر من المسجد النبوي</p>
+      </div>
+    </div>
+    <div class="frame hidden" id="mframe"></div>
+    <p class="small">البث من القناة الرسمية على يوتيوب، وقد يظهر إعلان من يوتيوب.</p>
+  </section>
+
+  <h2>المصحف</h2>
+
+  <section class="card">
+    <div class="qcontrols">
+      <select id="selSurah" aria-label="اختر سورة"></select>
+      <select id="selJuz" aria-label="اختر جزءًا"></select>
+      <div class="sz">
+        <button id="fminus" aria-label="تصغير الخط">أ−</button>
+        <button id="fplus" aria-label="تكبير الخط">أ+</button>
+      </div>
+    </div>
+    <div class="qtext" id="qtext"><p class="muted">اختر سورة أو جزءًا للقراءة.</p></div>
+    <div class="row">
+      <select id="selReciter" aria-label="اختر القارئ">
+        <option value="ar.alafasy">مشاري العفاسي</option>
+        <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+      </select>
+      <button class="btn primary" id="listen">استمع للسورة</button>
+    </div>
+    <p class="small">الاستماع بث مباشر فقط، بدون تحميل. النص بالرسم العثماني.</p>
+  </section>
+
+  <h2>تبرع</h2>
+
+  <section class="card donate">
+    <p class="name">مستشفى أبو الريش للأطفال — قسم القلب</p>
+    <p>ساهم في علاج أطفال القلب بالمستشفى. كل مبلغ، صغيرًا كان أو كبيرًا، يصل إلى طفل محتاج.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://medicine.cu.edu.eg/donation/" target="_blank" rel="noopener">تبرع للمستشفى</a>
+      <a class="btn ghost" href="https://cusph.com/" target="_blank" rel="noopener">موقع المستشفى</a>
+    </div>
+    <p class="small">حسابات التبرع المنشورة على صفحة كلية الطب جامعة القاهرة، الجهة التابعة لها مستشفى الأطفال التخصصي الياباني (أبو الريش).</p>
+  </section>
+
+  <div class="bar hidden" id="bar">
+    <button class="icon" id="pp" aria-label="تشغيل أو إيقاف">▶</button>
+    <span class="title" id="nowtitle">—</span>
+    <input id="vol" type="range" min="0" max="100" value="80" aria-label="مستوى الصوت">
+    <button class="x" id="stop" aria-label="إغلاق المشغل">✕</button>
+  </div>
+
+  <footer>
+    <p>اللهم اجعله صدقة جارية عن ابني وعن أموات المسلمين.</p>
+    <p>البث: إذاعة القرآن الكريم (الهيئة الوطنية للإعلام) وقناة السنة النبوية (هيئة الإذاعة والتلفزيون السعودية). النص والتلاوات من خدمات <a href="https://alquran.cloud" target="_blank" rel="noopener">Islamic Network</a>.</p>
+  </footer>
+</div>
+
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function(){
+  var SURAH = ["الفاتحة", "البقرة", "ال عمران", "النساء", "المائدة", "الانعام", "الاعراف", "الانفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الاسراء", "الكهف", "مريم", "طه", "الانبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الاحزاب", "سبا", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الاحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبا", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الاعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الاخلاص", "الفلق", "الناس"];
+  var RADIO = 'https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8';
+  var HLS_JS = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+  var TEXT_API = 'https://api.alquran.cloud/v1/';
+  var AUDIO = 'https://cdn.islamic.network/quran/audio-surah/128/';
+  var MADINAH = 'https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&rel=0';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var audio = $('audio'), bar = $('bar'), pp = $('pp'), nowtitle = $('nowtitle'), vol = $('vol');
+  var qtext = $('qtext'), selSurah = $('selSurah'), selJuz = $('selJuz'), selReciter = $('selReciter');
+  var mode = null, hls = null, busy = false;
+
+  audio.volume = 0.8;
+
+  /* ---------- أدوات ---------- */
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function loadScript(src){
+    return new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = src; s.async = true; s.onload = res;
+      s.onerror = function(){ rej(new Error('load')); };
+      document.head.appendChild(s);
+    });
+  }
+  function detach(){ if (hls) { try { hls.destroy(); } catch(e){} hls = null; } }
+  function showBar(t){ nowtitle.textContent = t; bar.classList.remove('hidden'); }
+  function setPlaying(on){ pp.textContent = on ? '❚❚' : '▶'; }
+
+  /* ---------- المشغل ---------- */
+  function playRadio(){
+    if (mode === 'radio' && !audio.paused) { audio.pause(); return; }
+    detach(); mode = 'radio';
+    showBar('إذاعة القرآن الكريم');
+    if (audio.canPlayType('application/vnd.apple.mpegurl')) {
+      if (!audio.src || audio.src !== RADIO) audio.src = RADIO;
+      audio.play().catch(fail);
+    } else {
+      (window.Hls ? Promise.resolve() : loadScript(HLS_JS)).then(function(){
+        if (!window.Hls) { fail(); return; }
+        hls = new window.Hls({ enableWorker: true });
+        hls.on(window.Hls.Events.ERROR, function(_, d){ if (d && d.fatal) fail(); });
+        hls.loadSource(RADIO);
+        hls.attachMedia(audio);
+        audio.play().catch(fail);
+      }).catch(fail);
+    }
+  }
+
+  function playSurah(n){
+    detach(); mode = 'surah';
+    showBar('سورة ' + SURAH[n-1] + ' — ' + (selReciter.options[selReciter.selectedIndex].text));
+    audio.src = AUDIO + selReciter.value + '/' + n + '.mp3';
+    audio.play().catch(fail);
+  }
+
+  function fail(){ setPlaying(false); nowtitle.textContent = 'تعذّر التشغيل — جرّب مرة أخرى'; }
+
+  audio.addEventListener('playing', function(){ setPlaying(true); });
+  audio.addEventListener('pause', function(){ setPlaying(false); });
+  audio.addEventListener('error', function(){ if (mode) fail(); });
+
+  pp.addEventListener('click', function(){
+    if (audio.paused) { audio.play().catch(fail); } else { audio.pause(); }
+  });
+  vol.addEventListener('input', function(){ audio.volume = vol.value / 100; });
+  $('stop').addEventListener('click', function(){
+    detach(); audio.pause(); audio.removeAttribute('src'); audio.load();
+    mode = null; bar.classList.add('hidden');
+  });
+
+  /* ---------- المدينة المنورة ---------- */
+  var mframe = $('mframe'), mloaded = false;
+  function toggleMadinah(){
+    if (!mloaded) {
+      var f = document.createElement('iframe');
+      f.src = MADINAH; f.title = 'بث قناة المدينة المنورة';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true; f.loading = 'lazy';
+      mframe.appendChild(f); mframe.classList.remove('hidden'); mloaded = true;
+    } else {
+      mframe.classList.toggle('hidden');
+    }
+  }
+
+  /* ---------- قراءة المصحف ---------- */
+  function renderVerses(ayahs){
+    var out = '<p class="verses">', last = null;
+    for (var i = 0; i < ayahs.length; i++) {
+      var a = ayahs[i];
+      if (a.surah && a.surah.number !== last) {
+        if (last !== null) out += '</p><p class="surahhead">' + a.surah.name.replace('سُورَةُ','').trim() + '</p><p class="verses">';
+        last = a.surah.number;
+      }
+      var t = (a.text || '').replace(/^\uFEFF/, '');
+      out += '<span class="ayah">' + t + ' <span class="num">' + arNum(a.numberInSurah || a.number) + '</span></span> ';
+    }
+    return out + '</p>';
+  }
+
+  function load(kind, n){
+    qtext.innerHTML = '<p class="muted">جارٍ التحميل…</p>';
+    var url = TEXT_API + (kind === 'juz' ? 'juz/' + n : 'surah/' + n) + '/quran-uthmani';
+    fetch(url).then(function(r){ return r.json(); }).then(function(j){
+      if (!j || !j.data || !j.data.ayahs) throw new Error('bad');
+      var head = kind === 'juz' ? '<p class="surahhead">الجزء ' + arNum(n) + '</p>' : '';
+      qtext.innerHTML = head + renderVerses(j.data.ayahs);
+      qtext.scrollTop = 0;
+    }).catch(function(){
+      qtext.innerHTML = '<p class="muted">تعذّر تحميل النص، تحقّق من الاتصال وحاول مرة أخرى.</p>';
+    });
+  }
+
+  function openSurah(n, play){
+    selSurah.value = String(n);
+    load('surah', n);
+    if (play) playSurah(n);
+  }
+
+  /* ---------- الإدخال الصوتي والبحث ---------- */
+  function norm(s){
+    return (s || '')
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+      .replace(/[^\u0621-\u064A\s]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  var NSURAH = SURAH.map(norm);
+  var NOSAL = NSURAH.map(function(s){ return s.replace(/^ال/, ''); });
+
+  function findSurah(text){
+    var t = ' ' + norm(text) + ' ';
+    var best = 0, score = 0;
+    for (var i = 0; i < NSURAH.length; i++) {
+      var cands = [NSURAH[i], NOSAL[i]];
+      for (var c = 0; c < cands.length; c++) {
+        var nm = cands[c];
+        if (!nm) continue;
+        var hit = nm.length <= 2 ? (' ' + nm + ' ') : null;
+        if (hit ? t.indexOf(hit) !== -1 : t.indexOf(nm) !== -1) {
+          if (nm.length > score) { score = nm.length; best = i + 1; }
+        }
+      }
+    }
+    return best;
+  }
+
+  function handle(text){
+    var n = findSurah(text);
+    if (n) { openSurah(n, true); hint('هتشغّل سورة ' + SURAH[n-1]); return; }
+    var t = norm(text);
+    if (/مدينه|السنه النبويه|المسجد النبوي/.test(t)) { toggleMadinah(); hint('بث قناة المدينة المنورة'); return; }
+    if (/اذاعه|راديو|القاهره/.test(t)) { playRadio(); hint('إذاعة القرآن الكريم'); return; }
+    hint('ماعرفتش أطابق «' + text + '». جرّب: سورة الكهف، أو إذاعة القرآن.');
+  }
+
+  var hintEl = $('hint');
+  function hint(t){ hintEl.textContent = t; }
+
+  var q = $('q'), results = $('results');
+
+  function suggestions(text){
+    var t = norm(text), out = [];
+    if (!t) return out;
+    for (var i = 0; i < NSURAH.length && out.length < 8; i++) {
+      if (NSURAH[i].indexOf(t) !== -1 || NOSAL[i].indexOf(t) !== -1) out.push({ n: i + 1, label: 'سورة ' + SURAH[i], sub: 'قراءة واستماع' });
+    }
+    if ('اذاعه القران الكريم'.indexOf(t) !== -1 || t.indexOf('اذاع') !== -1) out.push({ s: 'radio', label: 'إذاعة القرآن الكريم', sub: 'بث مباشر' });
+    if ('قناه المدينه المنوره'.indexOf(t) !== -1 || t.indexOf('مدين') !== -1) out.push({ s: 'madinah', label: 'قناة المدينة المنورة', sub: 'بث مباشر' });
+    return out;
+  }
+
+  function renderResults(list){
+    results.innerHTML = '';
+    if (!list.length) { results.classList.add('hidden'); return; }
+    list.forEach(function(it){
+      var li = document.createElement('li');
+      li.tabIndex = 0;
+      li.innerHTML = '<span>' + it.label + '</span><small>' + it.sub + '</small>';
+      function go(){
+        q.value = it.label;
+        results.classList.add('hidden');
+        if (it.s === 'radio') { playRadio(); hint('إذاعة القرآن الكريم'); }
+        else if (it.s === 'madinah') { toggleMadinah(); hint('قناة المدينة المنورة'); }
+        else { openSurah(it.n, true); hint('هتشغّل سورة ' + SURAH[it.n-1]); }
+      }
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', function(e){ if (e.key === 'Enter') go(); });
+      results.appendChild(li);
+    });
+    results.classList.remove('hidden');
+  }
+
+  q.addEventListener('input', function(){ renderResults(suggestions(q.value)); });
+  q.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); results.classList.add('hidden'); handle(q.value); }
+  });
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var mic = $('mic'), rec = null;
+  if (!SR) {
+    mic.style.display = 'none';
+    hint('متصفحك لا يدعم الإدخال الصوتي — اكتب اسم السورة أو المحطة في المربع.');
+  } else {
+    mic.addEventListener('click', function(){
+      if (rec) { try { rec.stop(); } catch(e){} return; }
+      rec = new SR();
+      rec.lang = 'ar-SA'; rec.interimResults = false; rec.maxAlternatives = 3;
+      rec.onresult = function(e){
+        var t = e.results[0][0].transcript;
+        q.value = t; results.classList.add('hidden'); handle(t);
+      };
+      rec.onerror = function(e){
+        hint(e.error === 'not-allowed' ? 'لازم تسمح للميكروفون من إعدادات المتصفح.' : 'لم أسمعك، جرّب تاني أو اكتب الاسم.');
+      };
+      rec.onend = function(){ mic.classList.remove('on'); rec = null; };
+      try { rec.start(); mic.classList.add('on'); hint('بتسمع… قُل اسم سورة أو محطة'); }
+      catch (e) { hint('تعذّر تشغيل الميكروفون.'); }
+    });
+  }
+
+  /* ---------- خيارات ---------- */
+  SURAH.forEach(function(n, i){
+    var o = document.createElement('option');
+    o.value = i + 1; o.textContent = 'سورة ' + n;
+    selSurah.appendChild(o);
+  });
+  for (var j = 1; j <= 30; j++) {
+    var oj = document.createElement('option');
+    oj.value = j; oj.textContent = 'الجزء ' + arNum(j);
+    selJuz.appendChild(oj);
+  }
+  selSurah.addEventListener('change', function(){ load('surah', +selSurah.value); });
+  selJuz.addEventListener('change', function(){ load('juz', +selJuz.value); });
+  $('listen').addEventListener('click', function(){ playSurah(+selSurah.value || 1); });
+
+  var sizes = [20, 24, 26, 30, 34, 40], cur = 2;
+  try { var saved = parseInt(localStorage.getItem('sadaqah_size'), 10); if (saved >= 0 && saved < sizes.length) cur = saved; } catch(e){}
+  function applySize(){ document.documentElement.style.setProperty('--qsize', sizes[cur] + 'px'); try { localStorage.setItem('sadaqah_size', cur); } catch(e){} }
+  applySize();
+  $('fplus').addEventListener('click', function(){ cur = Math.min(sizes.length - 1, cur + 1); applySize(); });
+  $('fminus').addEventListener('click', function(){ cur = Math.max(0, cur - 1); applySize(); });
+
+  document.querySelectorAll('[data-station]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if (b.getAttribute('data-station') === 'radio') playRadio(); else toggleMadinah();
+    });
+  });
+
+  openSurah(1, false);
+})();
+</script>
+</body>
+</html>
