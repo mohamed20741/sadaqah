@@ -1469,6 +1469,20 @@ AQ('pv');</script>
   $('fplus').addEventListener('click',function(){cur=Math.min(sizes.length-1,cur+1);applySize()});
   $('fminus').addEventListener('click',function(){cur=Math.max(0,cur-1);applySize()});
 
+  /* شرايط السور: الدوس عليها بيشغّل السورة فورًا بدل ما يودّي لصفحة القراءة.
+     اللينك نفسه بيفضل موجود في الصفحة (مهم للفهرسة وللفتح في تاب جديد). */
+  document.querySelectorAll('.kw a[href^="/surah/"]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return; // سيب الفتح في تاب جديد
+      var m = /\/surah\/(\d+)\.html/.exec(a.getAttribute('href') || '');
+      if (!m) return;
+      ev.preventDefault();
+      var n = +m[1];
+      try { selSurah.value = String(n); } catch (e) {}
+      playSurah(n);
+    });
+  });
+
   document.querySelectorAll('[data-station]').forEach(function(b){
     b.addEventListener('click',function(){b.getAttribute('data-station')==='radio'?playRadio():toggleMadinah()});
   });
