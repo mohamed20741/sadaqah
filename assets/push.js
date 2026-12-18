@@ -1,5 +1,7 @@
 /* صدقة — تنبيهات الموقع (web push). مفيش حساب ومفيش تتبّع. */
 (function () {
+  if (window.__sqPushLoaded) return;
+  window.__sqPushLoaded = true;
   var VAPID = 'BPTKfgcQq3Q9YuSqVNYTvAoK7c-2F2I1uuloujHVNKiuObWTFKbHRq_9dMxs4EutV_HKqVOTi0tPy1f7gld6nkY';
   var VIS = 'sadaqah_visits', PLAYED = 'sadaqah_played', CITY = 'sadaqah_city';
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -55,34 +57,44 @@
 
   var card = null, box = null, btn = null, off = null, note = null, prefsBox = null;
   function build() {
-    if (card || !document.getElementById('tab-p')) return;
-    card = document.createElement('section');
-    card.className = 'card';
-    card.id = 'pushCard';
-    card.style.display = 'none';
-    card.innerHTML = '<h2 style="margin:0 0 8px">تنبيهات الموقع</h2>' +
-      '<p class="small" style="margin:0 0 10px">أذكار الصباح والمساء، ومواقيت الصلاة في مدينتك، وتذكير السحور والإفطار في رمضان. مجانًا وبدون حساب، وتقدر توقفها في أي وقت.</p>' +
-      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
-      '<button class="btn primary" id="pushOn" type="button">فعّل التنبيهات</button>' +
-      '<button class="btn ghost" id="pushOff" type="button" style="display:none">إيقاف التنبيهات</button>' +
-      '</div>' +
-      '<div id="pushPrefs" style="display:none;margin-top:10px;font-size:14px;line-height:2">' +
-      '<label><input type="checkbox" id="pfPrayer" checked> مواقيت الصلاة</label> · ' +
-      '<label><input type="checkbox" id="pfAdhkar" checked> الأذكار</label> · ' +
-      '<label><input type="checkbox" id="pfFast" checked> الصيام</label>' +
-      '</div>' +
-      '<p class="small" id="pushNote" style="margin-top:8px"></p>';
-    document.getElementById('tab-p').appendChild(card);
+    var host = document.getElementById('tab-p');
+    if (!host) return;
+    // لو الكارت موجود في الصفحة (إعادة تحميل/رجوع من الكاش) بنستخدمه هو، ومبنعملش واحد تاني
+    var all = document.querySelectorAll('#pushCard');
+    for (var i = 1; i < all.length; i++) { if (all[i].parentNode) all[i].parentNode.removeChild(all[i]); }
+    card = document.getElementById('pushCard');
+    if (!card) {
+      card = document.createElement('section');
+      card.className = 'card';
+      card.id = 'pushCard';
+      card.style.display = 'none';
+      card.innerHTML = '<h2 style="margin:0 0 8px">تنبيهات الموقع</h2>' +
+        '<p class="small" style="margin:0 0 10px">أذكار الصباح والمساء، ومواقيت الصلاة في مدينتك، وتذكير السحور والإفطار في رمضان. مجانًا وبدون حساب، وتقدر توقفها في أي وقت.</p>' +
+        '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+        '<button class="btn primary" id="pushOn" type="button">فعّل التنبيهات</button>' +
+        '<button class="btn ghost" id="pushOff" type="button" style="display:none">إيقاف التنبيهات</button>' +
+        '</div>' +
+        '<div id="pushPrefs" style="display:none;margin-top:10px;font-size:14px;line-height:2">' +
+        '<label><input type="checkbox" id="pfPrayer" checked> مواقيت الصلاة</label> · ' +
+        '<label><input type="checkbox" id="pfAdhkar" checked> الأذكار</label> · ' +
+        '<label><input type="checkbox" id="pfFast" checked> الصيام</label>' +
+        '</div>' +
+        '<p class="small" id="pushNote" style="margin-top:8px"></p>';
+      host.appendChild(card);
+    }
     box = card;
     btn = document.getElementById('pushOn');
     off = document.getElementById('pushOff');
     note = document.getElementById('pushNote');
     prefsBox = document.getElementById('pushPrefs');
+    if (card.getAttribute('data-wired') === '1') { state(); return; }
+    card.setAttribute('data-wired', '1');
 
     btn.addEventListener('click', function () { enable(); });
     off.addEventListener('click', function () { disable(); });
     ['pfPrayer', 'pfAdhkar', 'pfFast'].forEach(function (id) {
-      document.getElementById(id).addEventListener('change', function () { if (btn.style.display === 'none') save(); });
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', function () { if (btn.style.display === 'none') save(); });
     });
     state();
   }
