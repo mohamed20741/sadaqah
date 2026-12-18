@@ -1,0 +1,53 @@
+/* صدقة — تنسيق الصفحات الداخلية (خفيف، بدون خطوط خارجية) */
+@font-face{font-family:'MushafQ';font-style:normal;font-weight:400;font-display:swap;src:url(/mushaf.woff2) format('woff2')}
+:root{--bg:#f6f4ee;--bg2:#efece2;--card:#fff;--ink:#152520;--muted:#586861;--line:#e4dfd2;--brand:#0f6b4f;--brand2:#0a4f3a;--gold:#a97c3f;--r:16px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1210;--bg2:#121a17;--card:#161f1b;--ink:#e9f0ec;--muted:#9aa8a1;--line:#25332d;--brand:#38a97f;--brand2:#1f7a5b;--gold:#d0a566;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+header.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:9}
+header.ph .brand{font-size:20px;font-weight:800;text-decoration:none;color:var(--brand)}
+header.ph nav{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+header.ph nav a{text-decoration:none;color:var(--muted)}
+header.ph nav a:hover{color:var(--brand)}
+h1{font-size:clamp(22px,5.6vw,30px);margin:18px 0 6px;line-height:1.35}
+h2{font-size:16px;margin:22px 0 10px;color:var(--muted)}
+.lead{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.crumb{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.crumb a{color:var(--muted);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;box-shadow:0 1px 2px rgba(0,0,0,.03);margin-top:12px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+select,button{font:inherit}
+select{flex:1 1 150px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:inherit}
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;border:1px solid transparent;background:linear-gradient(160deg,var(--brand),var(--brand2));color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+.small{font-size:12.5px;color:var(--muted)}
+audio{width:100%;margin-top:10px}
+/* المصحف */
+.mushaf{margin-top:14px;background:#f6efdd;border:1px solid #e0d0aa;border-radius:16px;padding:9px;box-shadow:inset 0 0 0 1px #efe2c4,0 10px 26px rgba(90,70,30,.12)}
+.mushaf-in{border:2px double #c9a96a;border-radius:10px;padding:18px 15px 20px;background:repeating-linear-gradient(0deg,rgba(180,150,90,.045) 0 1px,transparent 1px 4px),#fdfaf0}
+.mtext{color:#2a1f14;font-family:'MushafQ','Amiri Quran','Noto Naskh Arabic','Traditional Arabic',serif;font-size:27px;line-height:2.15;margin:0;text-align:justify;text-align-last:center}
+.mhead{text-align:center;color:#7a5c22;font-size:22px;border-top:1px solid #dcc9a2;border-bottom:1px solid #dcc9a2;padding:6px 0;margin:0 0 10px;letter-spacing:.5px;font-family:'MushafQ',serif}
+.mbasm{text-align:center;color:#5a4a2e;font-size:24px;margin:0 0 10px;font-family:'MushafQ',serif}
+.am{color:#a9791f;font-size:.78em;white-space:nowrap;margin:0 2px;font-family:'MushafQ',serif}
+@media (max-width:560px){.mtext{font-size:22px;line-height:2.05}.mushaf{padding:6px}.mushaf-in{padding:13px 10px 15px;border-width:1px}}
+/* قوائم */
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{font-size:13.5px;text-decoration:none;color:var(--brand);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--bg)}
+.links a:hover{border-color:var(--brand)}
+table.ims{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
+table.ims th,table.ims td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+table.ims th{color:var(--muted);font-weight:600;font-size:13px}
+table.ims td:first-child,table.ims th:first-child{text-align:right}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+@media(min-width:560px){.times{grid-template-columns:1fr 1fr 1fr}}
+.t{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.t b{font-weight:700}
+.t span{color:var(--muted);font-size:13px}
+.dhikr{border-top:1px solid var(--line);padding:13px 0 4px}
+.dhikr:first-child{border-top:0}
+.dhikr p{margin:0 0 6px;font-family:"Noto Naskh Arabic","Traditional Arabic",serif;font-size:19px;line-height:2}
+.dhikr .src{font-size:12px;color:var(--muted);font-family:inherit}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted)}
+footer .fname{color:var(--brand);font-weight:700;margin:0 0 4px}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مواقيت الصلاة في مصر اليوم — القاهرة والمحافظات | صدقة</title>
+<meta name="description" content="مواعيد الصلاة اليوم في مصر: الفجر والظهر والعصر والمغرب والعشاء، لأي محافظة، بحساب الهيئة المصرية العامة للمساحة. اختر مدينتك واعرف الميعاد بالثانية.">
+<meta name="keywords" content="مواقيت الصلاة, مواعيد الصلاة, مواقيت الصلاة في مصر, مواقيت الصلاة القاهرة, اوقات الصلاة, الصلاة, مواعيد الصلاة اليوم">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sadaqah-eosin.vercel.app/prayer-times.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="صدقة">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مواقيت الصلاة في مصر اليوم — القاهرة والمحافظات | صدقة">
+<meta property="og:description" content="مواعيد الصلاة اليوم في مصر: الفجر والظهر والعصر والمغرب والعشاء، لأي محافظة، بحساب الهيئة المصرية العامة للمساحة. اختر مدينتك واعرف الميعاد بالثانية.">
+<meta property="og:url" content="https://sadaqah-eosin.vercel.app/prayer-times.html">
+<meta property="og:image" content="https://sadaqah-eosin.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f6b4f'/%3E%3Cpath d='M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z' fill='%23ffffff'/%3E%3Ccircle cx='45.5' cy='21' r='3' fill='%23d8b878'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "مواقيت الصلاة في مصر", "inLanguage": "ar", "url": "https://sadaqah-eosin.vercel.app/prayer-times.html"}</script>
+</head>
+<body>
+<header class="ph"><a class="brand" href="/">صدقة</a><nav><a href="/#tab-b">الإذاعة</a><a href="/#tab-q">المصحف</a><a href="/#tab-r">القرّاء</a><a href="/#tab-a">أذكار</a><a href="/#tab-p">المواقيت</a></nav></header>
+<div class="wrap">
+<p class="crumb"><a href="/">صدقة</a> › مواقيت الصلاة</p><h1>مواقيت الصلاة في مصر</h1><p class="lead">اختر مدينتك لعرض مواعيد الصلاة النهارده. الحساب على طريقة الهيئة المصرية العامة للمساحة، والميعاد بيتحدّث كل يوم.</p><div class="card">
+  <div class="row"><select id="city" aria-label="اختر المدينة"></select><button class="btn ghost" id="geo">استخدم موقعي</button></div>
+  <p class="small" id="hijri"></p>
+  <div class="times" id="times"><div class="t" style="grid-column:1/-1"><span>جارٍ التحميل…</span></div></div>
+  <p class="small" id="src"></p>
+</div>
+<script>
+(function(){
+  var CITIES=[['القاهرة',30.0444,31.2357,5],['الجيزة',30.0131,31.2089,5],['الإسكندرية',31.2001,29.9187,5],['بورسعيد',31.2653,32.3019,5],['السويس',29.9668,32.5498,5],['المنصورة',31.0409,31.3785,5],['طنطا',30.7885,31.0019,5],['الزقازيق',30.5877,31.502,5],['دمياط',31.4165,31.8133,5],['دمنهور',31.0341,30.4682,5],['كفر الشيخ',31.1107,30.9388,5],['بنها',30.4667,31.1833,5],['الفيوم',29.3084,30.8428,5],['بني سويف',29.0661,31.0994,5],['المنيا',28.1099,30.7503,5],['أسيوط',27.1809,31.1837,5],['سوهاج',26.5591,31.6957,5],['قنا',26.1551,32.716,5],['الأقصر',25.6872,32.6396,5],['أسوان',24.0889,32.8998,5],['الغردقة',27.2579,33.8116,5],['شرم الشيخ',27.9158,34.3299,5],['مرسى مطروح',31.3543,27.2373,5],['العريش',31.1316,33.7984,5]];
+  var sel=document.getElementById('city'),box=document.getElementById('times'),hj=document.getElementById('hijri'),src=document.getElementById('src');
+  CITIES.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];sel.appendChild(o)});
+  function pad(n){return (n<10?'0':'')+n}
+  function today(){var d=new Date();return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()}
+  function render(t){
+    var names=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+    box.innerHTML=names.map(function(n){return '<div class="t"><b>'+n[1]+'</b><span dir="ltr">'+t[n[0]].slice(0,5)+'</span></div>'}).join('');
+  }
+  function load(la,lo,m,name){
+    box.innerHTML='<div class="t" style="grid-column:1/-1"><span>جارٍ التحميل…</span></div>';
+    fetch('https://api.aladhan.com/v1/timings/'+today()+'?latitude='+la+'&longitude='+lo+'&method='+m)
+      .then(function(r){return r.json()})
+      .then(function(j){
+        render(j.data.timings);
+        hj.textContent='التاريخ الهجري: '+j.data.date.hijri.day+' '+j.data.date.hijri.month.ar+' '+j.data.date.hijri.year;
+        src.textContent='المصدر: AlAdhan API — طريقة الهيئة المصرية العامة للمساحة. المدينة: '+(name||'موقعك')+'.';
+      }).catch(function(){box.innerHTML='<div class="t" style="grid-column:1/-1"><span>تعذّر التحميل، جرّب تحديث الصفحة.</span></div>'});
+  }
+  sel.addEventListener('change',function(){var c=CITIES[+sel.value];load(c[1],c[2],c[3],c[0])});
+  document.getElementById('geo').addEventListener('click',function(){
+    if(!navigator.geolocation){alert('المتصفح مش بيدعم تحديد الموقع.');return}
+    navigator.geolocation.getCurrentPosition(function(p){load(p.coords.latitude,p.coords.longitude,5,'موقعك')},
+      function(){alert('مقدرناش نحدد موقعك، اختار مدينتك من القائمة.')});
+  });
+  load(CITIES[0][1],CITIES[0][2],CITIES[0][3],CITIES[0][0]);
+})();
+</script>
+<div class="card"><h2 style="margin:0">روابط</h2><div class="links"><a href="/imsakiya.html">إمساكية رمضان ١٤٤٨</a><a href="/adhkar.html">أذكار الصباح والمساء</a><a href="/radio.html">إذاعة القرآن الكريم</a><a href="/#tab-p">المواقيت على الموقع</a></div></div></div>
+<footer>
+<p class="fname">يوسف محمد السيد عبد العظيم</p>
+<p>صدقة جارية عن ابني وعن أموات المسلمين.</p>
+<p>الاستماع والقراءة فقط: بدون تسجيل دخول، وبدون تحميل. النص والتلاوات من <a href="https://alquran.cloud" target="_blank" rel="noopener">Islamic Network</a>.</p>
+<p><a href="/radio.html">إذاعة القرآن الكريم</a> · <a href="/imsakiya.html">إمساكية رمضان ١٤٤٨</a> · <a href="/prayer-times.html">مواقيت الصلاة</a> · <a href="/adhkar.html">أذكار الصباح والمساء</a></p>
+</footer>
+</body>
+</html>
