@@ -10,7 +10,7 @@
   document.documentElement.setAttribute('data-theme', t);
 }catch(e){}})();</script>
 <title>صدقة | القرآن والأذكار ومواقيت الصلاة</title>
-<meta name="description" content="صدقة جارية: إذاعة القرآن الكريم، بث قناة المدينة المنورة، قراءة المصحف والاستماع، الأذكار، ومواقيت الصلاة والصيام — بدون تسجيل دخول.">
+<meta name="description" content="صدقة جارية: إذاعة القرآن الكريم، ومقطع من قناة السنة النبوية، وقراءة المصحف والاستماع، الأذكار، ومواقيت الصلاة والصيام — بدون تسجيل دخول.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="صدقة">
 <meta property="og:locale" content="ar_EG">
@@ -139,6 +139,7 @@ h2{font-size:14px;margin:18px 0 10px;color:var(--muted);font-weight:700;letter-s
   outline:3px solid var(--gold);outline-offset:2px}
 .meta{min-width:0;flex:1}
 .live{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:2px 10px;opacity:.9}
+  .rec{font-size:11px;font-weight:700;color:#8a6d3b;background:rgba(180,140,60,.14);border:1px solid rgba(180,140,60,.35);border-radius:999px;padding:2px 9px;white-space:nowrap}
 
 /* search */
 .searchrow{display:flex;gap:10px;align-items:center}
@@ -382,15 +383,15 @@ footer a{color:inherit}
       </div>
       <div class="card">
         <div class="station">
-          <button class="icon" data-station="madinah" aria-label="تشغيل بث قناة المدينة المنورة">▶</button>
+          <button class="icon" data-station="madinah" aria-label="تشغيل مقطع من قناة السنة النبوية">▶</button>
           <div class="meta">
-            <p class="name">قناة المدينة المنورة</p>
-            <p class="sub">بث مباشر من المسجد النبوي</p>
+            <p class="name">قناة السنة النبوية</p>
+            <p class="sub">مقطع مسجّل — مش بث مباشر</p>
           </div>
-          <span class="live">مباشر</span>
+          <span class="rec">تسجيل</span>
         </div>
         <div class="frame hidden" id="mframe"></div>
-        <p class="small">البث من القناة الرسمية على يوتيوب (قناة السنة النبوية)، وقد يظهر إعلان من يوتيوب. لو البث مش شغال: <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">افتحه على يوتيوب</a>.</p>
+        <p class="small">ده مقطع مسجّل من قناة السنة النبوية الرسمية (هيئة الإذاعة والتلفزيون السعودية)، مش بث مباشر. للبث المباشر: <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">القناة على يوتيوب</a>. وقد يظهر إعلان من يوتيوب.</p>
       </div>
     </section>
 
@@ -616,7 +617,7 @@ footer a{color:inherit}
   function toggleMadinah(){
     if(!mloaded){
       var f=document.createElement('iframe');
-      f.src=MADINAH;f.title='بث قناة المدينة المنورة';
+      f.src=MADINAH;f.title='مقطع من قناة السنة النبوية';
       f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen=true;f.loading='lazy';
       mframe.appendChild(f);mframe.classList.remove('hidden');mloaded=true;
@@ -1120,7 +1121,7 @@ footer a{color:inherit}
     var n=findSurah(text);
     if(n){showTab('q');openSurah(n,true);hint('هتشغّل سورة '+SURAH[n-1]);return}
     var t=norm(text);
-    if(/مدينه|السنه النبويه|المسجد النبوي/.test(t)){showTab('b');toggleMadinah();hint('بث قناة المدينة المنورة');return}
+    if(/مدينه|السنه النبويه|المسجد النبوي/.test(t)){showTab('b');toggleMadinah();hint('مقطع من قناة السنة النبوية');return}
     if(/اذاعه|راديو|القاهره/.test(t)){showTab('b');playRadio();hint('إذاعة القرآن الكريم');return}
     if(/اذكار|صباح|مساء|نوم/.test(t)){showTab('a');hint('الأذكار');return}
     if(/صلاه|مواقيت|صيام/.test(t)){showTab('p');hint('مواقيت الصلاة');return}
@@ -1134,7 +1135,7 @@ footer a{color:inherit}
       if(NSURAH[i].indexOf(t)!==-1||NOSAL[i].indexOf(t)!==-1)out.push({n:i+1,label:'سورة '+SURAH[i],sub:'قراءة واستماع'});
     }
     if('اذاعه القران الكريم'.indexOf(t)!==-1)out.push({s:'radio',label:'إذاعة القرآن الكريم',sub:'بث مباشر'});
-    if('قناه المدينه المنوره'.indexOf(t)!==-1)out.push({s:'madinah',label:'قناة المدينة المنورة',sub:'بث مباشر'});
+    if('قناه المدينه المنوره'.indexOf(t)!==-1)out.push({s:'madinah',label:'قناة السنة النبوية',sub:'مقطع مسجّل'});
     if('اذكار الصباح والمساء'.indexOf(t)!==-1)out.push({s:'adhkar',label:'الأذكار',sub:'صباح ومساء ونوم'});
     if('مواقيت الصلاه'.indexOf(t)!==-1)out.push({s:'prayer',label:'مواقيت الصلاة',sub:'حسب موقعك'});
     return out;
@@ -1148,7 +1149,7 @@ footer a{color:inherit}
       function go(){
         q.value=it.label;results.classList.add('hidden');
         if(it.s==='radio'){showTab('b');playRadio();hint('إذاعة القرآن الكريم')}
-        else if(it.s==='madinah'){showTab('b');toggleMadinah();hint('قناة المدينة المنورة')}
+        else if(it.s==='madinah'){showTab('b');toggleMadinah();hint('قناة السنة النبوية')}
         else if(it.s==='adhkar'){showTab('a')}
         else if(it.s==='prayer'){showTab('p')}
         else {showTab('q');openSurah(it.n,true);hint('هتشغّل سورة '+SURAH[it.n-1])}
