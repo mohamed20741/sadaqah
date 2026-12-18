@@ -510,6 +510,29 @@ footer a{color:inherit}
 
 <audio id="audio" preload="none"></audio>
 
+<script>/* إحصاءات مجمّعة فقط — بدون كوكيز وبدون بيانات شخصية */
+window.AQ=(function(){
+  var Q=[],T=0;
+  function send(){
+    if(!Q.length)return;
+    var b=JSON.stringify({e:Q.splice(0,25)});
+    try{
+      if(navigator.sendBeacon){navigator.sendBeacon('/api/t',new Blob([b],{type:'text/plain;charset=UTF-8'}))}
+      else{fetch('/api/t',{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}})}
+    }catch(e){}
+    if(Q.length)send();
+  }
+  function flush(){if(!T)T=setTimeout(function(){T=0;send()},1500)}
+  addEventListener('pagehide',send);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send()});
+  return function(n,p){if(Q.length<25)Q.push(p?[n,p]:[n]);flush()};
+})();
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href*="medicine.cu.edu.eg/donation"]'):null;
+  if(a)AQ('donate');
+},true);
+AQ('pv');</script>
+
 <script>
 (function(){
   var SURAH = ["الفاتحة", "البقرة", "ال عمران", "النساء", "المائدة", "الانعام", "الاعراف", "الانفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الاسراء", "الكهف", "مريم", "طه", "الانبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الاحزاب", "سبا", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الاحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبا", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الاعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الاخلاص", "الفلق", "الناس"];
@@ -581,12 +604,12 @@ footer a{color:inherit}
     if(id==='m'){loadImsakiya()}
     window.scrollTo({top:0,behavior:'smooth'});
   }
-  tabs.forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
+  tabs.forEach(function(b){b.addEventListener('click',function(){var _tb=b.getAttribute('data-tab');showTab(_tb);AQ('tab',_tb)})});
 
   /* player */
   function playRadio(){
     if(mode==='radio'&&!audio.paused){audio.pause();return}
-    detach();mode='radio';showBar('إذاعة القرآن الكريم');
+    detach();mode='radio';showBar('إذاعة القرآن الكريم');AQ('radio');
     if(nativeHls()){
       if(audio.src!==RADIO)audio.src=RADIO;
       audio.play().catch(fail);
@@ -600,7 +623,7 @@ footer a{color:inherit}
     }
   }
   function playSurah(n){
-    detach();mode='surah';
+    detach();mode='surah';AQ('play',selReciter.value+':'+n);
     showBar('سورة '+SURAH[n-1]+' — '+selReciter.options[selReciter.selectedIndex].text);
     audio.src=AUDIO+selReciter.value+'/'+n+'.mp3';
     audio.play().catch(fail);
@@ -615,7 +638,7 @@ footer a{color:inherit}
   /* madinah */
   var mframe=$('mframe'),mloaded=false;
   function toggleMadinah(){
-    if(!mloaded){
+    if(!mloaded){AQ('madinah');
       var f=document.createElement('iframe');
       f.src=MADINAH;f.title='مقطع من قناة السنة النبوية';
       f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -889,7 +912,7 @@ footer a{color:inherit}
     });
   }
   function playReciter(r, n){
-    detach(); mode = 'reciter';
+    detach(); mode = 'reciter';AQ('play','i'+r.i+':'+n);
     showBar('سورة ' + SURAH[n - 1] + ' — ' + r.n);
     if(r.u){ audio.src = r.u + ('00' + n).slice(-3) + '.mp3'; audio.play().catch(fail); return; }
     fetch('https://api.quran.com/api/v4/chapter_recitations/' + r.i + '/' + n)
