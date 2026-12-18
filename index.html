@@ -33,6 +33,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f6b4f'/%3E%3Cpath d='M41 14.5a19.5 19.5 0 1 0 0 35 15.5 15.5 0 1 1 0-35z' fill='%23ffffff'/%3E%3Ccircle cx='45.5' cy='21' r='3' fill='%23d8b878'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:'MushafQ';font-style:normal;font-weight:400;font-display:swap;src:url(mushaf.woff2) format('woff2')}
 /* أرقام عربية-هندية بخط واضح: ٠ نقطة و٥ حلقة بذيل، مضمّنة داخل الصفحة (٢ كيلوبايت لكل وزن) */
 @font-face{font-family:'SadaqahNum';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0660-0669}
 @font-face{font-family:'SadaqahNum';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0660-0669}
@@ -328,6 +329,61 @@ footer a{color:inherit}
 #splash .d2{font-size:clamp(14px,3.6vw,16px);margin:0;color:#d9d0b8}
 #splash .nm{font-size:clamp(16px,4vw,19px);font-weight:700;margin:14px 0 0;color:#e9dcb6;letter-spacing:.3px}
 #splash .ln{width:46px;height:1px;background:rgba(233,220,182,.45);margin:16px auto 0}
+
+/* ===== صور الأقسام ===== */
+.banner{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-radius:14px;margin:0 0 14px;background:var(--bg2)}
+
+/* ===== شرائح كلمات البحث ===== */
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px;justify-content:center}
+.tags a{font-size:13px;font-weight:600;text-decoration:none;color:var(--brand);padding:6px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--brand) 8%,transparent);border:1px solid color-mix(in srgb,var(--brand) 20%,transparent);transition:background .16s}
+.tags a:hover{background:color-mix(in srgb,var(--brand) 16%,transparent)}
+
+/* ===== قائمة التشغيل ===== */
+.qitem{display:flex;align-items:center;gap:9px;padding:9px 2px;border-top:1px solid var(--line);font-size:14.5px}
+.qitem:first-child{border-top:0}
+.qitem .qn{color:var(--muted);font-size:12px;min-width:1.7em;text-align:center;font-variant-numeric:tabular-nums}
+.qitem .qi{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qitem .qi small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.qitem.on .qi{color:var(--brand);font-weight:700}
+.qitem .qx{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:4px 7px;border-radius:8px}
+.qitem .qx:hover{background:var(--bg);color:var(--ink)}
+.slist button>span:first-child{flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slist button .ad{color:var(--brand);font-size:16px;min-width:1.3em;text-align:center;opacity:.5}
+.slist button .ad.on{opacity:1}
+.bar .icon.sm{width:34px;height:34px;font-size:12px;background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.bar .icon.sm:hover{color:var(--ink)}
+@media (max-width:430px){.bar input[type=range]{display:none}}
+
+/* ===== المصحف ===== */
+.mushaf{margin-top:14px;background:#f6efdd;border:1px solid #e0d0aa;border-radius:16px;padding:9px;
+  box-shadow:inset 0 0 0 1px #efe2c4,0 10px 26px rgba(90,70,30,.12)}
+.mushaf-in{border:2px double #c9a96a;border-radius:10px;padding:18px 15px 20px;
+  background:repeating-linear-gradient(0deg,rgba(180,150,90,.045) 0 1px,transparent 1px 4px),#fdfaf0}
+.mushaf .qtext{color:#2a1f14;max-height:none;overflow:visible;
+  font-family:"MushafQ","Amiri Quran","Noto Naskh Arabic","Traditional Arabic",serif}
+.mushaf .mtext{margin:0;text-align:justify;text-align-last:center}
+.mushaf .mhead{text-align:center;color:#7a5c22;font-size:.84em;border-top:1px solid #dcc9a2;border-bottom:1px solid #dcc9a2;
+  padding:6px 0;margin:0 0 10px;letter-spacing:.5px}
+.mushaf .mbasm{text-align:center;color:#5a4a2e;font-size:.9em;margin:0 0 8px}
+.mushaf .am{color:#a9791f;font-size:.8em;white-space:nowrap;margin:0 2px}
+.mushaf .qtext .muted{font-family:"SadaqahNum","Segoe UI",Tahoma,Arial,sans-serif;color:#6b5b3f}
+@media (max-width:560px){.mushaf{padding:6px}.mushaf-in{padding:13px 10px 15px;border-width:1px}}
+
+/* ===== رأيك ===== */
+#fbForm{display:grid;gap:9px;margin-top:10px}
+#fbForm input,#fbForm textarea{font:inherit;font-size:15px;color:inherit;background:var(--bg);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;width:100%;resize:vertical}
+#fbForm input:focus,#fbForm textarea:focus{border-color:var(--brand);background:var(--card)}
+#fbForm .btn{justify-self:start}
+.fbitem{border-top:1px solid var(--line);padding:11px 0 3px;font-size:14.5px}
+.fbitem:first-child{border-top:0;padding-top:6px}
+.fbitem q{quotes:"\00AB" "\00BB"}
+.fbitem .who{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.counts[hidden]{display:none}
+.counts{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.counts span{display:block;text-align:center}
+.counts b{display:block;color:var(--brand);font-size:17px;font-variant-numeric:tabular-nums}
 .hidden{display:none !important}
 </style>
 <script type="application/ld+json">
@@ -366,10 +422,21 @@ footer a{color:inherit}
     <ul class="results hidden" id="results"></ul>
   </section>
 
+  <div class="tags" aria-label="أقسام سريعة">
+    <a href="#tab-b">إذاعة القرآن</a>
+    <a href="#tab-q">قرآن كريم</a>
+    <a href="#tab-q">مصحف</a>
+    <a href="#tab-r">قرآن</a>
+    <a href="#tab-a">أذكار</a>
+    <a href="#tab-p">مواقيت الصلاة</a>
+    <a href="#tab-m">إمساكية رمضان</a>
+    <a href="#tab-d">صدقة</a>
+  </div>
+
   <nav id="tabs" aria-label="أقسام الموقع">
-    <button data-tab="b" aria-label="البث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg><span>البث</span></button>
+    <button data-tab="b" class="on" aria-current="page" aria-label="البث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg><span>البث</span></button>
     <button data-tab="q" aria-label="المصحف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 5.6A2.1 2.1 0 0 1 6.6 3.5H19.5v14.4H6.6A2.1 2.1 0 0 0 4.5 20z"/><path d="M4.5 18.1v1.9M9 7.6h6.6"/></svg><span>المصحف</span></button>
-    <button data-tab="r" class="on" aria-current="page" aria-label="القرّاء"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.8" width="6" height="10.4" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.4"/></svg><span>القرّاء</span></button>
+    <button data-tab="r" aria-label="القرّاء"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2.8" width="6" height="10.4" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4v3.4"/></svg><span>القرّاء</span></button>
     <button data-tab="a" aria-label="أذكار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="13.6" r="6.4"/><path d="M12 7.2V4.6"/><circle cx="12" cy="3.6" r="1.3" fill="currentColor" stroke="none"/></svg><span>أذكار</span></button>
     <button data-tab="p" aria-label="الصلاة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 1.9"/></svg><span>الصلاة</span></button>
     <button data-tab="m" aria-label="رمضان"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.6 8.6 0 1 1 9.4 3.8a7 7 0 0 0 10.8 10.8z"/></svg><span>رمضان</span></button>
@@ -378,9 +445,11 @@ footer a{color:inherit}
 
   <main>
     <!-- البث -->
-    <section id="tab-b" class="hidden tabsec">
+    <section id="tab-b" class="tabsec">
       <h2>إذاعة القرآن الكريم بث مباشر</h2>
       <div class="card">
+        <img class="banner" src="img/mihrab.webp" width="800" height="333" loading="lazy" decoding="async"
+             alt="محراب مسجد السلطان حسن بالقاهرة">
         <div class="station">
           <button class="icon" data-station="radio" aria-label="تشغيل إذاعة القرآن الكريم">▶</button>
           <div class="meta">
@@ -391,6 +460,8 @@ footer a{color:inherit}
         </div>
       </div>
       <div class="card">
+        <img class="banner" src="img/nabawi.webp" width="760" height="317" loading="lazy" decoding="async"
+             alt="المسجد النبوي بالمدينة المنورة">
         <div class="station">
           <button class="icon" data-station="madinah" aria-label="تشغيل مقطع من قناة السنة النبوية">▶</button>
           <div class="meta">
@@ -402,12 +473,27 @@ footer a{color:inherit}
         <div class="frame hidden" id="mframe"></div>
         <p class="small">ده مقطع مسجّل من قناة السنة النبوية الرسمية (هيئة الإذاعة والتلفزيون السعودية)، مش بث مباشر. للبث المباشر: <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">القناة على يوتيوب</a>. وقد يظهر إعلان من يوتيوب.</p>
       </div>
+
+      <section class="card" id="fbcard">
+        <p class="name">رأيك في الموقع</p>
+        <p class="small" style="margin-top:4px">اكتب رأيك أو اقتراحك. اللي بتكتبه بيظهر هنا للزوار، وبنحذف أي كلام مسيء. مفيش تسجيل دخول.</p>
+        <form id="fbForm" novalidate>
+          <input id="fbName" type="text" maxlength="24" placeholder="اسمك (اختياري)" aria-label="اسمك">
+          <textarea id="fbMsg" maxlength="240" rows="3" placeholder="رأيك…" aria-label="رأيك" required></textarea>
+          <button class="btn primary" type="submit">أرسل</button>
+        </form>
+        <p class="small" id="fbOut" role="status"></p>
+        <div id="fbList"></div>
+        <div class="counts" id="fbCounts" hidden></div>
+      </section>
     </section>
 
     <!-- المصحف -->
     <section id="tab-q" class="hidden tabsec">
       <h2>قراءة القرآن الكريم — المصحف</h2>
       <div class="card">
+        <img class="banner" src="img/mushaf.webp" width="760" height="317" loading="lazy" decoding="async"
+             alt="صفحة من مصحف مخطوط — سورة البقرة، دار الكتب المصرية">
         <div class="qcontrols">
           <select id="selSurah" aria-label="اختر سورة"></select>
           <select id="selJuz" aria-label="اختر جزءًا"></select>
@@ -416,20 +502,25 @@ footer a{color:inherit}
             <button id="fplus" aria-label="تكبير الخط">أ+</button>
           </div>
         </div>
-        <div class="qtext" id="qtext"><p class="muted">اختر سورة أو جزءًا للقراءة.</p></div>
+        <div class="mushaf">
+          <div class="mushaf-in">
+            <div class="qtext" id="qtext"><p class="muted">اختر سورة أو جزءًا للقراءة.</p></div>
+          </div>
+        </div>
         <div class="row">
           <select id="selReciter" aria-label="اختر القارئ">
             <option value="ar.alafasy">مشاري العفاسي</option>
             <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
           </select>
           <button class="btn primary" id="listen">استمع للسورة</button>
+          <button class="btn ghost" id="qadd">＋ أضف للقائمة</button>
         </div>
         <p class="small">الاستماع بث مباشر فقط، بدون تحميل. النص بالرسم العثماني.</p>
       </div>
     </section>
 
     <!-- القراء -->
-    <section id="tab-r" class="tabsec">
+    <section id="tab-r" class="hidden tabsec">
       <h2>الاستماع للقرآن الكريم بأصوات القرّاء</h2>
       <div class="card">
         <input id="recSearch" type="search" placeholder="ابحث عن قارئ…" aria-label="ابحث عن قارئ" style="width:100%">
@@ -440,6 +531,19 @@ footer a{color:inherit}
       <div class="card hidden" id="recSurahCard">
         <p class="name" id="recName"></p>
         <div class="slist" id="recSurahs"></div>
+      </div>
+
+      <div class="card hidden" id="queueCard">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+          <p class="name">قائمة التشغيل</p>
+          <span class="small" id="qcount" style="margin:0"></span>
+        </div>
+        <p class="small" style="margin-top:2px">اختار أكتر من سورة من القائمة تحت بعلامة ＋، وهنشغّلهم ورا بعض.</p>
+        <div id="queueList" style="margin-top:8px"></div>
+        <div class="row">
+          <button class="btn primary" id="qplay">شغّل القائمة</button>
+          <button class="btn ghost" id="qclear">مسح</button>
+        </div>
       </div>
     </section>
 
@@ -475,6 +579,8 @@ footer a{color:inherit}
     <section id="tab-m" class="hidden tabsec">
       <h2>إمساكية رمضان ١٤٤٨ في مصر</h2>
       <div class="card">
+        <img class="banner" src="img/fanous.webp" width="800" height="333" loading="lazy" decoding="async"
+             alt="فانوس رمضان">
         <p class="name" id="imsTitle">رمضان ١٤٤٨</p>
         <p class="small" id="imsNote">الإمساك والإفطار محسوبان لموقعك من نفس مصدر المواقيت. التقويم محسوب فلكيًا، وقد يختلف يومًا عن رؤية الهلال المحلية.</p>
         <div class="imswrap"><table class="ims" id="imsTable"></table></div>
@@ -502,7 +608,9 @@ footer a{color:inherit}
   </main>
 
   <div class="bar hidden" id="bar">
+    <button class="icon sm hidden" id="qprev" aria-label="السابق في القائمة">⏮</button>
     <button class="icon" id="pp" aria-label="تشغيل أو إيقاف">▶</button>
+    <button class="icon sm hidden" id="qnext" aria-label="التالي في القائمة">⏭</button>
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="title" id="nowtitle">—</span>
     <input id="vol" type="range" min="0" max="100" value="80" aria-label="مستوى الصوت">
@@ -512,7 +620,8 @@ footer a{color:inherit}
   <footer>
     <p class="fname">يوسف محمد السيد عبد العظيم</p>
     <p>اللهم اجعله صدقة جارية عن ابني وعن أموات المسلمين.</p>
-    <p>الموقع للاستماع والقراءة فقط: بدون تسجيل دخول، وبدون أي تحميل، وبدون إعلانات. ما يُحفظ على جهازك (اللون، حجم الخط، المدينة، المفضلة، عدّاد الأذكار) لا يُرسل لأي مكان.</p>
+    <p>الموقع للاستماع والقراءة فقط: بدون تسجيل دخول، وبدون أي تحميل، وبدون إعلانات. ما يُحفظ على جهازك (اللون، حجم الخط، المدينة، المفضلة، عدّاد الأذكار، قائمة التشغيل) يبقى على جهازك. لو كتبت رأيك، النص بيتبعت للسيرفر ويتنشر في الموقع، وبنحذف أي كلام مسيء.</p>
+    <p>الصور من ويكيميديا كومنز: محراب مسجد السلطان حسن — د. أوندْرج هافيلكا، CC BY-SA 4.0 · المسجد النبوي — مشاري العوفي، CC BY 4.0 · صفحة مصحف من دار الكتب المصرية — ملك عام · فانوس رمضان — إبراهيم، CC BY-SA 3.0.</p>
     <p>البث: إذاعة القرآن الكريم (الهيئة الوطنية للإعلام) وقناة السنة النبوية (هيئة الإذاعة والتلفزيون السعودية). النص والتلاوات من <a href="https://alquran.cloud" target="_blank" rel="noopener">Islamic Network</a>. المواقيت من <a href="https://aladhan.com" target="_blank" rel="noopener">AlAdhan</a>.</p>
   </footer>
 </div>
@@ -611,6 +720,7 @@ AQ('pv');</script>
     if(id==='a'){renderAdhkar()}
     if(id==='r'){renderReciters()}
     if(id==='m'){loadImsakiya()}
+    if(location.hash!=='#tab-'+id){try{history.replaceState(null,'','#tab-'+id)}catch(e){}}
     window.scrollTo({top:0,behavior:'smooth'});
   }
   tabs.forEach(function(b){b.addEventListener('click',function(){var _tb=b.getAttribute('data-tab');showTab(_tb);AQ('tab',_tb)})});
@@ -657,16 +767,27 @@ AQ('pv');</script>
   }
 
   /* quran */
+  var BASM='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+  function stripBasmala(t){
+    var w=String(t).split(' ');
+    if(w.length>4&&w[0].indexOf('بِسْمِ')===0&&w[3].indexOf('حِيمِ')>=0)return w.slice(4).join(' ');
+    return t;
+  }
   function renderVerses(ayahs){
-    var out='<p>',last=null;
+    var out='',last=null;
     for(var i=0;i<ayahs.length;i++){
       var a=ayahs[i];
       if(a.surah&&a.surah.number!==last){
-        if(last!==null)out+='</p><p class="surahhead">'+a.surah.name.replace('سُورَةُ','').trim()+'</p><p>';
-        last=a.surah.number;
+        if(last!==null)out+='</p>';
+        var sn=a.surah.number;
+        out+='<div class="mhead">'+a.surah.name+'</div>';
+        if(sn!==1&&sn!==9)out+='<div class="mbasm">'+BASM+'</div>';
+        out+='<p class="mtext">';
+        last=sn;
       }
       var t=(a.text||'').replace(/^\uFEFF/,'');
-      out+='<span>'+t+' <span class="num">'+arNum(a.numberInSurah||a.number)+'</span></span> ';
+      if(a.surah&&a.surah.number!==1&&a.surah.number!==9&&a.numberInSurah===1)t=stripBasmala(t);
+      out+='<span>'+t+' <span class="am">﴿'+arNum(a.numberInSurah||a.number)+'﴾</span></span> ';
     }
     return out+'</p>';
   }
@@ -856,11 +977,15 @@ AQ('pv');</script>
     list.forEach(function(i){
       var b = document.createElement('button');
       var on = fav.indexOf(i + 1) >= 0;
+      var inq = qHas(curRec, i + 1) >= 0;
       b.innerHTML = '<span>' + SURAH[i] + '</span>' +
         '<span class="no">' + arNum(i + 1) + '</span>' +
-        '<span class="st' + (on ? ' on' : '') + '" role="button" tabindex="0" aria-label="إضافة للمفضلة">' + (on ? '★' : '☆') + '</span>';
+        '<span class="st' + (on ? ' on' : '') + '" role="button" tabindex="0" aria-label="إضافة للمفضلة">' + (on ? '★' : '☆') + '</span>' +
+        '<span class="ad' + (inq ? ' on' : '') + '" role="button" tabindex="0" aria-label="أضف لقائمة التشغيل">' + (inq ? '✓' : '＋') + '</span>';
       b.addEventListener('click', function(ev){
-        if (ev.target && ev.target.classList && ev.target.classList.contains('st')) { toggleFav(i + 1); return; }
+        var tg = ev.target;
+        if (tg && tg.classList && tg.classList.contains('st')) { toggleFav(i + 1); return; }
+        if (tg && tg.classList && tg.classList.contains('ad')) { qToggle(curRec, i + 1); paintSurahs(); return; }
         playReciter(curRec, i + 1);
       });
       box.appendChild(b);
@@ -921,7 +1046,7 @@ AQ('pv');</script>
     });
   }
   function playReciter(r, n){
-    detach(); mode = 'reciter';AQ('play','i'+r.i+':'+n);
+    detach(); mode = 'reciter'; QI = -1; if (typeof qPaint === 'function') qPaint(); AQ('play','i'+r.i+':'+n);
     showBar('سورة ' + SURAH[n - 1] + ' — ' + r.n);
     if(r.u){ audio.src = r.u + ('00' + n).slice(-3) + '.mp3'; audio.play().catch(fail); return; }
     fetch('https://api.quran.com/api/v4/chapter_recitations/' + r.i + '/' + n)
@@ -929,6 +1054,64 @@ AQ('pv');</script>
       .then(function(j){ audio.src = j.audio_file.audio_url; return audio.play(); })
       .catch(fail);
   }
+
+  /* ===== قائمة التشغيل ===== */
+  var QUEUE = [], QI = -1;
+  function qSave(){ try { localStorage.setItem('sadaqah_queue', JSON.stringify(QUEUE)); } catch (e) {} }
+  function qLoad(){ try { var a = JSON.parse(localStorage.getItem('sadaqah_queue') || '[]'); if (a && a.length) QUEUE = a; } catch (e) {} }
+  function qHas(r, n){ for (var i = 0; i < QUEUE.length; i++) { if (QUEUE[i].i === r.i && QUEUE[i].n === n) return i; } return -1; }
+  function qToggle(r, n){
+    var k = qHas(r, n);
+    if (k >= 0) { QUEUE.splice(k, 1); if (k < QI) QI--; }
+    else QUEUE.push({ i: r.i, n: n, r: r.n, u: r.u || null });
+    qSave(); qPaint();
+  }
+  function qPaint(){
+    var card = $('queueCard'); if (!card) return;
+    var prev = $('qprev'), next = $('qnext');
+    if (prev) prev.classList.toggle('hidden', QUEUE.length < 2);
+    if (next) next.classList.toggle('hidden', QUEUE.length < 2);
+    if (!QUEUE.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    $('qcount').textContent = arNum(QUEUE.length) + ' سورة';
+    var box = $('queueList'); box.innerHTML = '';
+    QUEUE.forEach(function(it, idx){
+      var row = document.createElement('div');
+      row.className = 'qitem' + (idx === QI ? ' on' : '');
+      row.innerHTML = '<span class="qn">' + arNum(idx + 1) + '</span><span class="qi">' + SURAH[it.n - 1] + '<small>' + it.r + '</small></span>';
+      var x = document.createElement('button');
+      x.className = 'qx'; x.textContent = '✕'; x.setAttribute('aria-label', 'حذف من القائمة');
+      x.addEventListener('click', function(){ QUEUE.splice(idx, 1); if (idx < QI) QI--; if (idx === QI) QI = -1; qSave(); qPaint(); });
+      row.appendChild(x);
+      box.appendChild(row);
+    });
+  }
+  function qPlay(idx){
+    if (idx < 0 || idx >= QUEUE.length) return;
+    QI = idx;
+    var it = QUEUE[idx];
+    qPaint();
+    detach(); mode = 'queue';
+    AQ('play', 'i' + it.i + ':' + it.n);
+    showBar('سورة ' + SURAH[it.n - 1] + ' — ' + it.r + ' (' + arNum(idx + 1) + '/' + arNum(QUEUE.length) + ')');
+    if (it.u) { audio.src = it.u + ('00' + it.n).slice(-3) + '.mp3'; audio.play().catch(fail); return; }
+    fetch('https://api.quran.com/api/v4/chapter_recitations/' + it.i + '/' + it.n)
+      .then(function(x){ return x.json(); })
+      .then(function(j){ audio.src = j.audio_file.audio_url; return audio.play(); })
+      .catch(fail);
+  }
+  audio.addEventListener('ended', function(){
+    if (mode === 'queue' && QI >= 0 && QI < QUEUE.length - 1) { qPlay(QI + 1); return; }
+    if (mode === 'queue') { QI = -1; qPaint(); setPlaying(false); }
+  });
+  (function(){
+    var a = $('qplay'), b = $('qclear'), p = $('qprev'), n = $('qnext');
+    if (a) a.addEventListener('click', function(){ qPlay(0); });
+    if (b) b.addEventListener('click', function(){ QUEUE = []; QI = -1; qSave(); qPaint(); paintSurahs(); });
+    if (p) p.addEventListener('click', function(){ if (QI > 0) qPlay(QI - 1); });
+    if (n) n.addEventListener('click', function(){ if (QI >= 0 && QI < QUEUE.length - 1) qPlay(QI + 1); });
+  })();
+
   $('recSearch').addEventListener('input', function(){
     var t = norm(this.value);
     Array.prototype.forEach.call($('recList').children, function(b, i){
@@ -1214,6 +1397,13 @@ AQ('pv');</script>
   selSurah.addEventListener('change',function(){load('surah',+selSurah.value)});
   selJuz.addEventListener('change',function(){load('juz',+selJuz.value)});
   $('listen').addEventListener('click',function(){playSurah(+selSurah.value||1)});
+  $('qadd').addEventListener('click',function(){
+    var n=+selSurah.value||1, v=selReciter.value;
+    var r={i:(v==='ar.abdulbasitmurattal'?2:7),n:selReciter.options[selReciter.selectedIndex].text,u:null};
+    qToggle(r,n);
+    if(curRec)selectReciter(curRec,null);
+    showTab('r');
+  });
 
   var sizes=[20,24,26,30,34,40],cur=2;
   try{var saved=parseInt(localStorage.getItem('sadaqah_size'),10);if(saved>=0&&saved<sizes.length)cur=saved}catch(e){}
@@ -1226,12 +1416,65 @@ AQ('pv');</script>
     b.addEventListener('click',function(){b.getAttribute('data-station')==='radio'?playRadio():toggleMadinah()});
   });
 
+
+  /* ===== آراء الزوار + أرقام حقيقية من عدّادات الموقع ===== */
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fbPaint(items){
+    var box = $('fbList'); if (!box) return;
+    if (!items || !items.length) {
+      box.innerHTML = '<p class="small" style="margin-top:12px">لسه مفيش آراء منشورة. لو جرّبت الموقع، اكتب رأيك فوق وكن أول واحد.</p>';
+      return;
+    }
+    box.innerHTML = items.map(function(it){
+      return '<div class="fbitem"><q>' + esc(it.m) + '</q><span class="who">' + (it.n ? esc(it.n) : 'زائر') + '</span></div>';
+    }).join('');
+  }
+  function fbLoad(){
+    fetch('/api/fb').then(function(r){ return r.json(); })
+      .then(function(j){ fbPaint(j.items || []); })
+      .catch(function(){ fbPaint([]); });
+  }
+  function fbCounters(){
+    fetch('/api/n').then(function(r){ return r.json(); })
+      .then(function(j){
+        var box = $('fbCounts'); if (!box) return;
+        var rows = [[j.plays, 'تشغيل تلاوة'], [j.mushaf, 'فتح المصحف'], [j.visits, 'زيارة']];
+        box.innerHTML = rows.map(function(r){
+          return '<span><b>' + arNum(String(r[0] || 0)) + '</b>' + r[1] + '</span>';
+        }).join('');
+        box.hidden = false;
+      }).catch(function(){});
+  }
+  (function(){
+    var f = $('fbForm'); if (!f) return;
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var out = $('fbOut'), m = $('fbMsg').value.trim(), n = $('fbName').value.trim();
+      if (m.length < 4) { out.textContent = 'اكتب رأيًا من ٤ حروف على الأقل.'; return; }
+      out.textContent = 'جارٍ الإرسال…';
+      fetch('/api/fb', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: n, m: m }) })
+        .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+        .then(function(x){
+          if (x.ok) { out.textContent = 'شكرًا، رأيك اتنشر تحت.'; f.reset(); fbLoad(); }
+          else if (x.j && x.j.error === 'slow') { out.textContent = 'استنى شوية قبل ما تبعت تاني.'; }
+          else { out.textContent = 'مقدرناش نستقبل رأيك دلوقتي، جرّب بعدين.'; }
+        })
+        .catch(function(){ out.textContent = 'مفيش اتصال، جرّب تاني.'; });
+    });
+  })();
+
+  qLoad();
   renderChips();
   renderThemes();
   renderQuick();
   renderReciters();
   openSurah(1,false);
-  showTab('r');
+  qPaint();
+  fbLoad();
+  fbCounters();
+  function hashTab(){ var m = /^#tab-([bqrapmd])$/.exec(location.hash || ''); return m ? m[1] : ''; }
+  showTab(hashTab() || 'b');
+  addEventListener('hashchange', function(){ var h = hashTab(); if (h) showTab(h); });
   setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(function(){s.parentNode&&s.parentNode.removeChild(s)},450)}},2550);
   arabizeNow();
 })();
