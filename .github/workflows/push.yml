@@ -1,0 +1,13 @@
+name: sadaqah-push
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: tick
+        run: |
+          curl -sS --max-time 55 "https://sadaqah-eosin.vercel.app/api/push/send" -o /tmp/out.json -w "%{http_code}\n"
+          head -c 400 /tmp/out.json
