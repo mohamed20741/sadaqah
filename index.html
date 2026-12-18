@@ -532,8 +532,11 @@ footer a{color:inherit}
         <p class="small" style="margin-top:12px">الملوّن هنا هو <b>تشكيل الحروف (الحركات)</b> فقط: الحركات بلون والكلام بلون تاني، زي طبعات المصاحف. ده مش تلوين أحكام تجويد (مدّ، غنّة، إخفاء…) — الموقع ما بيدّعيش إنه مصحف تجويد.</p>
         <div class="row">
           <select id="selReciter" aria-label="اختر القارئ">
+            <option value="ar.yasseraldossari">ياسر الدوسري</option>
             <option value="ar.alafasy">مشاري العفاسي</option>
             <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
+            <option value="ar.husary">محمود خليل الحصري (مرتل)</option>
+            <option value="ar.minshawi">محمد صديق المنشاوي (مرتل)</option>
           </select>
           <button class="btn primary" id="listen">استمع للسورة</button>
           <button class="btn ghost" id="qadd">＋ أضف للقائمة</button>
@@ -706,6 +709,10 @@ AQ('pv');</script>
   var qtext=$('qtext'),selSurah=$('selSurah'),selJuz=$('selJuz'),selReciter=$('selReciter');
   var mode=null,hls=null,busy=false;
   audio.volume=.8;
+  var RECKEY='sadaqah_reciter';
+  function recIdx(v){for(var i=0;i<selReciter.options.length;i++){if(selReciter.options[i].value===v)return i}return -1}
+  try{var _rv=localStorage.getItem(RECKEY);if(_rv&&recIdx(_rv)>=0)selReciter.selectedIndex=recIdx(_rv)}catch(e){}
+  selReciter.addEventListener('change',function(){try{localStorage.setItem(RECKEY,selReciter.value)}catch(e){}});
 
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
   function arabize(root){
@@ -778,7 +785,10 @@ AQ('pv');</script>
   audio.addEventListener('playing',function(){setPlaying(true)});
   audio.addEventListener('pause',function(){setPlaying(false)});
   audio.addEventListener('error',function(){if(mode)fail()});
-  pp.addEventListener('click',function(){audio.paused?audio.play().catch(fail):audio.pause()});
+  pp.addEventListener('click',function(){
+    if(!audio.getAttribute('src')){playSurah(+selSurah.value||1);return}
+    audio.paused?audio.play().catch(fail):audio.pause();
+  });
   vol.addEventListener('input',function(){audio.volume=vol.value/100});
   $('stop').addEventListener('click',function(){detach();audio.pause();audio.removeAttribute('src');audio.load();mode=null;bar.classList.add('hidden');document.body.classList.remove('baropen')});
 
@@ -1431,7 +1441,8 @@ AQ('pv');</script>
   $('listen').addEventListener('click',function(){playSurah(+selSurah.value||1)});
   $('qadd').addEventListener('click',function(){
     var n=+selSurah.value||1, v=selReciter.value;
-    var r={i:(v==='ar.abdulbasitmurattal'?2:7),n:selReciter.options[selReciter.selectedIndex].text,u:null};
+    var RMAP={'ar.yasseraldossari':97,'ar.alafasy':7,'ar.abdulbasitmurattal':2,'ar.husary':6,'ar.minshawi':9};
+    var r={i:(RMAP[v]||97),n:selReciter.options[selReciter.selectedIndex].text,u:null};
     qToggle(r,n);
     if(curRec)selectReciter(curRec,null);
     showTab('r');
@@ -1500,6 +1511,7 @@ AQ('pv');</script>
   renderThemes();
   renderQuick();
   renderReciters();
+  if($('recList').children.length){selectReciter(RECITERS[0], $('recList').children[0])}
   openSurah(1,false);
   qPaint();
   fbLoad();
