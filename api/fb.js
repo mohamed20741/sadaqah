@@ -71,15 +71,16 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === 'GET') {
+    const mod = KEY && String(q.k || '') === KEY;
     try {
-      const r = await pipeline([['LRANGE', LIST, 0, 7]]);
+      const r = await pipeline([['LRANGE', LIST, 0, mod ? MAX_KEEP : 7]]);
       const rows = (r[0] && r[0].result) || [];
       const items = [];
       for (const raw of rows) {
         let it;
         try { it = JSON.parse(raw); } catch (e) { continue; }
         if (!it || !it.m) continue;
-        items.push({ n: it.n || '', m: it.m });
+        items.push(mod ? { id: it.id, n: it.n || '', m: it.m, t: it.t } : { n: it.n || '', m: it.m });
       }
       return res.status(200).json({ items });
     } catch (e) {
