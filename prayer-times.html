@@ -35,11 +35,12 @@
   var CITIES=[['القاهرة',30.0444,31.2357,5],['الجيزة',30.0131,31.2089,5],['الإسكندرية',31.2001,29.9187,5],['بورسعيد',31.2653,32.3019,5],['السويس',29.9668,32.5498,5],['المنصورة',31.0409,31.3785,5],['طنطا',30.7885,31.0019,5],['الزقازيق',30.5877,31.502,5],['دمياط',31.4165,31.8133,5],['دمنهور',31.0341,30.4682,5],['كفر الشيخ',31.1107,30.9388,5],['بنها',30.4667,31.1833,5],['الفيوم',29.3084,30.8428,5],['بني سويف',29.0661,31.0994,5],['المنيا',28.1099,30.7503,5],['أسيوط',27.1809,31.1837,5],['سوهاج',26.5591,31.6957,5],['قنا',26.1551,32.716,5],['الأقصر',25.6872,32.6396,5],['أسوان',24.0889,32.8998,5],['الغردقة',27.2579,33.8116,5],['شرم الشيخ',27.9158,34.3299,5],['مرسى مطروح',31.3543,27.2373,5],['العريش',31.1316,33.7984,5]];
   var sel=document.getElementById('city'),box=document.getElementById('times'),hj=document.getElementById('hijri'),src=document.getElementById('src');
   CITIES.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];sel.appendChild(o)});
+  function ar2(t){return String(t).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
   function pad(n){return (n<10?'0':'')+n}
   function today(){var d=new Date();return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()}
   function render(t){
     var names=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
-    box.innerHTML=names.map(function(n){return '<div class="t"><b>'+n[1]+'</b><span dir="ltr">'+t[n[0]].slice(0,5)+'</span></div>'}).join('');
+    box.innerHTML=names.map(function(n){return '<div class="t"><b>'+n[1]+'</b><span dir="ltr">'+ar2(t[n[0]].slice(0,5))+'</span></div>'}).join('');
   }
   function load(la,lo,m,name){
     box.innerHTML='<div class="t" style="grid-column:1/-1"><span>جارٍ التحميل…</span></div>';
@@ -47,7 +48,7 @@
       .then(function(r){return r.json()})
       .then(function(j){
         render(j.data.timings);
-        hj.textContent='التاريخ الهجري: '+j.data.date.hijri.day+' '+j.data.date.hijri.month.ar+' '+j.data.date.hijri.year;
+        hj.textContent='التاريخ الهجري: '+ar2(j.data.date.hijri.day)+' '+j.data.date.hijri.month.ar+' '+ar2(j.data.date.hijri.year);
         src.textContent='المصدر: AlAdhan API — طريقة الهيئة المصرية العامة للمساحة. المدينة: '+(name||'موقعك')+'.';
       }).catch(function(){box.innerHTML='<div class="t" style="grid-column:1/-1"><span>تعذّر التحميل، جرّب تحديث الصفحة.</span></div>'});
   }
