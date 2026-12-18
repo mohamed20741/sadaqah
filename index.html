@@ -496,15 +496,15 @@ footer a{color:inherit}
         <img class="banner" src="img/nabawi.webp" width="760" height="317" loading="lazy" decoding="async"
              alt="المسجد النبوي بالمدينة المنورة — قناة السنة النبوية">
         <div class="station">
-          <button class="icon" data-station="madinah" aria-label="تشغيل مقطع من قناة السنة النبوية">▶</button>
+          <button class="icon" data-station="madinah" aria-label="تشغيل بث قناة السنة النبوية من المدينة المنورة">▶</button>
           <div class="meta">
             <p class="name">قناة السنة النبوية</p>
-            <p class="sub">مقطع مسجّل — مش بث مباشر</p>
+            <p class="sub">بث مباشر من المدينة المنورة</p>
           </div>
-          <span class="rec">تسجيل</span>
+          <span class="live">مباشر</span>
         </div>
         <div class="frame hidden" id="mframe"></div>
-        <p class="small">ده مقطع مسجّل من قناة السنة النبوية الرسمية (هيئة الإذاعة والتلفزيون السعودية)، مش بث مباشر. للبث المباشر: <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">القناة على يوتيوب</a>. وقد يظهر إعلان من يوتيوب.</p>
+        <p class="small">بث مباشر من قناة السنة النبوية الرسمية (هيئة الإذاعة والتلفزيون السعودية) عبر مشغل يوتيوب. لو ما اشتغلش لوحده، اضغط ▶ جوّه المشغل. وقد يظهر إعلان من يوتيوب. <a href="https://www.youtube.com/channel/UCROKYPep-UuODNwyipe6JMw/live" target="_blank" rel="noopener">القناة على يوتيوب</a></p>
       </div>
 
       <section class="card" id="fbcard">
@@ -710,7 +710,7 @@ AQ('pv');</script>
   function nativeHls(){return audio.canPlayType('application/vnd.apple.mpegurl')!=='' && !(window.MediaSource||window.ManagedMediaSource)}
   var TEXT_API='https://api.alquran.cloud/v1/';
   var AUDIO='https://cdn.islamic.network/quran/audio-surah/128/';
-  var MADINAH='https://www.youtube.com/embed/27cln-IxOGo?autoplay=1&rel=0&playsinline=1';
+  var MADINAH='https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&rel=0&playsinline=1';
   var PT='https://api.aladhan.com/v1/timings/';
 
   var $=function(id){return document.getElementById(id)};
@@ -1409,7 +1409,7 @@ AQ('pv');</script>
     var n=findSurah(text);
     if(n){showTab('q');openSurah(n,true);hint('هتشغّل سورة '+SURAH[n-1]);return}
     var t=norm(text);
-    if(/مدينه|السنه النبويه|المسجد النبوي/.test(t)){showTab('b');toggleMadinah();hint('مقطع من قناة السنة النبوية');return}
+    if(/مدينه|السنه النبويه|المسجد النبوي/.test(t)){showTab('b');toggleMadinah();hint('بث قناة السنة النبوية');return}
     if(/اذاعه|راديو|القاهره/.test(t)){showTab('b');playRadio();hint('إذاعة القرآن الكريم');return}
     if(/اذكار|صباح|مساء|نوم/.test(t)){showTab('a');hint('الأذكار');return}
     if(/صلاه|مواقيت|صيام/.test(t)){showTab('p');hint('مواقيت الصلاة');return}
@@ -1423,7 +1423,7 @@ AQ('pv');</script>
       if(NSURAH[i].indexOf(t)!==-1||NOSAL[i].indexOf(t)!==-1)out.push({n:i+1,label:'سورة '+SURAH[i],sub:'قراءة واستماع'});
     }
     if('اذاعه القران الكريم'.indexOf(t)!==-1)out.push({s:'radio',label:'إذاعة القرآن الكريم',sub:'بث مباشر'});
-    if('قناه المدينه المنوره'.indexOf(t)!==-1)out.push({s:'madinah',label:'قناة السنة النبوية',sub:'مقطع مسجّل'});
+    if('قناه المدينه المنوره'.indexOf(t)!==-1)out.push({s:'madinah',label:'قناة السنة النبوية',sub:'بث مباشر'});
     if('اذكار الصباح والمساء'.indexOf(t)!==-1)out.push({s:'adhkar',label:'الأذكار',sub:'صباح ومساء ونوم'});
     if('مواقيت الصلاه'.indexOf(t)!==-1)out.push({s:'prayer',label:'مواقيت الصلاة',sub:'حسب موقعك'});
     return out;
