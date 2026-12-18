@@ -44,6 +44,15 @@
   S.addEventListener('change',function(){
     try{localStorage.setItem(KEY,S.value)}catch(e){}
     T.textContent='القارئ: '+lbl()+' — اضغط تشغيل.';
+    // لو السورة شغالة وبدّل القارئ: نبدأها من أولها بصوته
+    if(A.getAttribute('src')){
+      try{A.pause()}catch(e){}
+      A.src='https://cdn.islamic.network/quran/audio-surah/128/'+S.value+'/'+N+'.mp3';
+      try{A.currentTime=0}catch(e){}
+      T.textContent='جارٍ التشغيل…';
+      A.play().then(function(){T.textContent='شغّال: سورة الشورى — '+lbl();})
+        .catch(function(){T.textContent='تعذّر التشغيل، جرّب قارئ تاني أو تحقّق من الاتصال.';});
+    }
   });
   B.addEventListener('click',function(){
     A.src='https://cdn.islamic.network/quran/audio-surah/128/'+S.value+'/'+N+'.mp3';

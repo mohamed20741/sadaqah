@@ -712,12 +712,16 @@ AQ('pv');</script>
   var $=function(id){return document.getElementById(id)};
   var audio=$('audio'),bar=$('bar'),pp=$('pp'),nowtitle=$('nowtitle'),vol=$('vol');
   var qtext=$('qtext'),selSurah=$('selSurah'),selJuz=$('selJuz'),selReciter=$('selReciter');
-  var mode=null,hls=null,busy=false;
+  var mode=null,hls=null,busy=false,curN=0;
   audio.volume=.8;
   var RECKEY='sadaqah_reciter';
   function recIdx(v){for(var i=0;i<selReciter.options.length;i++){if(selReciter.options[i].value===v)return i}return -1}
   try{var _rv=localStorage.getItem(RECKEY);if(_rv&&recIdx(_rv)>=0)selReciter.selectedIndex=recIdx(_rv)}catch(e){}
-  selReciter.addEventListener('change',function(){try{localStorage.setItem(RECKEY,selReciter.value)}catch(e){}});
+  selReciter.addEventListener('change',function(){
+    try{localStorage.setItem(RECKEY,selReciter.value)}catch(e){}
+    // نفس السلوك: تغيير القارئ والسورة شغالة = نبدأها من الأول بصوت القارئ الجديد
+    if (curN && (mode === 'surah' || mode === 'reciter')) playSurah(curN);
+  });
 
   function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
   function arabize(root){
@@ -782,7 +786,8 @@ AQ('pv');</script>
     }
   }
   function playSurah(n){
-    detach();mode='surah';AQ('play',selReciter.value+':'+n);
+    detach();mode='surah';curN=n;AQ('play',selReciter.value+':'+n);
+    try{audio.currentTime=0}catch(e){}
     showBar('سورة '+SURAH[n-1]+' — '+selReciter.options[selReciter.selectedIndex].text);
     audio.src=AUDIO+selReciter.value+'/'+n+'.mp3';
     audio.play().catch(fail);
@@ -1039,12 +1044,17 @@ AQ('pv');</script>
     });
   }
   function selectReciter(r, btn){
+    var prev = curRec;
     curRec = r;
     Array.prototype.forEach.call($('recList').children, function(b){ b.classList.remove('on'); });
     if (btn) btn.classList.add('on');
     $('recName').textContent = r.n + ' — ' + r.s + ' — رواية ' + (r.q === 'Hafs' ? 'حفص عن عاصم' : r.q);
     $('recSurahCard').classList.remove('hidden');
     paintSurahs();
+    // لو فيه سورة شغالة واختار قارئ تاني: نبدأ السورة من أولها بصوته
+    if (curN && (mode === 'surah' || mode === 'reciter') && (!prev || prev.i !== r.i)) {
+      playReciter(r, curN);
+    }
   }
   var QUICK = [['الكهف', 18], ['يس', 36], ['الرحمن', 55], ['الملك', 67], ['البقرة', 2], ['الفاتحة', 1]];
   function renderQuick(){
@@ -1093,7 +1103,7 @@ AQ('pv');</script>
     });
   }
   function playReciter(r, n){
-    detach(); mode = 'reciter'; QI = -1; if (typeof qPaint === 'function') qPaint(); AQ('play','i'+r.i+':'+n);
+    detach(); mode = 'reciter'; curN = n; QI = -1; if (typeof qPaint === 'function') qPaint(); AQ('play','i'+r.i+':'+n);
     showBar('سورة ' + SURAH[n - 1] + ' — ' + r.n);
     if(r.u){ audio.src = r.u + ('00' + n).slice(-3) + '.mp3'; audio.play().catch(fail); return; }
     fetch('https://api.quran.com/api/v4/chapter_recitations/' + r.i + '/' + n)
