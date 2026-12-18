@@ -74,13 +74,14 @@
   if (hero) {
     if (!supported()) { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); }
     else hero.addEventListener('click', function () {
-      openCard();
-      if (isIOS() && !isStandalone()) return;
-      if (btn && btn.style.display !== 'none' && off && off.style.display === 'none') enable();
+      if (isIOS() && !isStandalone()) { openCard(); return; }
+      sw().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
+        if (sub) disable(); else enable();
+      }).catch(function () { enable(); });
     });
   }
   function build() {
-    var host = document.getElementById('tab-p') || document.querySelector('.wrap') || document.body;
+    var host = document.getElementById('tab-p');
     if (!host) return;
     // لو الكارت موجود في الصفحة (إعادة تحميل/رجوع من الكاش) بنستخدمه هو، ومبنعملش واحد تاني
     var all = document.querySelectorAll('#pushCard');
@@ -174,15 +175,17 @@
   }
 
   function enable() {
+    var noteEl = note || { textContent: '' };
+    function say(t) { if (note) note.textContent = t; }
     if (Notification.permission === 'denied') {
-      note.textContent = 'المتصفح رافض التنبيهات للموقع ده. تقدر تسمح بيها من إعدادات الموقع في المتصفح.';
+      say('المتصفح رافض التنبيهات للموقع ده. تقدر تسمح بيها من إعدادات الموقع في المتصفح.');
       return;
     }
-    btn.disabled = true;
+    if (btn) btn.disabled = true;
     resolveCity().then(function (c) {
       if (!c) {
-        btn.disabled = false;
-        note.textContent = 'اختار مدينتك من قائمة مواقيت الصلاة الأول، عشان التنبيهات تيجي في وقتها الصح مش في وقت مدينة تانية.';
+        if (btn) btn.disabled = false;
+        say('اختار مدينتك من قائمة مواقيت الصلاة الأول، عشان التنبيهات تيجي في وقتها الصح مش في وقت مدينة تانية.');
         return;
       }
       CITYOK = c;
@@ -194,8 +197,8 @@
   function go() {
     Notification.requestPermission().then(function (perm) {
       if (perm !== 'granted') {
-        btn.disabled = false;
-        note.textContent = 'من غير إذن التنبيهات مش هتوصل. تقدر تجرب تاني في أي وقت.';
+        if (btn) btn.disabled = false;
+        say('من غير إذن التنبيهات مش هتوصل. تقدر تجرب تاني في أي وقت.');
         return;
       }
       return sw().then(function (r) {
@@ -206,23 +209,25 @@
           body: JSON.stringify({ action: 'sub', sub: sub.toJSON(), city: CITYOK, prefs: prefs() })
         }).then(function (x) { return x.json(); });
       }).then(function (j) {
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
         if (j && j.ok) {
-          btn.style.display = 'none'; off.style.display = ''; prefsBox.style.display = '';
-          note.textContent = 'تم. هنبعتلك أذكار ومواقيت الصلاة في ' + CITYOK.name + '.';
+          if (btn) btn.style.display = 'none';
+          if (off) off.style.display = '';
+          if (prefsBox) prefsBox.style.display = '';
+          say('تم. هنبعتلك أذكار ومواقيت الصلاة في ' + CITYOK.name + '.');
           heroLabel(true);
         } else {
-          note.textContent = 'حصلت مشكلة في التسجيل. جرّب تاني بعد شوية.';
+          say('حصلت مشكلة في التسجيل. جرّب تاني بعد شوية.');
         }
       });
     }).catch(function () {
-      btn.disabled = false;
-      note.textContent = 'المتصفح مش سامح بالتنبيهات دلوقتي. جرّب من إعدادات الموقع.';
+      if (btn) btn.disabled = false;
+      say('المتصفح مش سامح بالتنبيهات دلوقتي. جرّب من إعدادات الموقع.');
     });
   }
 
   function disable() {
-    off.disabled = true;
+    if (off) off.disabled = true;
     sw().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
       if (!sub) return null;
       var ep = sub.endpoint;
@@ -233,11 +238,12 @@
         });
       });
     }).then(function () {
-      off.disabled = false;
-      off.style.display = 'none'; btn.style.display = ''; prefsBox.style.display = 'none';
+      if (off) { off.disabled = false; off.style.display = 'none'; }
+      if (btn) btn.style.display = '';
+      if (prefsBox) prefsBox.style.display = 'none';
       note.textContent = 'وقفت التنبيهات. تقدر ترجع تفعّلها في أي وقت.';
       heroLabel(false);
-    }).catch(function () { off.disabled = false; });
+    }).catch(function () { if (off) off.disabled = false; });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', maybeReveal);
