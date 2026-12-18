@@ -334,10 +334,13 @@ footer a{color:inherit}
 .banner{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-radius:14px;margin:0 0 14px;background:var(--bg2)}
 
 /* ===== شرائح كلمات البحث ===== */
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 2px;justify-content:center}
-.tags a{font-size:13px;font-weight:600;text-decoration:none;color:var(--brand);padding:6px 12px;border-radius:999px;
-  background:color-mix(in srgb,var(--brand) 8%,transparent);border:1px solid color-mix(in srgb,var(--brand) 20%,transparent);transition:background .16s}
-.tags a:hover{background:color-mix(in srgb,var(--brand) 16%,transparent)}
+.kw{margin:14px 0 4px;display:grid;gap:10px}
+.kw-g{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.kw-t{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.2px;min-width:74px}
+.kw a{font-size:13px;font-weight:600;text-decoration:none;color:var(--brand);padding:5px 11px;border-radius:999px;
+  background:color-mix(in srgb,var(--brand) 7%,transparent);border:1px solid color-mix(in srgb,var(--brand) 18%,transparent);transition:background .16s}
+.kw a:hover{background:color-mix(in srgb,var(--brand) 15%,transparent)}
+@media (max-width:560px){.kw-t{min-width:100%;margin-bottom:-2px}}
 
 /* ===== قائمة التشغيل ===== */
 .qitem{display:flex;align-items:center;gap:9px;padding:9px 2px;border-top:1px solid var(--line);font-size:14.5px}
@@ -422,16 +425,28 @@ footer a{color:inherit}
     <ul class="results hidden" id="results"></ul>
   </section>
 
-  <div class="tags" aria-label="أقسام سريعة">
-    <a href="#tab-b">إذاعة القرآن</a>
-    <a href="#tab-q">قرآن كريم</a>
-    <a href="#tab-q">مصحف</a>
-    <a href="#tab-r">قرآن</a>
-    <a href="#tab-a">أذكار</a>
-    <a href="#tab-p">مواقيت الصلاة</a>
-    <a href="#tab-m">إمساكية رمضان</a>
-    <a href="#tab-d">صدقة</a>
-  </div>
+  <nav class="kw" aria-label="صفحات الموقع">
+    <div class="kw-g">
+      <span class="kw-t">استماع</span>
+      <a href="/radio.html">إذاعة القرآن الكريم</a>
+      <a href="/#tab-q">قرآن كريم</a>
+      <a href="/#tab-q">مصحف</a>
+    </div>
+    <div class="kw-g">
+      <span class="kw-t">سور</span>
+      <a href="/surah/18.html">سورة الكهف</a>
+      <a href="/surah/36.html">سورة يس</a>
+      <a href="/surah/55.html">سورة الرحمن</a>
+      <a href="/surah/67.html">سورة الملك</a>
+      <a href="/surah/2.html">سورة البقرة</a>
+    </div>
+    <div class="kw-g">
+      <span class="kw-t">مواقيت وأذكار</span>
+      <a href="/adhkar.html">أذكار الصباح والمساء</a>
+      <a href="/prayer-times.html">مواقيت الصلاة في مصر</a>
+      <a href="/imsakiya.html">إمساكية رمضان</a>
+    </div>
+  </nav>
 
   <nav id="tabs" aria-label="أقسام الموقع">
     <button data-tab="b" class="on" aria-current="page" aria-label="البث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg><span>البث</span></button>
@@ -517,17 +532,6 @@ footer a{color:inherit}
           <button class="btn ghost" id="qadd">＋ أضف للقائمة</button>
         </div>
         <p class="small">الاستماع بث مباشر فقط، بدون تحميل. النص بالرسم العثماني.</p>
-        <h2 style="margin:16px 0 8px">سور يبحث عنها الناس كل يوم</h2>
-        <div class="tags" style="justify-content:flex-start">
-          <a href="/surah/18.html">سورة الكهف</a>
-          <a href="/surah/36.html">سورة يس</a>
-          <a href="/surah/55.html">سورة الرحمن</a>
-          <a href="/surah/67.html">سورة الملك</a>
-          <a href="/surah/2.html">سورة البقرة</a>
-          <a href="/surah/1.html">سورة الفاتحة</a>
-          <a href="/surah/56.html">سورة الواقعة</a>
-          <a href="/surah/44.html">سورة الدخان</a>
-        </div>
       </div>
     </section>
 

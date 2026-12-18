@@ -7,6 +7,8 @@ const REST_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_U
 const REST_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const KEY = process.env.STATS_KEY || '';
 
+const FB_JS = "(function(){\n  var K = decodeURIComponent(((location.search.match(/[?&](?:k|key)=([^&]+)/) || [])[1]) || \"\");\n  var L = document.getElementById(\"fblist\");\n  var N = document.getElementById(\"fbn\");\n  var S = document.getElementById(\"fbst\");\n  function e(v){\n    return String(v == null ? \"\" : v).replace(/[&<>\"']/g, function(c){\n      return {\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c];\n    });\n  }\n  function f(t){\n    try {\n      return new Intl.DateTimeFormat(\"ar-EG\", {timeZone:\"Africa/Cairo\", dateStyle:\"short\", timeStyle:\"short\", numberingSystem:\"latn\"}).format(new Date(t));\n    } catch (x) { return \"\"; }\n  }\n  function draw(items, removed){\n    N.textContent = items.length + \" منشور · \" + (removed || 0) + \" محذوف\";\n    if (!items.length) { L.innerHTML = '<p class=\"fb-empty\">مفيش آراء منشورة لحد الآن.</p>'; return; }\n    L.innerHTML = items.map(function(it){\n      return '<div class=\"fb\" data-id=\"' + e(it.id) + '\">' +\n        '<div class=\"fb-h\"><b>' + e(it.n || \"زائر\") + '</b>' +\n        '<span class=\"fb-t\">' + e(f(it.t)) + '</span>' +\n        '<button class=\"del\" data-id=\"' + e(it.id) + '\">حذف</button></div>' +\n        '<div class=\"fb-m\">' + e(it.m) + '</div></div>';\n    }).join(\"\");\n  }\n  function load(){\n    fetch(\"/api/fb?k=\" + encodeURIComponent(K) + \"&_=\" + Date.now(), {cache:\"no-store\"})\n      .then(function(r){ return r.json(); })\n      .then(function(j){ draw(j.items || [], j.removed || 0); S.textContent = \"آخر تحديث: \" + new Date().toLocaleTimeString(\"ar-EG\"); })\n      .catch(function(){ S.textContent = \"تعذّر التحديث — جرّب تحديث الصفحة.\"; });\n  }\n  L.addEventListener(\"click\", function(ev){\n    var b = ev.target && ev.target.closest ? ev.target.closest(\"button.del\") : null;\n    if (!b) return;\n    if (b.getAttribute(\"data-armed\") !== \"1\") {\n      b.setAttribute(\"data-armed\", \"1\");\n      b.textContent = \"تأكيد الحذف\";\n      setTimeout(function(){ if (b.isConnected) { b.removeAttribute(\"data-armed\"); b.textContent = \"حذف\"; } }, 4000);\n      return;\n    }\n    b.disabled = true;\n    b.textContent = \"…\";\n    fetch(\"/api/fb?k=\" + encodeURIComponent(K) + \"&del=\" + encodeURIComponent(b.getAttribute(\"data-id\")))\n      .then(function(r){ return r.json(); })\n      .then(function(){ load(); })\n      .catch(function(){ b.disabled = false; b.textContent = \"حذف\"; });\n  });\n  load();\n  setInterval(function(){ if (document.visibilityState !== \"hidden\") load(); }, 20000);\n})();";
+
 const TZ = 'Africa/Cairo';
 const WINDOW = 30;
 const TABLE_DAYS = 14;
@@ -210,21 +212,7 @@ function page(data, fb) {
       num(fbItems.length) + ' منشور · ' + num(fbRemoved) + ' محذوف</span></h2>' +
     '<p class="fb-empty" id="fbst" style="margin:0 0 6px">بيتحدّث تلقائيًا كل ٢٠ ثانية.</p>' +
     '<div id="fblist">' + (fbRows || '<p class="fb-empty">مفيش آراء منشورة لحد الآن.</p>') + '</div>' +
-    '<script>(function(){' +
-      'var K=decodeURIComponent(((location.search.match(/[?&](?:k|key)=([^&]+)/)||[])[1])||"");' +
-      'var L=document.getElementById("fblist"),N=document.getElementById("fbn"),S=document.getElementById("fbst");' +
-      'function e(s){return String(s).replace(/[&<>"\']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\\\"":"&#39;"}[c]||c})}' +
-      'function f(t){try{return new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",dateStyle:"short",timeStyle:"short",numberingSystem:"latn"}).format(new Date(t))}catch(x){return ""}}' +
-      'function r(items,removed){' +
-        'N.textContent=items.length+" منشور · "+(removed||0)+" محذوف";' +
-        'if(!items.length){L.innerHTML=\'<p class="fb-empty">مفيش آراء منشورة لحد الآن.</p>\';return}' +
-        'L.innerHTML=items.map(function(it){return \'<div class="fb" data-id="\'+e(it.id)+\'"><div class="fb-h"><b>\'+e(it.n||"زائر")+\'</b><span class="fb-t">\'+e(f(it.t))+\'</span><button class="del" data-id="\'+e(it.id)+\'">حذف</button></div><div class="fb-m">\'+e(it.m)+\'</div></div>\'}).join("")}' +
-      'function load(){fetch("/api/fb?k="+encodeURIComponent(K)+"&_="+Date.now(),{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){r(j.items||[],j.removed||0);S.textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG")}).catch(function(){S.textContent="تعذّر التحديث — جرّب تحديث الصفحة."})}' +
-      'L.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest?ev.target.closest("button.del"):null;if(!b)return;' +
-        'if(!confirm("تحذف الرأي ده نهائيًا؟"))return;b.disabled=true;b.textContent="…";' +
-        'fetch("/api/fb?k="+encodeURIComponent(K)+"&del="+encodeURIComponent(b.getAttribute("data-id"))).then(function(x){return x.json()}).then(function(){load()}).catch(function(){b.disabled=false;b.textContent="حذف"})});' +
-      'load();setInterval(function(){if(document.visibilityState!=="hidden")load()},20000);' +
-    '})();</script></section>' +
+    '<script>' + FB_JS + '</script></section>' +
     '<footer>الزائر التقريبي بيتحسب ببصمة مشفّرة بتتغير كل يوم وبتتخزّن كعدد تقريبي بس — مفيش IP ولا جهاز ولا كوكيز بتتخزن. الأرقام بتتأثر بمانع الإعلانات ومتصفحات الحماية.</footer>' +
     '</div></body></html>';
 }
