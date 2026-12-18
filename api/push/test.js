@@ -69,6 +69,7 @@ module.exports = async (req, res) => {
   const title = (q.title || 'صدقة').toString().slice(0, 80);
   const bodyText = (q.body || 'تنبيه تجريبي — لو وصلتك الرسالة دي يبقى التنبيهات شغالة عندك.').toString().slice(0, 200);
   const only = q.id ? String(q.id) : null;
+  const url = (q.url || '/#tab-p').toString().slice(0, 120);
 
   try {
     const flat = await cmd(['HGETALL', 'push:subs']);
@@ -78,7 +79,7 @@ module.exports = async (req, res) => {
       if (only && id !== only) continue;
       let rec;
       try { rec = JSON.parse(flat[i + 1]); } catch (e) { continue; }
-      const r = await push(rec, { title: title, body: bodyText, url: '/#tab-p', tag: 'sadaqah-test' });
+      const r = await push(rec, { title: title, body: bodyText, url: url, tag: 'sadaqah-test' });
       out.push({ id: id.slice(0, 10), city: rec.city && rec.city.name, status: r.status, resp: r.body });
       if (r.status === 404 || r.status === 410) { try { await cmd(['HDEL', 'push:subs', id]); out[out.length - 1].removed = true; } catch (e) {} }
     }
