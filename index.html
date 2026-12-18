@@ -11,6 +11,9 @@
 }catch(e){}})();</script>
 <title>صدقة | القرآن والأذكار ومواقيت الصلاة</title>
 <meta name="description" content="صدقة جارية: إذاعة القرآن الكريم، ومقطع من قناة السنة النبوية، وقراءة المصحف والاستماع، الأذكار، ومواقيت الصلاة والصيام — بدون تسجيل دخول.">
+<meta name="keywords" content="إذاعة القرآن الكريم, القرآن الكريم, المصحف, قراءة القرآن, الاستماع للقرآن, القراء, أذكار الصباح والمساء, مواقيت الصلاة, مواقيت الصلاة في مصر, إمساكية رمضان, بث قناة السنة النبوية, تلاوات, صدقة جارية">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sadaqah-eosin.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="صدقة">
 <meta property="og:locale" content="ar_EG">
@@ -327,6 +330,12 @@ footer a{color:inherit}
 #splash .ln{width:46px;height:1px;background:rgba(233,220,182,.45);margin:16px auto 0}
 .hidden{display:none !important}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://sadaqah-eosin.vercel.app/#website","url":"https://sadaqah-eosin.vercel.app/","name":"صدقة","alternateName":["صدقة","صدقة جارية","إذاعة القرآن الكريم","القرآن الكريم والأذكار ومواقيت الصلاة"],"inLanguage":"ar","description":"موقع للاستماع إلى إذاعة القرآن الكريم وتلاوات القرّاء وقراءة المصحف والأذكار ومواقيت الصلاة والصيام، بدون تسجيل دخول وبدون تحميل.","publisher":{"@type":"Organization","name":"صدقة","url":"https://sadaqah-eosin.vercel.app/"}},
+ {"@type":"SoftwareApplication","@id":"https://sadaqah-eosin.vercel.app/#app","name":"صدقة","alternateName":["صدقة","Sadaqah Quran"],"url":"https://sadaqah-eosin.vercel.app/","description":"تطبيق ويب للاستماع إلى إذاعة القرآن الكريم وتلاوات القرّاء، وقراءة المصحف، والأذكار، ومواقيت الصلاة والصيام، وإمساكية رمضان.","inLanguage":"ar","applicationCategory":"LifestyleApplication","applicationSubCategory":"Quran and Prayer","operatingSystem":"Web","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EGP","availability":"https://schema.org/InStock"}}
+]}
+</script>
 </head>
 <body>
 <div id="splash"><div class="in">
@@ -370,7 +379,7 @@ footer a{color:inherit}
   <main>
     <!-- البث -->
     <section id="tab-b" class="hidden tabsec">
-      <h2>البث والتسجيلات</h2>
+      <h2>إذاعة القرآن الكريم والبث المباشر</h2>
       <div class="card">
         <div class="station">
           <button class="icon" data-station="radio" aria-label="تشغيل إذاعة القرآن الكريم">▶</button>
@@ -397,7 +406,7 @@ footer a{color:inherit}
 
     <!-- المصحف -->
     <section id="tab-q" class="hidden tabsec">
-      <h2>المصحف</h2>
+      <h2>قراءة القرآن الكريم — المصحف</h2>
       <div class="card">
         <div class="qcontrols">
           <select id="selSurah" aria-label="اختر سورة"></select>
@@ -421,7 +430,7 @@ footer a{color:inherit}
 
     <!-- القراء -->
     <section id="tab-r" class="tabsec">
-      <h2>القرّاء</h2>
+      <h2>الاستماع للقرآن الكريم بأصوات القرّاء</h2>
       <div class="card">
         <input id="recSearch" type="search" placeholder="ابحث عن قارئ…" aria-label="ابحث عن قارئ" style="width:100%">
         <div class="quick" id="quickRow"></div>
@@ -436,7 +445,7 @@ footer a{color:inherit}
 
     <!-- أذكار -->
     <section id="tab-a" class="hidden tabsec">
-      <h2>الأذكار</h2>
+      <h2>أذكار الصباح والمساء</h2>
       <div class="chips" id="adhkarChips"></div>
       <div class="card" id="adhkarBody"></div>
       <p class="small">اضغط العدّاد بعد كل مرة. عدّادك محفوظ في متصفحك لهذا اليوم فقط. النصوص والمراجع من «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني.</p>
@@ -444,7 +453,7 @@ footer a{color:inherit}
 
     <!-- الصلاة -->
     <section id="tab-p" class="hidden tabsec">
-      <h2>مواقيت الصلاة والصيام</h2>
+      <h2>مواقيت الصلاة والصيام في مصر</h2>
       <div class="card">
         <div class="row" style="margin-top:0">
           <button class="btn ghost" id="geoBtn">استخدم موقعي</button>
@@ -479,7 +488,7 @@ footer a{color:inherit}
 
     <!-- تبرع -->
     <section id="tab-d" class="hidden tabsec">
-      <h2>تبرع</h2>
+      <h2>التبرع لمستشفى أبو الريش للأطفال</h2>
       <div class="card donate">
         <p class="name">مستشفى أبو الريش للأطفال — المستشفى التخصصي الياباني</p>
         <p class="small" style="font-size:14.5px">التبرع يوصل للمستشفى عن طريق صفحة تبرعات كلية الطب جامعة القاهرة، وفيها حسابات مخصصة للمستشفى.</p>
