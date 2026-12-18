@@ -798,6 +798,10 @@ AQ('pv');</script>
       .then(function(j){
         if(!j||!j.data||!j.data.ayahs)throw new Error('bad');
         var head=kind==='juz'?'<p class="surahhead">الجزء '+arNum(n)+'</p>':'';
+        if(kind==='surah'){
+          var meta={number:j.data.number,name:j.data.name};
+          j.data.ayahs.forEach(function(a){a.surah=meta});
+        }
         qtext.innerHTML=head+renderVerses(j.data.ayahs);qtext.scrollTop=0;
       }).catch(function(){qtext.innerHTML='<p class="muted">تعذّر تحميل النص، تحقّق من الاتصال وحاول مرة أخرى.</p>'});
   }
