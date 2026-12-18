@@ -80,7 +80,7 @@
     });
   }
   function build() {
-    var host = document.getElementById('tab-p');
+    var host = document.getElementById('tab-p') || document.querySelector('.wrap') || document.body;
     if (!host) return;
     // لو الكارت موجود في الصفحة (إعادة تحميل/رجوع من الكاش) بنستخدمه هو، ومبنعملش واحد تاني
     var all = document.querySelectorAll('#pushCard');
