@@ -108,7 +108,7 @@ function dayLabel(d) {
   return Number(dd) + ' ' + MONTHS[Number(m) - 1];
 }
 
-function page(data) {
+function page(data, fb) {
   const t = data.totals || {};
   const today = data.daily[0] || {};
   const uv30 = data.daily.reduce((s, r) => s + r.uv, 0);
@@ -140,6 +140,18 @@ function page(data) {
     '<td>' + num(r.play) + '</td><td class="m-hide">' + num(r.radio) + '</td><td class="m-hide">' + num(r.madinah) + '</td><td>' + num(r.donate) + '</td></tr>'
   ).join('');
 
+  const fbItems = (fb && fb.items) || [];
+  const fbRemoved = (fb && fb.removed) || 0;
+  const fbRows = fbItems.map((it) => {
+    const when = new Intl.DateTimeFormat('ar-EG', {
+      timeZone: TZ, dateStyle: 'short', timeStyle: 'short', numberingSystem: 'latn',
+    }).format(new Date(Number(it.t) || Date.now()));
+    return '<div class="fb" data-id="' + esc(it.id || '') + '">' +
+      '<div class="fb-h"><b>' + esc(it.n || 'زائر') + '</b><span class="fb-t">' + esc(when) + '</span>' +
+      '<button class="del" data-id="' + esc(it.id || '') + '">حذف</button></div>' +
+      '<div class="fb-m">' + esc(it.m || '') + '</div></div>';
+  }).join('');
+
   const stamp = new Intl.DateTimeFormat('ar-EG', {
     timeZone: TZ, dateStyle: 'medium', timeStyle: 'short', numberingSystem: 'latn',
   }).format(new Date());
@@ -166,6 +178,14 @@ function page(data) {
     '.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}' +
     '.bar-l{width:60px;color:var(--mut)}.bar-t{flex:1;height:9px;background:var(--line);border-radius:6px;overflow:hidden}' +
     '.bar-t i{display:block;height:100%;background:var(--green);border-radius:6px}.bar-v{width:56px;text-align:left;font-variant-numeric:tabular-nums}' +
+    '.fb{border-top:1px solid var(--line);padding:9px 0}.fb:first-of-type{border-top:0}' +
+    '.fb-h{display:flex;align-items:center;gap:8px;font-size:13px}.fb-h b{color:var(--green)}' +
+    '.fb-t{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums}' +
+    '.fb-h .del{margin-inline-start:auto;font:inherit;font-size:12px;padding:3px 10px;border-radius:9px;border:1px solid var(--line);background:transparent;color:#b3261e;cursor:pointer}' +
+    '.fb-h .del:hover{background:#b3261e;color:#fff;border-color:#b3261e}.fb-h .del[disabled]{opacity:.5;cursor:default}' +
+    '.fb-m{font-size:14px;margin-top:3px;white-space:pre-wrap;word-break:break-word}' +
+    '.pill{font-size:11.5px;font-weight:400;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-inline-start:6px}' +
+    '.fb-empty{color:var(--mut);font-size:13px}' +
     'footer{color:var(--mut);font-size:12px;margin-top:18px}' +
     '</style></head><body><div class="wrap">' +
     '<header><h1>إحصائيات صدقة</h1><p>أرقام مجمّعة فقط: بدون كوكيز، وبدون تخزين أي بيانات شخصية، وبدون تتبع فرد.</p>' +
@@ -186,6 +206,25 @@ function page(data) {
     '<div class="card"><h2>أكتر القرّاء</h2><ol>' + topR + '</ol></div>' +
     '</section>' +
     '<section class="card"><h2>الأقسام اللي بتتفتح</h2>' + bars + '</section>' +
+    '<section class="card" id="fbcard"><h2>آراء الزوار<span class="pill" id="fbn">' +
+      num(fbItems.length) + ' منشور · ' + num(fbRemoved) + ' محذوف</span></h2>' +
+    '<p class="fb-empty" id="fbst" style="margin:0 0 6px">بيتحدّث تلقائيًا كل ٢٠ ثانية.</p>' +
+    '<div id="fblist">' + (fbRows || '<p class="fb-empty">مفيش آراء منشورة لحد الآن.</p>') + '</div>' +
+    '<script>(function(){' +
+      'var K=decodeURIComponent(((location.search.match(/[?&](?:k|key)=([^&]+)/)||[])[1])||"");' +
+      'var L=document.getElementById("fblist"),N=document.getElementById("fbn"),S=document.getElementById("fbst");' +
+      'function e(s){return String(s).replace(/[&<>"\']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;","\\\"":"&#39;"}[c]||c})}' +
+      'function f(t){try{return new Intl.DateTimeFormat("ar-EG",{timeZone:"Africa/Cairo",dateStyle:"short",timeStyle:"short",numberingSystem:"latn"}).format(new Date(t))}catch(x){return ""}}' +
+      'function r(items,removed){' +
+        'N.textContent=items.length+" منشور · "+(removed||0)+" محذوف";' +
+        'if(!items.length){L.innerHTML=\'<p class="fb-empty">مفيش آراء منشورة لحد الآن.</p>\';return}' +
+        'L.innerHTML=items.map(function(it){return \'<div class="fb" data-id="\'+e(it.id)+\'"><div class="fb-h"><b>\'+e(it.n||"زائر")+\'</b><span class="fb-t">\'+e(f(it.t))+\'</span><button class="del" data-id="\'+e(it.id)+\'">حذف</button></div><div class="fb-m">\'+e(it.m)+\'</div></div>\'}).join("")}' +
+      'function load(){fetch("/api/fb?k="+encodeURIComponent(K)+"&_="+Date.now(),{cache:"no-store"}).then(function(x){return x.json()}).then(function(j){r(j.items||[],j.removed||0);S.textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG")}).catch(function(){S.textContent="تعذّر التحديث — جرّب تحديث الصفحة."})}' +
+      'L.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest?ev.target.closest("button.del"):null;if(!b)return;' +
+        'if(!confirm("تحذف الرأي ده نهائيًا؟"))return;b.disabled=true;b.textContent="…";' +
+        'fetch("/api/fb?k="+encodeURIComponent(K)+"&del="+encodeURIComponent(b.getAttribute("data-id"))).then(function(x){return x.json()}).then(function(){load()}).catch(function(){b.disabled=false;b.textContent="حذف"})});' +
+      'load();setInterval(function(){if(document.visibilityState!=="hidden")load()},20000);' +
+    '})();</script></section>' +
     '<footer>الزائر التقريبي بيتحسب ببصمة مشفّرة بتتغير كل يوم وبتتخزّن كعدد تقريبي بس — مفيش IP ولا جهاز ولا كوكيز بتتخزن. الأرقام بتتأثر بمانع الإعلانات ومتصفحات الحماية.</footer>' +
     '</div></body></html>';
 }
@@ -205,9 +244,17 @@ module.exports = async (req, res) => {
   } catch (e) {
     return res.status(500).send('stats unavailable');
   }
+  const fb = { items: [], removed: 0 };
+  try {
+    const r = await pipeline([['LRANGE', 'fb:a', 0, 39], ['GET', 'fb:del']]);
+    fb.removed = Number((r[1] && r[1].result) || 0) || 0;
+    for (const raw of ((r[0] && r[0].result) || [])) {
+      try { const it = JSON.parse(raw); if (it && it.m) fb.items.push(it); } catch (e) {}
+    }
+  } catch (e) {}
   if (req.query && (req.query.json === '1' || req.query.format === 'json')) {
     return res.status(200).json({ totals: data.totals, tabs: data.tabs, days: data.daily, surahs: data.surahs, reciters: data.reciters });
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  return res.status(200).send(page(data));
+  return res.status(200).send(page(data, fb));
 };

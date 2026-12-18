@@ -64,6 +64,7 @@ module.exports = async (req, res) => {
           removed++;
         }
       }
+      if (removed) { try { await pipeline([['INCR', 'fb:del']]); } catch (e) {} }
       return res.status(200).json({ deleted: removed });
     } catch (e) {
       return res.status(500).json({ error: 'failed' });
@@ -82,7 +83,14 @@ module.exports = async (req, res) => {
         if (!it || !it.m) continue;
         items.push(mod ? { id: it.id, n: it.n || '', m: it.m, t: it.t } : { n: it.n || '', m: it.m });
       }
-      return res.status(200).json({ items });
+      let removed = 0;
+      if (mod) {
+        try {
+          const rr = await pipeline([['GET', 'fb:del']]);
+          removed = Number((rr[0] && rr[0].result) || 0) || 0;
+        } catch (e) {}
+      }
+      return res.status(200).json(mod ? { items, removed } : { items });
     } catch (e) {
       return res.status(200).json({ items: [] });
     }
