@@ -12,7 +12,11 @@ self.addEventListener('push', function(e){
     lang: 'ar',
     dir: 'rtl',
     tag: d.tag || 'sadaqah',
-    renotify: false,
+    renotify: true,
+    requireInteraction: false,
+    vibrate: [300, 120, 300, 120, 300],
+    silent: false,
+    timestamp: Date.now(),
     icon: '/og.png',
     badge: '/og.png',
     data: { url: d.url || '/#tab-p' }

@@ -49,6 +49,8 @@ module.exports = async (req, res) => {
           prayer: b.prefs && b.prefs.prayer === 0 ? 0 : 1,
           adhkar: b.prefs && b.prefs.adhkar === 0 ? 0 : 1,
           fast: b.prefs && b.prefs.fast === 0 ? 0 : 1,
+          iqama: b.prefs && b.prefs.iqama ? 1 : 0,
+          iqamaMin: Math.max(0, Math.min(60, Number(b.prefs && b.prefs.iqamaMin) || 20)),
         },
         t: Date.now(),
       };

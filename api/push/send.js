@@ -81,6 +81,11 @@ const ADHKAR_PM = [
   'سبحان الله وبحمده. (رواه مسلم)',
 ];
 function pick(list, seed) { return list[seed % list.length]; }
+function addMin(hhmm, m) {
+  var h = +String(hhmm).slice(0, 2), mi = +String(hhmm).slice(3, 5) + m;
+  h = (h + Math.floor(mi / 60)) % 24; mi = mi % 60;
+  return ('0' + h).slice(-2) + ':' + ('0' + mi).slice(-2);
+}
 
 const PRAYER_AR = { Fajr: 'الفجر', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء' };
 
@@ -89,17 +94,22 @@ function buildEvents(sub, tt, daySeed) {
   const city = sub.city.name || 'مدينتك';
   const p = sub.prefs || { prayer: 1, adhkar: 1, fast: 1 };
 
+  var iqMin = Math.max(0, Math.min(60, Number(p.iqamaMin) || 20));
   if (p.fast && tt.Imsak) {
     ev.push({ id: 'imsak', at: tt.Imsak, title: 'الإمساك ' + tt.Imsak + ' — ' + city, body: 'آخر وقت للسحور قبل أذان الفجر. تقبّل الله صيامك.', url: '/#tab-m' });
   }
   ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].forEach(function (k) {
     if (!p.prayer && !(p.adhkar && (k === 'Fajr' || k === 'Asr'))) return;
-    let body = 'حان وقت صلاة ' + PRAYER_AR[k] + ' في ' + city + '.';
-    let title = PRAYER_AR[k] + ' ' + tt[k] + ' — ' + city;
-    if (k === 'Fajr' && p.adhkar) { body = 'أذكار الصباح: ' + pick(ADHKAR_AM, daySeed); title = 'الفجر ' + tt[k] + ' — أذكار الصباح'; }
-    if (k === 'Asr' && p.adhkar) { body = 'أذكار المساء: ' + pick(ADHKAR_PM, daySeed); title = 'العصر ' + tt[k] + ' — أذكار المساء'; }
+    let body = 'حان وقت صلاة ' + PRAYER_AR[k] + ' في ' + city + '. اضغط لتشغيل الأذان.';
+    let title = 'الأذان — ' + PRAYER_AR[k] + ' ' + tt[k] + ' — ' + city;
+    let url = '/?adhan=' + k;
+    if (k === 'Fajr' && p.adhkar) { const dh = pick(ADHKAR_AM, daySeed); body = 'أذكار الصباح: ' + dh; title = 'الفجر ' + tt[k] + ' — أذكار الصباح'; url = '/adhkar.html?say=' + encodeURIComponent(dh); }
+    if (k === 'Asr' && p.adhkar) { const dh2 = pick(ADHKAR_PM, daySeed); body = 'أذكار المساء: ' + dh2; title = 'العصر ' + tt[k] + ' — أذكار المساء'; url = '/adhkar.html?say=' + encodeURIComponent(dh2); }
     if (k === 'Maghrib' && tt.ramadan && p.fast) { body = 'الإفطار ' + tt.Maghrib + ' — تقبّل الله صيامك.'; }
-    ev.push({ id: k.toLowerCase(), at: tt[k], title: title, body: body, url: k === 'Fajr' || k === 'Asr' ? '/adhkar.html' : '/prayer-times.html' });
+    ev.push({ id: k.toLowerCase(), at: tt[k], title: title, body: body, url: url });
+    if (p.iqama) {
+      ev.push({ id: k.toLowerCase() + '-iqama', at: addMin(tt[k], iqMin), title: 'الإقامة — ' + PRAYER_AR[k] + ' — ' + city, body: 'قد قامت الصلاة. اضغط لسماعها.', url: '/?iqama=' + k });
+    }
   });
   return ev;
 }
@@ -159,7 +169,7 @@ async function push(sub, msg) {
       'Content-Encoding': 'aes128gcm',
       'Content-Type': 'application/octet-stream',
       TTL: '86400',
-      Urgency: 'normal',
+      Urgency: 'high',
     },
     body: body,
   });

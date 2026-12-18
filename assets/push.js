@@ -102,6 +102,13 @@
         '<label><input type="checkbox" id="pfPrayer" checked> مواقيت الصلاة</label> · ' +
         '<label><input type="checkbox" id="pfAdhkar" checked> الأذكار</label> · ' +
         '<label><input type="checkbox" id="pfFast" checked> الصيام</label>' +
+        '<div style="margin-top:6px">' +
+        '<label><input type="checkbox" id="pfIqama"> تذكير الإقامة بعد الأذان بـ</label> ' +
+        '<select id="pfIqamaMin" aria-label="دقايق الإقامة">' +
+        '<option value="5">٥ دقايق</option><option value="10">١٠ دقايق</option>' +
+        '<option value="15">١٥ دقيقة</option><option value="20" selected>٢٠ دقيقة</option>' +
+        '<option value="25">٢٥ دقيقة</option><option value="30">٣٠ دقيقة</option></select>' +
+        '</div>' +
         '</div>' +
         '<p class="small" id="pushNote" style="margin-top:8px"></p>';
       host.insertBefore(card, host.firstChild);
@@ -116,7 +123,7 @@
 
     btn.addEventListener('click', function () { enable(); });
     off.addEventListener('click', function () { disable(); });
-    ['pfPrayer', 'pfAdhkar', 'pfFast'].forEach(function (id) {
+    ['pfPrayer', 'pfAdhkar', 'pfFast', 'pfIqama', 'pfIqamaMin'].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('change', function () { if (btn.style.display === 'none') save(); });
     });
@@ -140,10 +147,18 @@
     return {
       prayer: document.getElementById('pfPrayer').checked ? 1 : 0,
       adhkar: document.getElementById('pfAdhkar').checked ? 1 : 0,
-      fast: document.getElementById('pfFast').checked ? 1 : 0
+      fast: document.getElementById('pfFast').checked ? 1 : 0,
+      iqama: document.getElementById('pfIqama') && document.getElementById('pfIqama').checked ? 1 : 0,
+      iqamaMin: +(document.getElementById('pfIqamaMin') ? document.getElementById('pfIqamaMin').value : 20) || 20
     };
   }
 
+  function paint(on) {
+    if (btn) btn.style.display = on ? 'none' : '';
+    if (off) off.style.display = on ? '' : 'none';
+    if (prefsBox) prefsBox.style.display = on ? '' : 'none';
+    heroLabel(on);
+  }
   function state() {
     if (!supported()) return;
     if (isIOS() && !isStandalone()) {
@@ -152,15 +167,9 @@
       return;
     }
     sw().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
-      if (sub) {
-        btn.style.display = 'none'; off.style.display = ''; prefsBox.style.display = '';
-        note.textContent = 'التنبيهات شغالة على الجهاز ده.';
-        heroLabel(true);
-      } else {
-        btn.style.display = ''; off.style.display = 'none'; prefsBox.style.display = 'none';
-        if (!note.textContent) note.textContent = 'مش بنبعت أكتر من كام تنبيه في اليوم، ومفيش إعلانات.';
-        heroLabel(false);
-      }
+      paint(!!sub);
+      if (sub) { if (note) note.textContent = 'التنبيهات شغالة على الجهاز ده.'; }
+      else if (note && !note.textContent) note.textContent = 'مش بنبعت أكتر من كام تنبيه في اليوم، ومفيش إعلانات.';
     }).catch(function () {});
   }
 
@@ -211,11 +220,8 @@
       }).then(function (j) {
         if (btn) btn.disabled = false;
         if (j && j.ok) {
-          if (btn) btn.style.display = 'none';
-          if (off) off.style.display = '';
-          if (prefsBox) prefsBox.style.display = '';
+          paint(true);
           say('تم. هنبعتلك أذكار ومواقيت الصلاة في ' + CITYOK.name + '.');
-          heroLabel(true);
         } else {
           say('حصلت مشكلة في التسجيل. جرّب تاني بعد شوية.');
         }
@@ -228,6 +234,8 @@
 
   function disable() {
     if (off) off.disabled = true;
+    paint(false);
+    if (note) note.textContent = 'بنجرّب نوقف التنبيهات…';
     sw().then(function (r) { return r.pushManager.getSubscription(); }).then(function (sub) {
       if (!sub) return null;
       var ep = sub.endpoint;
@@ -238,14 +246,63 @@
         });
       });
     }).then(function () {
-      if (off) { off.disabled = false; off.style.display = 'none'; }
-      if (btn) btn.style.display = '';
-      if (prefsBox) prefsBox.style.display = 'none';
-      note.textContent = 'وقفت التنبيهات. تقدر ترجع تفعّلها في أي وقت.';
-      heroLabel(false);
-    }).catch(function () { if (off) off.disabled = false; });
+      if (off) off.disabled = false;
+      paint(false);
+      if (note) note.textContent = 'وقفت التنبيهات. تقدر ترجع تفعّلها في أي وقت.';
+    }).catch(function () {
+      if (off) off.disabled = false;
+      paint(true);
+      if (note) note.textContent = 'مقدرناش نوقفها. جرّب تاني.';
+    });
+  }
+
+
+  /* ===== الأذان والإقامة والذكر المنطوق ===== */
+  var ADHAN = 'https://www.islamcan.com/audio/adhan/azan1.mp3';
+  function speak(text) {
+    try {
+      if (!('speechSynthesis' in window)) return false;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA'; u.rate = 0.95; u.pitch = 1;
+      var vs = speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++) { if (/^ar/i.test(vs[i].lang)) { u.voice = vs[i]; break; } }
+      speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+  function voiceBar(text, label, run) {
+    var b = document.createElement('div');
+    b.style.cssText = 'position:fixed;inset-inline:0;bottom:0;background:#0f6b4f;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9999;font:inherit;font-size:15px';
+    b.innerHTML = '<span style="flex:1">' + text + '</span>' +
+      '<button type="button" style="background:#fff;color:#0f6b4f;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700">' + label + '</button>' +
+      '<button type="button" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:10px;padding:10px 12px;font:inherit">إغلاق</button>';
+    document.body.appendChild(b);
+    var bs = b.querySelectorAll('button');
+    bs[0].addEventListener('click', function () { run(); });
+    bs[1].addEventListener('click', function () { b.remove(); });
+    return b;
+  }
+  function playAdhan() {
+    var a = document.createElement('audio');
+    a.src = ADHAN; a.preload = 'auto'; a.style.display = 'none';
+    document.body.appendChild(a);
+    var bar = voiceBar('الأذان — اضغط لو مش شغال', '▶ شغّل الأذان', function () { a.play(); });
+    a.addEventListener('ended', function () { if (bar && bar.parentNode) bar.parentNode.removeChild(bar); });
+    a.play().catch(function () {});
+  }
+  function bootQuery() {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var adhan = q.get('adhan');
+    var iqama = q.get('iqama');
+    if (adhan) playAdhan();
+    if (iqama) {
+      var ok = speak('قد قامت الصلاة');
+      if (!ok) voiceBar('قد قامت الصلاة', '🔊 اسمعها', function () { speak('قد قامت الصلاة'); });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', maybeReveal);
   else maybeReveal();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootQuery); else bootQuery();
 })();

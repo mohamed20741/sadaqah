@@ -87,5 +87,28 @@
 <p><a href="/radio.html">إذاعة القرآن الكريم</a> · <a href="/imsakiya.html">إمساكية رمضان ١٤٤٨</a> · <a href="/prayer-times.html">مواقيت الصلاة</a> · <a href="/adhkar.html">أذكار الصباح والمساء</a> · <a href="/credits.html">المصادر والحقوق</a></p>
 </footer>
 <script src="/assets/push.js" defer></script>
+<script>
+(function(){
+  var q; try { q = new URLSearchParams(location.search); } catch(e) { return; }
+  var say = q.get('say'); if (!say) return;
+  function speak(){
+    try{
+      if(!('speechSynthesis' in window)) return false;
+      var u=new SpeechSynthesisUtterance(say); u.lang='ar-SA'; u.rate=0.95;
+      var vs=speechSynthesis.getVoices()||[];
+      for(var i=0;i<vs.length;i++){ if(/^ar/i.test(vs[i].lang)){ u.voice=vs[i]; break; } }
+      speechSynthesis.speak(u); return true;
+    }catch(e){ return false; }
+  }
+  var bar=document.createElement('div'); bar.id='sayBar';
+  bar.style.cssText='position:fixed;inset-inline:0;bottom:0;background:#0f6b4f;color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:9999;font:inherit;font-size:15px';
+  bar.innerHTML='<span style="flex:1">'+say+'</span><button type="button" id="sayBtn" style="background:#fff;color:#0f6b4f;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700">🔊 اسمع</button>';
+  document.body.appendChild(bar);
+  document.getElementById('sayBtn').addEventListener('click', speak);
+  setTimeout(speak, 400);
+  var ps=document.querySelectorAll('.dhikr p');
+  for(var i=0;i<ps.length;i++){ if(ps[i].textContent.indexOf(say.slice(0,18))>=0){ ps[i].scrollIntoView({block:'center'}); ps[i].style.background='rgba(15,107,79,.10)'; break; } }
+})();
+</script>
 </body>
 </html>
