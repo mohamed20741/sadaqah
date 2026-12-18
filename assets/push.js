@@ -259,9 +259,14 @@
 
   /* ===== الأذان والإقامة والذكر المنطوق ===== */
   var ADHAN = 'https://www.islamcan.com/audio/adhan/azan1.mp3';
+  function hasArabic() {
+    try { var vs = speechSynthesis.getVoices() || []; for (var i = 0; i < vs.length; i++) { if (/^ar/i.test(vs[i].lang)) return true; } } catch (e) {}
+    return false;
+  }
   function speak(text) {
     try {
       if (!('speechSynthesis' in window)) return false;
+      if (!hasArabic()) return false;
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ar-SA'; u.rate = 0.95; u.pitch = 1;
       var vs = speechSynthesis.getVoices() || [];
@@ -298,7 +303,7 @@
     if (adhan) playAdhan();
     if (iqama) {
       var ok = speak('قد قامت الصلاة');
-      if (!ok) voiceBar('قد قامت الصلاة', '🔊 اسمعها', function () { speak('قد قامت الصلاة'); });
+      if (!ok) voiceBar('قد قامت الصلاة — جهازك مفيهوش صوت عربي مركّب', '🔊 جرّب تاني', function () { speak('قد قامت الصلاة'); });
     }
   }
 
