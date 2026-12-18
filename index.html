@@ -542,8 +542,7 @@ footer a{color:inherit}
             <option value="ar.yasseraldossari">ياسر الدوسري</option>
             <option value="ar.alafasy">مشاري العفاسي</option>
             <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتل)</option>
-            <option value="ar.husary">محمود خليل الحصري (مرتل)</option>
-            <option value="ar.minshawi">محمد صديق المنشاوي (مرتل)</option>
+            <option value="ar.muhammadsiddiqalminshawimujawwad">محمد صديق المنشاوي (مرتل)</option>
           </select>
           <button class="btn primary" id="listen">استمع للسورة</button>
           <button class="btn ghost" id="qadd">＋ أضف للقائمة</button>
@@ -1456,7 +1455,7 @@ AQ('pv');</script>
   $('listen').addEventListener('click',function(){playSurah(+selSurah.value||1)});
   $('qadd').addEventListener('click',function(){
     var n=+selSurah.value||1, v=selReciter.value;
-    var RMAP={'ar.yasseraldossari':97,'ar.alafasy':7,'ar.abdulbasitmurattal':2,'ar.husary':6,'ar.minshawi':9};
+    var RMAP={'ar.yasseraldossari':97,'ar.alafasy':7,'ar.abdulbasitmurattal':2,'ar.muhammadsiddiqalminshawimujawwad':9};
     var r={i:(RMAP[v]||97),n:selReciter.options[selReciter.selectedIndex].text,u:null};
     qToggle(r,n);
     if(curRec)selectReciter(curRec,null);
