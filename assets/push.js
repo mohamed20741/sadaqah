@@ -69,7 +69,7 @@
     if (box) box.style.display = '';
     var tabBtn = document.querySelector('[data-tab="p"]');
     if (tabBtn) tabBtn.click();
-    if (box) setTimeout(function () { try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 120);
+    if (box) setTimeout(function () { try { box.scrollIntoView({ block: 'center' }); } catch (e) {} }, 420);
   }
   if (hero) {
     if (!supported()) { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); }
@@ -103,7 +103,7 @@
         '<label><input type="checkbox" id="pfFast" checked> الصيام</label>' +
         '</div>' +
         '<p class="small" id="pushNote" style="margin-top:8px"></p>';
-      host.appendChild(card);
+      host.insertBefore(card, host.firstChild);
     }
     box = card;
     btn = document.getElementById('pushOn');
