@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
       if (!m) continue;
       cmds.push(['HINCRBY', dh, 'play', 1], ['HINCRBY', 'tot', 'play', 1]);
       cmds.push(['ZINCRBY', 'z:surah', 1, m[2]], ['ZINCRBY', 'z:reciter', 1, m[1]]);
-    } else if (name === 'radio' || name === 'madinah' || name === 'donate') {
+    } else if (name === 'radio' || name === 'madinah' || name === 'donate' || name === 'donate_click') {
       cmds.push(['HINCRBY', dh, name, 1], ['HINCRBY', 'tot', name, 1]);
     } else if (name === 'tab') {
       if (!RE_TAB.test(payload)) continue;

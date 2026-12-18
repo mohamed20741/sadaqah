@@ -276,6 +276,10 @@ input[type=search]{flex:1}
 /* donate */
 .donate{border-color:var(--gold)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.cta{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;margin-top:14px;padding:16px 18px;text-align:start;line-height:1.4}
+.cta .cta-t{font-size:18px;font-weight:800}
+.cta .cta-s{font-size:13px;font-weight:500;opacity:.92}
+.donate .btn.ghost{margin-top:10px}
 
 /* player bar */
 .bar{position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:55;margin:0;
@@ -634,10 +638,11 @@ footer a{color:inherit}
       <div class="card donate">
         <p class="name">مستشفى أبو الريش للأطفال — المستشفى التخصصي الياباني</p>
         <p class="small" style="font-size:14.5px">التبرع يوصل للمستشفى عن طريق صفحة تبرعات كلية الطب جامعة القاهرة، وفيها حسابات مخصصة للمستشفى.</p>
-        <div class="btns">
-          <a class="btn primary" href="https://medicine.cu.edu.eg/donation/" target="_blank" rel="noopener">تبرع للمستشفى</a>
-          <a class="btn ghost" href="https://cusph.com/" target="_blank" rel="noopener">موقع المستشفى</a>
-        </div>
+        <a class="btn primary cta" id="donateBtn" href="https://medicine.cu.edu.eg/donation/" target="_blank" rel="noopener">
+          <span class="cta-t">تبرع الآن لمستشفى أبو الريش</span>
+          <span class="cta-s">يفتح صفحة تبرعات كلية الطب جامعة القاهرة — فيها الحسابات المخصصة للمستشفى</span>
+        </a>
+        <a class="btn ghost" href="https://cusph.com/" target="_blank" rel="noopener">موقع المستشفى</a>
         <p class="small">حسابات التبرع المنشورة على صفحة كلية الطب جامعة القاهرة، الجهة التابعة لها مستشفى الأطفال التخصصي الياباني (أبو الريش).</p>
       </div>
     </section>
@@ -682,7 +687,7 @@ window.AQ=(function(){
 })();
 document.addEventListener('click',function(e){
   var a=e.target&&e.target.closest?e.target.closest('a[href*="medicine.cu.edu.eg/donation"]'):null;
-  if(a)AQ('donate');
+  if(a)AQ('donate_click');
 },true);
 AQ('pv');</script>
 
@@ -705,7 +710,7 @@ AQ('pv');</script>
   function nativeHls(){return audio.canPlayType('application/vnd.apple.mpegurl')!=='' && !(window.MediaSource||window.ManagedMediaSource)}
   var TEXT_API='https://api.alquran.cloud/v1/';
   var AUDIO='https://cdn.islamic.network/quran/audio-surah/128/';
-  var MADINAH='https://www.youtube.com/embed/27cln-IxOGo?autoplay=1&rel=0';
+  var MADINAH='https://www.youtube.com/embed/27cln-IxOGo?autoplay=1&rel=0&playsinline=1';
   var PT='https://api.aladhan.com/v1/timings/';
 
   var $=function(id){return document.getElementById(id)};
@@ -752,7 +757,7 @@ AQ('pv');</script>
 
   /* tabs */
   var tabs=$('tabs').querySelectorAll('button');
-  function showTab(id){
+  function showTab(id,goSection){
     ['b','q','r','a','p','m','d'].forEach(function(k){$('tab-'+k).classList.toggle('hidden',k!==id)});
     tabs.forEach(function(b){
       var on=b.getAttribute('data-tab')===id;
@@ -764,9 +769,17 @@ AQ('pv');</script>
     if(id==='r'){renderReciters()}
     if(id==='m'){loadImsakiya()}
     if(location.hash!=='#tab-'+id){try{history.replaceState(null,'','#tab-'+id)}catch(e){}}
-    window.scrollTo({top:0,behavior:'smooth'});
+    var _sec=$('tab-'+id);
+    if(goSection&&_sec){
+      try{
+        var _y=_sec.getBoundingClientRect().top+window.pageYOffset-8;
+        window.scrollTo({top:Math.max(0,_y),behavior:'smooth'});
+      }catch(e){window.scrollTo({top:0,behavior:'smooth'})}
+    } else {
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
   }
-  tabs.forEach(function(b){b.addEventListener('click',function(){var _tb=b.getAttribute('data-tab');showTab(_tb);AQ('tab',_tb)})});
+  tabs.forEach(function(b){b.addEventListener('click',function(){var _tb=b.getAttribute('data-tab');showTab(_tb,true);AQ('tab',_tb)})});
 
   /* player */
   function playRadio(){
@@ -810,6 +823,9 @@ AQ('pv');</script>
       f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen=true;f.loading='lazy';
       mframe.appendChild(f);mframe.classList.remove('hidden');mloaded=true;
+      var tip=document.createElement('p');tip.className='small';tip.id='mtip';
+      tip.textContent='لو المقطع ما اشتغلش لوحده، اضغط ▶ جوّه المشغل.';
+      mframe.appendChild(tip);
     } else {mframe.classList.toggle('hidden')}
   }
 

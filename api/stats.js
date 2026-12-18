@@ -89,7 +89,7 @@ async function load() {
     const uv = Number(pick(WINDOW + i)) || 0;
     return {
       day: d, pv: row.pv || 0, uv: uv, play: row.play || 0, radio: row.radio || 0,
-      madinah: row.madinah || 0, donate: row.donate || 0,
+      madinah: row.madinah || 0, donate: row.donate || 0, donate_click: row.donate_click || 0,
       tab_b: row.tab_b || 0, tab_q: row.tab_q || 0, tab_r: row.tab_r || 0, tab_a: row.tab_a || 0,
       tab_p: row.tab_p || 0, tab_m: row.tab_m || 0, tab_d: row.tab_d || 0,
     };
@@ -199,9 +199,10 @@ function page(data, fb) {
     kpi('تشغيل سورة', t.play, 'من البداية') +
     kpi('إذاعة القرآن', t.radio, '') +
     kpi('بث المدينة', t.madinah, '') +
-    kpi('ضغطات التبرع', t.donate, '') +
+    kpi('فتح قسم التبرع', t.donate, '') +
+    kpi('ضغطات زر التبرع', t.donate_click || 0, '') +
     '</section>' +
-    '<section class="card"><h2>آخر ١٤ يوم</h2><div class="tw"><table><thead><tr><th>اليوم</th><th>فتح</th><th>زوار</th><th>تشغيل</th><th class="m-hide">إذاعة</th><th class="m-hide">مدينة</th><th>تبرع</th></tr></thead>' +
+    '<section class="card"><h2>آخر ١٤ يوم</h2><div class="tw"><table><thead><tr><th>اليوم</th><th>فتح</th><th>زوار</th><th>تشغيل</th><th class="m-hide">إذاعة</th><th class="m-hide">مدينة</th><th>فتح تبرع</th><th>ضغط زر</th></tr></thead>' +
     '<tbody>' + tableRows + '</tbody></table></div></section>' +
     '<section class="two">' +
     '<div class="card"><h2>أكتر السور تشغيلًا</h2><ol>' + topS + '</ol></div>' +
