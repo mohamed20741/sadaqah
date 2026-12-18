@@ -18,13 +18,29 @@
     for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
     return u;
   }
-  function city() {
-    var c = null;
-    try { c = JSON.parse(ls(CITY) || 'null'); } catch (e) {}
-    if (!c || typeof c.la !== 'number') c = { name: 'القاهرة', la: 30.0444, lo: 31.2357 };
+  function tzName() {
     var tz = 'Africa/Cairo';
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
-    return { name: c.name || 'القاهرة', lat: c.la, lon: c.lo, tz: tz };
+    return tz;
+  }
+  function savedCity() {
+    var c = null;
+    try { c = JSON.parse(ls(CITY) || 'null'); } catch (e) {}
+    if (!c || typeof c.la !== 'number' || typeof c.lo !== 'number') return null;
+    return { name: c.name || 'مدينتي', lat: c.la, lon: c.lo, tz: tzName() };
+  }
+  /* مفيش مدينة محفوظة = منبعتش تنبيهات بمواقيت غلط. بنسأل الموقع مرة واحدة، وإلا بنطلب منه يختار مدينته. */
+  function resolveCity() {
+    return new Promise(function (res) {
+      var c = savedCity();
+      if (c) return res(c);
+      if (!navigator.geolocation) return res(null);
+      navigator.geolocation.getCurrentPosition(function (p) {
+        var cc = { name: 'موقعي', la: p.coords.latitude, lo: p.coords.longitude };
+        lss(CITY, JSON.stringify(cc));
+        res({ name: 'موقعي', lat: cc.la, lon: cc.lo, tz: tzName() });
+      }, function () { res(null); }, { timeout: 8000, maximumAge: 600000 });
+    });
   }
 
   // عدّ الزيارات + تسجيل أول تشغيل
@@ -115,7 +131,7 @@
       if (!sub) return;
       return fetch('/api/push/sub', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'sub', sub: sub.toJSON(), city: city(), prefs: prefs() })
+        body: JSON.stringify({ action: 'sub', sub: sub.toJSON(), city: CITYOK, prefs: prefs() })
       });
     });
   }
@@ -126,6 +142,19 @@
       return;
     }
     btn.disabled = true;
+    resolveCity().then(function (c) {
+      if (!c) {
+        btn.disabled = false;
+        note.textContent = 'اختار مدينتك من قائمة مواقيت الصلاة الأول، عشان التنبيهات تيجي في وقتها الصح مش في وقت مدينة تانية.';
+        return;
+      }
+      CITYOK = c;
+      return go();
+    });
+  }
+
+  var CITYOK = null;
+  function go() {
     Notification.requestPermission().then(function (perm) {
       if (perm !== 'granted') {
         btn.disabled = false;
@@ -137,13 +166,13 @@
       }).then(function (sub) {
         return fetch('/api/push/sub', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'sub', sub: sub.toJSON(), city: city(), prefs: prefs() })
+          body: JSON.stringify({ action: 'sub', sub: sub.toJSON(), city: CITYOK, prefs: prefs() })
         }).then(function (x) { return x.json(); });
       }).then(function (j) {
         btn.disabled = false;
         if (j && j.ok) {
           btn.style.display = 'none'; off.style.display = ''; prefsBox.style.display = '';
-          note.textContent = 'تم. هنبعتلك أذكار ومواقيت الصلاة في ' + city().name + '.';
+          note.textContent = 'تم. هنبعتلك أذكار ومواقيت الصلاة في ' + CITYOK.name + '.';
         } else {
           note.textContent = 'حصلت مشكلة في التسجيل. جرّب تاني بعد شوية.';
         }
