@@ -824,8 +824,9 @@ AQ('pv');</script>
       f.allowFullscreen=true;f.loading='lazy';
       mframe.appendChild(f);mframe.classList.remove('hidden');mloaded=true;
       var tip=document.createElement('p');tip.className='small';tip.id='mtip';
+      tip.style.marginTop='8px';
       tip.textContent='لو المقطع ما اشتغلش لوحده، اضغط ▶ جوّه المشغل.';
-      mframe.appendChild(tip);
+      if(mframe.parentNode)mframe.parentNode.insertBefore(tip,mframe.nextSibling);
     } else {mframe.classList.toggle('hidden')}
   }
 

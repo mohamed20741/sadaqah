@@ -199,7 +199,7 @@ function page(data, fb) {
     kpi('تشغيل سورة', t.play, 'من البداية') +
     kpi('إذاعة القرآن', t.radio, '') +
     kpi('بث المدينة', t.madinah, '') +
-    kpi('فتح قسم التبرع', t.donate, '') +
+    kpi('فتح قسم التبرع', (data.tabs && data.tabs.d) || 0, '') +
     kpi('ضغطات زر التبرع', t.donate_click || 0, '') +
     '</section>' +
     '<section class="card"><h2>آخر ١٤ يوم</h2><div class="tw"><table><thead><tr><th>اليوم</th><th>فتح</th><th>زوار</th><th>تشغيل</th><th class="m-hide">إذاعة</th><th class="m-hide">مدينة</th><th>فتح تبرع</th><th>ضغط زر</th></tr></thead>' +
