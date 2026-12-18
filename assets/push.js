@@ -56,6 +56,29 @@
   }, true);
 
   var card = null, box = null, btn = null, off = null, note = null, prefsBox = null;
+  var banner = document.getElementById('pushBanner');
+  var hero = document.getElementById('pushHero');
+
+  function heroLabel(on) {
+    if (!hero) return;
+    hero.textContent = on ? '🔔 التنبيهات شغالة' : '🔔 فعّل التنبيهات';
+    hero.className = on ? 'btn ghost' : 'btn primary';
+  }
+  function openCard() {
+    build();
+    if (box) box.style.display = '';
+    var tabBtn = document.querySelector('[data-tab="p"]');
+    if (tabBtn) tabBtn.click();
+    if (box) setTimeout(function () { try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 120);
+  }
+  if (hero) {
+    if (!supported()) { if (banner && banner.parentNode) banner.parentNode.removeChild(banner); }
+    else hero.addEventListener('click', function () {
+      openCard();
+      if (isIOS() && !isStandalone()) return;
+      if (btn && btn.style.display !== 'none' && off && off.style.display === 'none') enable();
+    });
+  }
   function build() {
     var host = document.getElementById('tab-p');
     if (!host) return;
@@ -131,9 +154,11 @@
       if (sub) {
         btn.style.display = 'none'; off.style.display = ''; prefsBox.style.display = '';
         note.textContent = 'التنبيهات شغالة على الجهاز ده.';
+        heroLabel(true);
       } else {
         btn.style.display = ''; off.style.display = 'none'; prefsBox.style.display = 'none';
         if (!note.textContent) note.textContent = 'مش بنبعت أكتر من كام تنبيه في اليوم، ومفيش إعلانات.';
+        heroLabel(false);
       }
     }).catch(function () {});
   }
@@ -185,6 +210,7 @@
         if (j && j.ok) {
           btn.style.display = 'none'; off.style.display = ''; prefsBox.style.display = '';
           note.textContent = 'تم. هنبعتلك أذكار ومواقيت الصلاة في ' + CITYOK.name + '.';
+          heroLabel(true);
         } else {
           note.textContent = 'حصلت مشكلة في التسجيل. جرّب تاني بعد شوية.';
         }
@@ -210,6 +236,7 @@
       off.disabled = false;
       off.style.display = 'none'; btn.style.display = ''; prefsBox.style.display = 'none';
       note.textContent = 'وقفت التنبيهات. تقدر ترجع تفعّلها في أي وقت.';
+      heroLabel(false);
     }).catch(function () { off.disabled = false; });
   }
 
