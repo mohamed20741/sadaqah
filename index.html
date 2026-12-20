@@ -292,7 +292,16 @@ input[type=search]{flex:1}
 }
 .bar .icon{width:42px;height:42px;font-size:15px}
 .bar .title{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar input[type=range]{width:80px;accent-color:var(--brand)}
+.bar input[type=range]{flex:0 0 auto;width:86px;height:36px;margin:0;background:transparent;direction:ltr;
+  -webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
+.bar input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;
+  background:color-mix(in srgb,var(--brand) 30%,var(--line))}
+.bar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-7px;
+  border-radius:50%;background:var(--brand);border:2px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.bar input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--brand) 30%,var(--line))}
+.bar input[type=range]::-moz-range-thumb{width:18px;height:18px;border:2px solid var(--card);border-radius:50%;background:var(--brand)}
+.bar input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:999px}
+@media (max-width:420px){.bar input[type=range]{width:64px}}
 .bar .x{background:transparent;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:6px;border-radius:8px}
 .bar .x:hover{background:var(--bg)}
 .eq{display:none;align-items:flex-end;gap:2.5px;height:16px;margin-inline-end:2px}
@@ -337,6 +346,16 @@ footer a{color:inherit}
 /* ===== صور الأقسام ===== */
 .banner{display:block;width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;border-radius:14px;margin:0 0 14px;background:var(--bg2)}
 
+/* ===== اسمع القرآن الآن ===== */
+.listenhero{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;
+  background:linear-gradient(160deg,var(--brand),var(--brand2));border:1px solid transparent;color:#fff;
+  box-shadow:0 10px 24px rgba(15,107,79,.28)}
+.listenhero .icon{width:56px;height:56px;font-size:20px;background:#fff;color:var(--brand);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.listenhero .icon:active{transform:scale(.96)}
+.listenhero .name{color:#fff}
+.listenhero .sub{color:rgba(255,255,255,.88)}
+.listenhero .live{color:#f3d9a8;border-color:rgba(243,217,168,.7)}
+
 /* ===== شرائح كلمات البحث ===== */
 .allsurah{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .allsurah summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--brand)}
@@ -366,7 +385,7 @@ footer a{color:inherit}
 .slist button .ad.on{opacity:1}
 .bar .icon.sm{width:34px;height:34px;font-size:12px;background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}
 .bar .icon.sm:hover{color:var(--ink)}
-@media (max-width:430px){.bar input[type=range]{display:none}}
+@media (max-width:430px){.bar input[type=range]{width:62px;height:34px}.bar .title{font-size:13px}.bar{gap:9px;padding:10px 11px}}
 
 /* ===== المصحف ===== */
 .mushaf{margin-top:14px;background:#f6efdd;border:1px solid #e0d0aa;border-radius:16px;padding:9px;
@@ -441,6 +460,15 @@ footer a{color:inherit}
     </div>
     <p class="small" id="hint">اضغط الميكروفون وقُل اسم سورة أو محطة، أو اكتب الاسم.</p>
     <ul class="results hidden" id="results"></ul>
+  </section>
+
+  <section class="card listenhero" id="listenHero">
+    <button class="icon" id="heroBtn" type="button" aria-label="اسمع القرآن الآن">▶</button>
+    <div class="meta" style="flex:1;min-width:0">
+      <p class="name" style="margin:0">اسمع القرآن الآن</p>
+      <p class="sub" id="heroSub">ياسر الدوسري — سورة الفاتحة</p>
+    </div>
+    <span class="live">تلاوة</span>
   </section>
 
   <nav class="kw" aria-label="صفحات الموقع">
@@ -723,6 +751,7 @@ AQ('pv');</script>
   try{var _rv=localStorage.getItem(RECKEY);if(_rv&&recIdx(_rv)>=0)selReciter.selectedIndex=recIdx(_rv)}catch(e){}
   selReciter.addEventListener('change',function(){
     try{localStorage.setItem(RECKEY,selReciter.value)}catch(e){}
+    try{heroLabel()}catch(e){}
     // نفس السلوك: تغيير القارئ والسورة شغالة = نبدأها من الأول بصوت القارئ الجديد
     if (curN && (mode === 'surah' || mode === 'reciter')) playSurah(curN);
   });
@@ -811,7 +840,43 @@ AQ('pv');</script>
     if(!audio.getAttribute('src')){playSurah(+selSurah.value||1);return}
     audio.paused?audio.play().catch(fail):audio.pause();
   });
-  vol.addEventListener('input',function(){audio.volume=vol.value/100});
+  /* الصوت: يتذكّر مستوى الزائر ويعمل على التلاوة والإذاعة. لو المتصفح رفض تحديد volume (آيفون) نمرّر الصوت على Web Audio gain */
+  var VOLKEY='sadaqah_vol',actx=null,gainNode=null,srcNode=null;
+  function volPct(v){v=Number(v);return isFinite(v)?Math.max(0,Math.min(100,v)):80}
+  function applyVol(v,fromSlider){
+    v=volPct(v);
+    try{audio.volume=v/100}catch(e){}
+    if(gainNode){try{gainNode.gain.value=v/100}catch(e){}}
+    if(!fromSlider){try{vol.value=String(Math.round(v))}catch(e){}}
+    try{localStorage.setItem(VOLKEY,String(Math.round(v)))}catch(e){}
+  }
+  function ensureGain(){
+    if(gainNode)return;
+    if(Math.abs(audio.volume-(volPct(vol.value)/100))<0.02)return;
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      if(!actx)actx=new AC();
+      if(!srcNode)srcNode=actx.createMediaElementSource(audio);
+      gainNode=actx.createGain();srcNode.connect(gainNode);gainNode.connect(actx.destination);
+      gainNode.gain.value=volPct(vol.value)/100;
+      if(actx.state==='suspended')actx.resume();
+    }catch(e){gainNode=null}
+  }
+  vol.addEventListener('input',function(){applyVol(vol.value,true);ensureGain()});
+  vol.addEventListener('change',function(){applyVol(vol.value,true);ensureGain()});
+  (function(){try{var s=localStorage.getItem(VOLKEY);if(s!==null)applyVol(s,false)}catch(e){}})();
+
+  /* اسمع القرآن الآن: ضغطة واحدة تشغّل التلاوة وتفتح شريط المشغل */
+  var heroBtn=$('heroBtn'),heroSub=$('heroSub');
+  function heroLabel(){
+    try{
+      var t=selReciter.options[selReciter.selectedIndex].text.split('—')[0].trim();
+      heroSub.textContent=(t?t+' — ':'')+'سورة الفاتحة';
+    }catch(e){}
+  }
+  function heroPlay(){selSurah.value='1';playSurah(1)}
+  if(heroBtn)heroBtn.addEventListener('click',function(e){e.preventDefault();heroPlay()});
+  heroLabel();
   $('stop').addEventListener('click',function(){detach();audio.pause();audio.removeAttribute('src');audio.load();mode=null;bar.classList.add('hidden');document.body.classList.remove('baropen')});
 
   /* madinah */
