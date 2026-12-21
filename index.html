@@ -741,6 +741,16 @@ AQ('pv');</script>
   function nativeHls(){return audio.canPlayType('application/vnd.apple.mpegurl')!=='' && !(window.MediaSource||window.ManagedMediaSource)}
   var TEXT_API='https://api.alquran.cloud/v1/';
   var AUDIO='https://cdn.islamic.network/quran/audio-surah/128/';
+  /* مصدر تانٍ للتلاوة: لو المصدر الأول ما رضيش يشتغل، نجرّب quranicaudio تلقائيًا */
+  var ALT={'ar.yasseraldossari':'https://download.quranicaudio.com/quran/yasser_ad-dussary/{n3}.mp3',
+    'ar.alafasy':'https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/{n}.mp3',
+    'ar.abdulbasitmurattal':'https://download.quranicaudio.com/qdc/abdul_baset/murattal/{n}.mp3',
+    'ar.muhammadsiddiqalminshawimujawwad':'https://download.quranicaudio.com/quran/minshawi_mujawwad/{n3}.mp3'};
+  var CDNNAME={97:'ar.yasseraldossari',7:'ar.alafasy',2:'ar.abdulbasitmurattal'};
+  var FORCE_ALT=/[?&]alt=1(?:&|$)/.test(location.search);
+  var FORCE_BAD=/[?&]bad=1(?:&|$)/.test(location.search); /* مفتاح فحص داخلي: يجرّب عنوان غلط الأول للتأكد إن التبديل بيشتغل */
+  function altUrl(k,n){var t=ALT[k];return t?t.replace('{n3}',('00'+n).slice(-3)).replace('{n}',''+n):''}
+  function cdnUrl(k,n){return k?AUDIO+k+'/'+n+'.mp3':''}
   var MADINAH='https://www.youtube.com/embed/live_stream?channel=UCROKYPep-UuODNwyipe6JMw&autoplay=1&rel=0&playsinline=1';
   var PT='https://api.aladhan.com/v1/timings/';
 
@@ -785,7 +795,7 @@ AQ('pv');</script>
   function detach(){if(hls){try{hls.destroy()}catch(e){};hls=null}}
   function showBar(t){nowtitle.textContent=t;bar.classList.remove('hidden');document.body.classList.add('baropen')}
   function setPlaying(on){pp.textContent=on?'❚❚':'▶';bar.classList.toggle('playing',!!on)}
-  function fail(){setPlaying(false);nowtitle.textContent='تعذّر التشغيل — جرّب مرة أخرى'}
+  function fail(label){setPlaying(false);nowtitle.textContent=(label?('تعذّر تشغيل '+label):'تعذّر التشغيل')+' — جرّب مرة أخرى'}
 
   /* tabs */
   var tabs=$('tabs').querySelectorAll('button');
@@ -814,16 +824,39 @@ AQ('pv');</script>
   tabs.forEach(function(b){b.addEventListener('click',function(){var _tb=b.getAttribute('data-tab');showTab(_tb,true);AQ('tab',_tb)})});
 
   /* player */
+  /* قائمة مصادر: نجرّب الأول، ولو فشل أو عدّى ٦ ثواني من غير تشغيل نجرّب اللي بعده */
+  var SRC=[],SI=0,SRC_T=null,SRC_LABEL='',SRC_OK=false,SRC_TITLE='';
+  function srcStop(){if(SRC_T){clearTimeout(SRC_T);SRC_T=null}}
+  function srcNext(){
+    srcStop();
+    if(SI>=SRC.length){fail(SRC_LABEL);return}
+    var last=(SI===SRC.length-1);
+    var u=SRC[SI++];
+    SRC_OK=false;
+    try{audio.src=u}catch(e){srcNext();return}
+    /* آخر مصدر ندي له وقت أطول قبل ما نقول فشل */
+    SRC_T=setTimeout(function(){ if(!SRC_OK||audio.readyState<3) srcNext() },last?10000:4000);
+    var p=audio.play();
+    if(p&&p.catch)p.catch(function(){srcNext()});
+  }
+  function playList(list,label){
+    if(FORCE_BAD)list=['https://bad-source.sadaqah.test/none.mp3'].concat(list||[]);
+    SRC=(list||[]).filter(function(u){return !!u});SI=0;SRC_LABEL=label||'';
+    SRC_TITLE=nowtitle.textContent;
+    if(!SRC.length){fail(SRC_LABEL);return}
+    srcNext();
+  }
   function playRadio(){
     if(mode==='radio'&&!audio.paused){audio.pause();return}
     detach();mode='radio';showBar('إذاعة القرآن الكريم');AQ('radio');
+    SRC=[];SI=0;SRC_LABEL='إذاعة القرآن الكريم';
     if(nativeHls()){
       if(audio.src!==RADIO)audio.src=RADIO;
       audio.play().catch(fail);
     } else {
       loadHls(0).then(function(){
         hls=new window.Hls({enableWorker:true});
-        hls.on(window.Hls.Events.ERROR,function(_,d){if(d&&d.fatal)fail()});
+        hls.on(window.Hls.Events.ERROR,function(_,d){if(d&&d.fatal)fail(SRC_LABEL)});
         hls.loadSource(RADIO);hls.attachMedia(audio);
         audio.play().catch(fail);
       }).catch(fail);
@@ -832,13 +865,14 @@ AQ('pv');</script>
   function playSurah(n){
     detach();mode='surah';curN=n;AQ('play',selReciter.value+':'+n);
     try{audio.currentTime=0}catch(e){}
+    var rv=selReciter.value;
     showBar('سورة '+SURAH[n-1]+' — '+selReciter.options[selReciter.selectedIndex].text);
-    audio.src=AUDIO+selReciter.value+'/'+n+'.mp3';
-    audio.play().catch(fail);
+    var first=cdnUrl(rv,n), second=altUrl(rv,n);
+    playList(FORCE_ALT?[second,first]:[first,second],'سورة '+SURAH[n-1]);
   }
-  audio.addEventListener('playing',function(){setPlaying(true)});
+  audio.addEventListener('playing',function(){SRC_OK=true;srcStop();if(SRC_TITLE)nowtitle.textContent=SRC_TITLE;setPlaying(true)});
   audio.addEventListener('pause',function(){setPlaying(false)});
-  audio.addEventListener('error',function(){if(mode)fail()});
+  audio.addEventListener('error',function(){if(mode)srcNext()});
   pp.addEventListener('click',function(){
     if(!audio.getAttribute('src')){playSurah(+selSurah.value||1);return}
     audio.paused?audio.play().catch(fail):audio.pause();
@@ -1189,11 +1223,16 @@ AQ('pv');</script>
   function playReciter(r, n){
     detach(); mode = 'reciter'; curN = n; QI = -1; if (typeof qPaint === 'function') qPaint(); AQ('play','i'+r.i+':'+n);
     showBar('سورة ' + SURAH[n - 1] + ' — ' + r.n);
-    if(r.u){ audio.src = r.u + ('00' + n).slice(-3) + '.mp3'; audio.play().catch(fail); return; }
+    var label = 'سورة ' + SURAH[n - 1], alt = cdnUrl(CDNNAME[r.i], n);
+    if(r.u){ playList(FORCE_ALT?[alt, r.u + ('00' + n).slice(-3) + '.mp3']:[r.u + ('00' + n).slice(-3) + '.mp3', alt], label); return; }
     fetch('https://api.quran.com/api/v4/chapter_recitations/' + r.i + '/' + n)
       .then(function(x){ return x.json(); })
-      .then(function(j){ audio.src = j.audio_file.audio_url; return audio.play(); })
-      .catch(fail);
+      .then(function(j){
+        var u = j && j.audio_file && j.audio_file.audio_url;
+        if(!u) throw new Error('no_url');
+        playList(FORCE_ALT?[alt, u]:[u, alt], label);
+      })
+      .catch(function(){ if(alt) playList([alt], label); else fail(label); });
   }
 
   /* ===== قائمة التشغيل ===== */
