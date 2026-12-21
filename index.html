@@ -699,7 +699,10 @@ footer a{color:inherit}
 <script>/* إحصاءات مجمّعة فقط — بدون كوكيز وبدون بيانات شخصية */
 window.AQ=(function(){
   var Q=[],T=0;
+  /* ?hc=1: قياس/فحص داخلي — ما بيتسجّلش في الإحصاءات */
+  var OFF=/[?&]hc=1(?:&|$)/.test(location.search);
   function send(){
+    if(OFF){Q.length=0;return}
     if(!Q.length)return;
     var b=JSON.stringify({e:Q.splice(0,25)});
     try{
