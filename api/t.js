@@ -160,7 +160,12 @@ module.exports = async (req, res) => {
       /* A visit counts as real only from the production domain by something
          that is not a bot. Everything else is counted in pv_bot instead, and
          still gets its source and client recorded so the split is visible. */
-      const automated = dv === 'bot' || selfHost !== PROD_HOST;
+      /* Real = production (its vercel.app alias or a custom domain later added),
+         by something that is not a bot. Preview hosts, localhost and bots are
+         counted as automated. */
+      const previewHost = /\.vercel\.app$/.test(selfHost) && selfHost !== PROD_HOST;
+      const devHost = selfHost === 'localhost' || /^127\./.test(selfHost);
+      const automated = dv === 'bot' || previewHost || devHost;
       if (automated) {
         cmds.push(['HINCRBY', dh, 'pv_bot', 1], ['HINCRBY', 'tot', 'pv_bot', 1]);
       } else {
