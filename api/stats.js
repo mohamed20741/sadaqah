@@ -80,6 +80,18 @@ async function load() {
   cmds.push(['HGETALL', 'tot'], ['HGETALL', 'tabs']);
   cmds.push(['ZREVRANGE', 'z:surah', '0', '9', 'WITHSCORES']);
   cmds.push(['ZREVRANGE', 'z:reciter', '0', '9', 'WITHSCORES']);
+  /* Source and client counters (all-time, then today and yesterday). */
+  cmds.push(['ZREVRANGE', 'z:src', '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'z:ref', '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'z:dev', '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'z:br', '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'z:ua', '0', '9', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'zs:src:' + days[0], '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'zs:ref:' + days[0], '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'zs:dev:' + days[0], '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'zs:src:' + days[1], '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'zs:ref:' + days[1], '0', '19', 'WITHSCORES']);
+  cmds.push(['ZREVRANGE', 'zs:dev:' + days[1], '0', '19', 'WITHSCORES']);
 
   const out = await pipeline(cmds);
   const pick = (i) => (out[i] && out[i].result);
@@ -95,6 +107,8 @@ async function load() {
     };
   });
 
+  const zs = (n) => pairs(pick(WINDOW * 2 + n));
+
   return {
     days,
     daily,
@@ -102,6 +116,13 @@ async function load() {
     tabs: toHash(pick(WINDOW * 2 + 1)),
     surahs: pairs(pick(WINDOW * 2 + 2)),
     reciters: pairs(pick(WINDOW * 2 + 3)),
+    sources: zs(4),
+    referrers: zs(5),
+    devices: zs(6),
+    browsers: zs(7),
+    user_agents: zs(8),
+    today: { sources: zs(9), referrers: zs(10), devices: zs(11) },
+    yesterday: { sources: zs(12), referrers: zs(13), devices: zs(14) },
   };
 }
 
@@ -242,7 +263,11 @@ module.exports = async (req, res) => {
     }
   } catch (e) {}
   if (req.query && (req.query.json === '1' || req.query.format === 'json')) {
-    return res.status(200).json({ totals: data.totals, tabs: data.tabs, days: data.daily, surahs: data.surahs, reciters: data.reciters });
+    return res.status(200).json({
+      totals: data.totals, tabs: data.tabs, days: data.daily, surahs: data.surahs, reciters: data.reciters,
+      sources: data.sources, referrers: data.referrers, devices: data.devices, browsers: data.browsers,
+      user_agents: data.user_agents, today: data.today, yesterday: data.yesterday,
+    });
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   return res.status(200).send(page(data, fb));

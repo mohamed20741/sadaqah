@@ -41,6 +41,59 @@ async function pipeline(cmds) {
   return r.json();
 }
 
+
+/* ---- Where did the visit come from, and what asked for it? ----------------
+   Aggregated counters only: the referrer host, a coarse class, a coarse
+   device/browser, and the raw user-agent string are counted, never stored
+   per person. No cookies, no ids, no IPs kept. */
+function refHost(raw) {
+  const v = String(raw || '').trim();
+  if (!v) return 'direct';
+  try {
+    const u = new URL(v);
+    return String(u.hostname || '').toLowerCase().replace(/^www\./, '').slice(0, 100) || 'direct';
+  } catch (e) {
+    return 'direct';
+  }
+}
+
+function refClass(host, selfHost) {
+  if (!host || host === 'direct') return 'direct';
+  if (selfHost && (host === selfHost || host.endsWith('.' + selfHost))) return 'internal';
+  if (/^(www\.)?(google\.[a-z.]+|googleusercontent\.com|bing\.com|duckduckgo\.com|search\.yahoo\.com|yandex\.[a-z.]+|ecosia\.org|brave\.com|search\.brave\.com|qwant\.com)$/.test(host)) return 'search';
+  if (/(^|\.)(whatsapp\.com|wa\.me|whatsapp\.net)$/.test(host)) return 'whatsapp';
+  if (/(^|\.)(facebook\.com|fb\.me|messenger\.com|fbcdn\.net)$/.test(host)) return 'facebook';
+  if (/(^|\.)(instagram\.com|ig\.me)$/.test(host)) return 'instagram';
+  if (/(^|\.)(twitter\.com|x\.com|t\.co)$/.test(host)) return 'twitter';
+  if (/(^|\.)(t\.me|telegram\.org|telegram\.me)$/.test(host)) return 'telegram';
+  if (/(^|\.)(linkedin\.com|lnkd\.in)$/.test(host)) return 'linkedin';
+  if (/(^|\.)(tiktok\.com|snapchat\.com|reddit\.com|youtube\.com|youtu\.be|pinterest\.[a-z.]+)$/.test(host)) return 'social';
+  if (/com\.google\.android\.gm|mail\.google\.com|outlook\.(live|office)\.com|mail\.yahoo\.com/.test(host)) return 'email';
+  return 'other';
+}
+
+function deviceClass(ua) {
+  const s = String(ua || '');
+  if (/bot|crawl|spider|slurp|headless|phantom|python|curl\/|wget|facebookexternalhit|preview|monitor|uptime|scrapy|axios|node-fetch|go-http|java\/|okhttp/i.test(s)) return 'bot';
+  if (/iPad|Tablet|PlayBook|Silk|Android(?!.*Mobile)/i.test(s)) return 'tablet';
+  if (/Mobi|iPhone|iPod|Windows Phone|Android.*Mobile|Opera Mini|IEMobile/i.test(s)) return 'mobile';
+  if (!s) return 'unknown';
+  return 'desktop';
+}
+
+function browserClass(ua) {
+  const s = String(ua || '');
+  if (/bot|crawl|spider|slurp|headless|phantom|python|curl\/|wget|facebookexternalhit|preview|monitor|uptime|scrapy|axios|node-fetch|go-http|java\/|okhttp/i.test(s)) return 'bot';
+  if (/Edg\/|EdgiOS|EdgA/i.test(s)) return 'edge';
+  if (/SamsungBrowser/i.test(s)) return 'samsung';
+  if (/OPR\/|Opera\/|OPT\//i.test(s)) return 'opera';
+  if (/Firefox\/|FxiOS/i.test(s)) return 'firefox';
+  if (/CriOS|Chrome\/|Chromium/i.test(s)) return 'chrome';
+  if (/Safari\//i.test(s)) return 'safari';
+  if (!s) return 'unknown';
+  return 'other';
+}
+
 const RE_PLAY = /^([A-Za-z0-9._-]{1,24}):(\d{1,3})$/;
 const RE_TAB = /^[bqrapmd]$/;
 
@@ -94,6 +147,24 @@ module.exports = async (req, res) => {
     if (fresh) {
       cmds.push(['HINCRBY', dh, 'pv', 1], ['HINCRBY', 'tot', 'pv', 1]);
       cmds.push(['PFADD', 'uv:' + day, vh], ['EXPIRE', 'uv:' + day, String(86400 * KEEP_DAYS)]);
+
+      /* Source + client, counted once per counted visit. */
+      const ua = String(req.headers['user-agent'] || '').slice(0, 200);
+      const selfHost = String(req.headers.host || '').toLowerCase().replace(/^www\./, '');
+      const rh = refHost(req.headers.referer || req.headers.referrer || '');
+      const rc = refClass(rh, selfHost);
+      const dv = deviceClass(ua);
+      const br = browserClass(ua);
+      const ttl = String(86400 * KEEP_DAYS);
+
+      cmds.push(['ZINCRBY', 'z:src', 1, rc], ['ZINCRBY', 'z:ref', 1, rh]);
+      cmds.push(['ZINCRBY', 'z:dev', 1, dv], ['ZINCRBY', 'z:br', 1, br]);
+      cmds.push(['ZINCRBY', 'z:ua', 1, ua || '(none)']);
+
+      cmds.push(['ZINCRBY', 'zs:src:' + day, 1, rc], ['EXPIRE', 'zs:src:' + day, ttl]);
+      cmds.push(['ZINCRBY', 'zs:ref:' + day, 1, rh], ['EXPIRE', 'zs:ref:' + day, ttl]);
+      cmds.push(['ZINCRBY', 'zs:dev:' + day, 1, dv], ['EXPIRE', 'zs:dev:' + day, ttl]);
+      cmds.push(['ZINCRBY', 'zs:br:' + day, 1, br], ['EXPIRE', 'zs:br:' + day, ttl]);
     }
   }
 
