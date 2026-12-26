@@ -11,6 +11,9 @@ const SECRET = process.env.STATS_KEY || 'sadaqah-dev';
 
 const TZ = 'Africa/Cairo';
 const KEEP_DAYS = 400;
+/* Only the production domain counts as a real visit; preview and alias hosts
+   are counted separately as automated so nothing is hidden. */
+const PROD_HOST = String(process.env.SITE_HOST || 'sadaqah-eosin.vercel.app').toLowerCase();
 
 function dayKey(date) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -145,10 +148,7 @@ module.exports = async (req, res) => {
     const gate = await pipeline([['SET', 'rl:' + vh, 1, 'NX', 'EX', '2']]).catch(() => null);
     const fresh = gate && gate[0] && String(gate[0].result) === 'OK';
     if (fresh) {
-      cmds.push(['HINCRBY', dh, 'pv', 1], ['HINCRBY', 'tot', 'pv', 1]);
-      cmds.push(['PFADD', 'uv:' + day, vh], ['EXPIRE', 'uv:' + day, String(86400 * KEEP_DAYS)]);
-
-      /* Source + client, counted once per counted visit. */
+      /* Source + client, counted once per page view. */
       const ua = String(req.headers['user-agent'] || '').slice(0, 200);
       const selfHost = String(req.headers.host || '').toLowerCase().replace(/^www\./, '');
       const rh = refHost(req.headers.referer || req.headers.referrer || '');
@@ -156,6 +156,17 @@ module.exports = async (req, res) => {
       const dv = deviceClass(ua);
       const br = browserClass(ua);
       const ttl = String(86400 * KEEP_DAYS);
+
+      /* A visit counts as real only from the production domain by something
+         that is not a bot. Everything else is counted in pv_bot instead, and
+         still gets its source and client recorded so the split is visible. */
+      const automated = dv === 'bot' || selfHost !== PROD_HOST;
+      if (automated) {
+        cmds.push(['HINCRBY', dh, 'pv_bot', 1], ['HINCRBY', 'tot', 'pv_bot', 1]);
+      } else {
+        cmds.push(['HINCRBY', dh, 'pv', 1], ['HINCRBY', 'tot', 'pv', 1]);
+        cmds.push(['PFADD', 'uv:' + day, vh], ['EXPIRE', 'uv:' + day, String(86400 * KEEP_DAYS)]);
+      }
 
       cmds.push(['ZINCRBY', 'z:src', 1, rc], ['ZINCRBY', 'z:ref', 1, rh]);
       cmds.push(['ZINCRBY', 'z:dev', 1, dv], ['ZINCRBY', 'z:br', 1, br]);

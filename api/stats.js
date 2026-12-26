@@ -100,7 +100,7 @@ async function load() {
     const row = toHash(pick(i));
     const uv = Number(pick(WINDOW + i)) || 0;
     return {
-      day: d, pv: row.pv || 0, uv: uv, play: row.play || 0, radio: row.radio || 0,
+      day: d, pv: row.pv || 0, pv_bot: row.pv_bot || 0, uv: uv, play: row.play || 0, radio: row.radio || 0,
       madinah: row.madinah || 0, donate: row.donate || 0, donate_click: row.donate_click || 0,
       tab_b: row.tab_b || 0, tab_q: row.tab_q || 0, tab_r: row.tab_r || 0, tab_a: row.tab_a || 0,
       tab_p: row.tab_p || 0, tab_m: row.tab_m || 0, tab_d: row.tab_d || 0,
